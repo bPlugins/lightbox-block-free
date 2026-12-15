@@ -1,9 +1,10 @@
-// Auto Lightbox front end: opens core Image / Gallery images (and, Pro, the WooCommerce product gallery) tagged by inc/AutoLightbox.php. No React, Fancybox only.
-import { Fancybox } from '@fancyapps/ui';
-import '@fancyapps/ui/dist/fancybox/fancybox.css';
+// Auto Lightbox front end: opens core Image / Gallery images (and, Pro, the WooCommerce product gallery) tagged by inc/AutoLightbox.php. No React, Peekbox only.
+import Peekbox from 'peekbox';
+import 'peekbox/style.css';
 import './auto-lightbox.scss';
 
-const SELECTOR = '[data-fancybox^="lbb-auto-"]';
+const ATTR = 'data-lbb-auto';
+const SELECTOR = `[${ATTR}^="lbb-auto-"]`;
 const WOO_GALLERY = '.woocommerce-product-gallery';
 const WOO_IMAGE = '.woocommerce-product-gallery__image';
 const l10n = window.lbbAutoLightboxL10n || {};
@@ -13,7 +14,7 @@ const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;'
 // Caption: the figure's figcaption (already filtered post content), else the image alt as plain text.
 // WooCommerce: only the image's own caption, as WooCommerce shows it (its alt falls back to the product name)
 const captionOf = (el, img) => {
-    if (el.getAttribute('data-fancybox').startsWith('lbb-auto-woo')) {
+    if (el.getAttribute(ATTR).startsWith('lbb-auto-woo')) {
         const text = img?.dataset.caption?.trim();
         return text ? escapeHtml(text) : '';
     }
@@ -31,9 +32,14 @@ const toSlide = el => {
         src: 'A' === el.tagName ? el.getAttribute('href') : el.dataset.lbbSrc,
         type: 'image',
         thumb: img ? img.currentSrc || img.src : undefined,
+        alt: img?.alt || '',
         caption: captionOf(el, img),
+        trigger: el,
     };
 };
+
+// Every word the viewer shows or reads out, from PHP (inc/AutoLightbox.php) in the site's language
+const labels = () => l10n.labels || {};
 
 // WooCommerce slider: on close, show the image the visitor ended on
 const syncWooSlider = (el, index) => {
@@ -45,15 +51,20 @@ const syncWooSlider = (el, index) => {
 };
 
 const open = el => {
-    const group = el.getAttribute('data-fancybox');
-    const items = [...document.querySelectorAll(SELECTOR)].filter(item => item.getAttribute('data-fancybox') === group);
-    Fancybox.show(items.map(toSlide), {
-        startIndex: Math.max(0, items.indexOf(el)),
-        Hash: false,
-        mainClass: 'lbbAutoLightbox',
+    if (Peekbox.current()) return;
+    const group = el.getAttribute(ATTR);
+    const items = [...document.querySelectorAll(SELECTOR)].filter(item => item.getAttribute(ATTR) === group);
+    Peekbox.open(items.map(toSlide), {
+        start: Math.max(0, items.indexOf(el)),
+        trigger: el,
+        className: 'lbbAutoLightbox',
+        groupAttr: ATTR,
+        // Captions come from post content (figcaption) or the alt text: cleaned all the same
+        sanitize: true,
+        labels: labels(),
         on: {
-            close: fancybox => {
-                const index = fancybox.getSlide()?.index;
+            close: viewer => {
+                const index = viewer.index;
                 if (Number.isInteger(index) && items[index]) syncWooSlider(items[index], index);
             },
         },

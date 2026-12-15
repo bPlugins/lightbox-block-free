@@ -26,7 +26,7 @@ const Image = ({ attributes, type, mixAllData, id, caption, content, EImage, lig
     };
 
     return checkType(lightboxType, type, 'image') && (
-        <a data-fancybox={`${mixAllData ? `${id}-allDataGallery` : `${id}-gallery`}`} data-caption={sanitizeCaption(caption)} className="lbbmodalbtn fancybox" href={safeUrl(getHref(), EImage)} data-download-src={downloadSrc} data-thumb-src={'image' === type && content ? getThumb(content) : undefined}>
+        <a data-lbb-gallery={`${mixAllData ? `${id}-allDataGallery` : `${id}-gallery`}`} data-caption={sanitizeCaption(caption)} className="lbbmodalbtn" href={safeUrl(getHref(), EImage)} data-download-src={downloadSrc} data-thumb-src={'image' === type && content ? getThumb(content) : undefined}>
             {"button" === lightboxType ? (
                 <button className='lbbBtnDesign'><ButtonContent /></button>
             ) : (

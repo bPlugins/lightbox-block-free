@@ -2,7 +2,6 @@ import { createRoot } from 'react-dom';
 import { useEffect } from 'react';
 
 import './style.scss';
-import { lbbConfig } from './config';
 import Lightbox from './Lightbox';
 
 import Style from './Components/Common/Style';
@@ -15,10 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const attributes = JSON.parse(lightboxEl.dataset.attributes);
         // First row may skip lazy only when the block starts inside the first screen (LCP); lower galleries stay fully lazy
         const responsive = { ...parseResponsive(lightboxEl.dataset.responsive), aboveFold: lightboxEl.getBoundingClientRect().top < window.innerHeight };
-        const { popupIconLeft, popupIconMiddle, popupIconRight, thumb, slideShow, options, controls } = attributes;
-
-        lbbConfig(lightboxEl.id, popupIconLeft, popupIconMiddle, popupIconRight, thumb, slideShow, options, controls);
-
+        // The lightbox opens from Lightbox.js (src/config.js)
         createRoot(lightboxEl).render(<>
             <Style attributes={attributes} id={lightboxEl.id} index={index} />
             <ResponsiveProvider value={responsive}>

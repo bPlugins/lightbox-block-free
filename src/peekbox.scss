@@ -1,0 +1,105 @@
+// The block's lightbox on Peekbox (src/config.js). The popup settings arrive as variables on the viewer.
+// Keep in sync with Pro's src/peekbox.scss.
+
+.lbbPeekbox {
+	// Popup Size: the width of HTML items (audio player, Cloudflare Stream)
+	.peekbox-media--html {
+		--peekbox-content-width: var(--lbb-popup-w-desktop, 50%);
+		--peekbox-content-max: 100%;
+	}
+
+	// The hidden popup markup is copied in; inside the viewer it shows
+	.lbbPopupHtml {
+		display: block;
+		width: 100%;
+		max-width: none;
+	}
+
+	// Audio player and Cloudflare Stream: they fill the popup, no padding around them
+	.peekbox-media--html:has(.llb-dialog-audio) {
+		padding: 0;
+	}
+
+	// Audio player: the cover image leaves room for the player under it
+	.llb-dialog-audio .modal_imag_area img {
+		height: auto;
+		max-height: calc(100cqh - 110px);
+		object-fit: cover;
+	}
+
+	.peekbox-media--html:has(.iframeHidden) {
+		padding: 0;
+		background: transparent;
+	}
+
+	.peekbox-media--html .lbbPopupHtml.iframeHidden {
+		.feedPopUpArea,
+		.feedPopUp {
+			width: 100%;
+		}
+
+		.iframe {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 16 / 9;
+			border: 0;
+			display: block;
+		}
+	}
+
+	// Close button: Popup Theme → Close Icon colours and size
+	.peekbox-button--close {
+		width: var(--lbb-close-desktop, var(--peekbox-button-size));
+		height: var(--lbb-close-desktop, var(--peekbox-button-size));
+		color: var(--lbb-close-color, inherit);
+		background: var(--lbb-close-bg, transparent);
+
+		svg {
+			width: calc(var(--lbb-close-desktop, 32px) - 10px);
+			height: calc(var(--lbb-close-desktop, 32px) - 10px);
+		}
+
+		&:hover {
+			color: var(--lbb-close-hover-color, inherit);
+			background: var(--lbb-close-hover-bg, var(--peekbox-hover));
+		}
+	}
+
+	// Plyr's video player fills the item like the plain video did
+	.peekbox-media--video .plyr {
+		width: 100%;
+		max-height: 100%;
+	}
+
+	@media (max-width: 1024px) {
+		.peekbox-media--html {
+			--peekbox-content-width: var(--lbb-popup-w-tablet, 70%);
+		}
+
+		.peekbox-button--close {
+			width: var(--lbb-close-tablet, var(--peekbox-button-size));
+			height: var(--lbb-close-tablet, var(--peekbox-button-size));
+
+			svg {
+				width: calc(var(--lbb-close-tablet, 32px) - 10px);
+				height: calc(var(--lbb-close-tablet, 32px) - 10px);
+			}
+		}
+	}
+
+	@media (max-width: 640px) {
+		.peekbox-media--html {
+			--peekbox-content-width: var(--lbb-popup-w-mobile, 90%);
+		}
+
+		.peekbox-button--close {
+			width: var(--lbb-close-mobile, var(--peekbox-button-size));
+			height: var(--lbb-close-mobile, var(--peekbox-button-size));
+
+			svg {
+				width: calc(var(--lbb-close-mobile, 32px) - 10px);
+				height: calc(var(--lbb-close-mobile, 32px) - 10px);
+			}
+		}
+	}
+}

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T04:38:24+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:03:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lightbox-block\n"
@@ -49,12 +49,103 @@ msgstr ""
 msgid "Demo & Help"
 msgstr ""
 
+#: inc/AutoLightbox.php:281
+#: build/view.js:2
+msgid "Gallery"
+msgstr ""
+
+#: inc/AutoLightbox.php:282
+#: build/view.js:2
+msgid "Use the arrow keys to move between items. Press Escape to close."
+msgstr ""
+
+#. translators: keep {current} and {total}; they become the item number and the item count.
+#: inc/AutoLightbox.php:284
+#: build/view.js:2
+msgid "Item {current} of {total}"
+msgstr ""
+
+#. translators: keep {current} and {total}; they become the item number and the item count.
+#: inc/AutoLightbox.php:286
+#: build/view.js:2
+msgid "{current} / {total}"
+msgstr ""
+
 #: inc/AutoLightbox.php:287
+#: build/admin-dashboard.js:2
+#: build/view.js:2
+msgid "Close"
+msgstr ""
+
+#: inc/AutoLightbox.php:288
+#: build/admin-dashboard.js:2
+#: build/view.js:2
+msgid "Previous"
+msgstr ""
+
+#: inc/AutoLightbox.php:289
+#: build/admin-dashboard.js:2
+#: build/view.js:2
+msgid "Next"
+msgstr ""
+
+#: inc/AutoLightbox.php:290
+#: build/view.js:2
+msgid "Zoom in"
+msgstr ""
+
+#: inc/AutoLightbox.php:291
+#: build/view.js:2
+msgid "Zoom out"
+msgstr ""
+
+#: inc/AutoLightbox.php:292
+#: build/view.js:2
+msgid "Full screen"
+msgstr ""
+
+#: inc/AutoLightbox.php:293
+#: build/view.js:2
+msgid "Exit full screen"
+msgstr ""
+
+#: inc/AutoLightbox.php:294
+#: build/view.js:2
+msgid "Play slideshow"
+msgstr ""
+
+#: inc/AutoLightbox.php:295
+#: build/view.js:2
+msgid "Pause slideshow"
+msgstr ""
+
+#: inc/AutoLightbox.php:296
+#: build/view.js:2
+msgid "Thumbnails"
+msgstr ""
+
+#. translators: keep {n}; it becomes the item number.
+#: inc/AutoLightbox.php:298
+#: build/view.js:2
+msgid "Show item {n}"
+msgstr ""
+
+#: inc/AutoLightbox.php:299
+#: build/view.js:2
+msgid "Loading"
+msgstr ""
+
+#: inc/AutoLightbox.php:300
+#: build/view.js:2
+msgid "This image could not be loaded."
+msgstr ""
+
+#: inc/AutoLightbox.php:319
 msgid "Open image in lightbox"
 msgstr ""
 
 #. translators: %s: image alt text
-#: inc/AutoLightbox.php:289
+#: inc/AutoLightbox.php:321
 #, php-format
 msgid "%s, open in lightbox"
 msgstr ""
@@ -394,18 +485,6 @@ msgid "Preview lightbox"
 msgstr ""
 
 #: build/admin-dashboard.js:2
-msgid "Close"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Previous"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Next"
-msgstr ""
-
-#: build/admin-dashboard.js:2
 msgid "Site-wide"
 msgstr ""
 
@@ -675,6 +754,70 @@ msgstr ""
 
 #: build/admin-dashboard.js:2
 msgid "Uses the settings above, saved or not."
+msgstr ""
+
+#: build/view.js:2
+msgid "Share on Facebook"
+msgstr ""
+
+#: build/view.js:2
+msgid "Share on X (Twitter)"
+msgstr ""
+
+#: build/view.js:2
+msgid "Zoom"
+msgstr ""
+
+#: build/view.js:2
+msgid "Reset"
+msgstr ""
+
+#: build/view.js:2
+msgid "Actual size"
+msgstr ""
+
+#: build/view.js:2
+msgid "Rotate left"
+msgstr ""
+
+#: build/view.js:2
+msgid "Rotate right"
+msgstr ""
+
+#: build/view.js:2
+msgid "Flip horizontally"
+msgstr ""
+
+#: build/view.js:2
+msgid "Flip vertically"
+msgstr ""
+
+#: build/view.js:2
+msgid "Download"
+msgstr ""
+
+#: build/view.js:2
+msgid "Video"
+msgstr ""
+
+#: build/view.js:2
+msgid "Embedded page"
+msgstr ""
+
+#: build/view.js:2
+msgid "This item could not be shown."
+msgstr ""
+
+#: build/view.js:2
+msgid "The content for this item was not found on the page."
+msgstr ""
+
+#: build/view.js:2
+msgid "This page cannot be shown here."
+msgstr ""
+
+#: build/view.js:2
+msgid "Open in a new tab"
 msgstr ""
 
 #: build/block.json

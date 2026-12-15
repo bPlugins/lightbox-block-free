@@ -17,7 +17,7 @@ const Audio = ({ attributes, type, mixAllData, id, index, caption, content, ligh
     return checkType(lightboxType, type, 'audio') && (
         <>
             <a
-                data-fancybox={`${mixAllData ? `${id}-allDataGallery` : `${id}-audio-gallery`}`}
+                data-lbb-gallery={`${mixAllData ? `${id}-allDataGallery` : `${id}-audio-gallery`}`}
                 data-caption={sanitizeCaption(caption)}
                 className="lbbmodalbtn"
                 href={safeUrl(content, EAudio)}

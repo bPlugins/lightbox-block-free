@@ -14,13 +14,13 @@ const CloudflareSupport = ({ type, attributes, id, index, content, mixAllData, c
         <div id={`${id}-dialog-content${index}`} className='iframeHidden'>
             <div className="feedPopUpArea">
                 <div className="feedPopUp">
-                    {/* src is set when the lightbox shows this slide (config.js loadLazyIframes) */}
+                    {/* src is set when the lightbox shows this item (config.js showFrames) */}
                     <iframe data-lbb-src={content} className='iframe' />
                 </div>
             </div>
         </div>
 
-        <a data-fancybox={`${mixAllData ? `${id}-allDataGallery` : `${id}-video-gallery`}`} data-src={`#${id}-dialog-content${index}`} data-caption={sanitizeCaption(caption)} className="feedItem" data-thumb-src={thumbnail ? getThumb(thumbnail) : undefined}>
+        <a data-lbb-gallery={`${mixAllData ? `${id}-allDataGallery` : `${id}-video-gallery`}`} data-src={`#${id}-dialog-content${index}`} data-caption={sanitizeCaption(caption)} className="feedItem" data-thumb-src={thumbnail ? getThumb(thumbnail) : undefined}>
             {"button" === lightboxType ? <button className='lbbBtnDesign'><ButtonContent /></button>
                 : <div className={`contentArea ${showContent?.overlyColor && "overlyColor"}`}>
                     <ChildImage altText={altText} img={img} thumbnail={thumbnail} />
