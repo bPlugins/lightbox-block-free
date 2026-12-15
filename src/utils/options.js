@@ -1,55 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { audio, audioIcon, buttonIcon, contentIcon, html, htmlIcon, iframe, iframeIcon, image, imageIcon, newspaper, pdf, pdfIcon, video, videoIcon, youtube, youtubeIcon } from './icons';
-
-export const audioPlayerOpt = [
-	{ label: __('Default', 'lightbox-block'), value: 'default' },
-]
-
-
-export const sliderOpt = [
-	{ label: __('Classic', 'lightbox-block'), value: 'classic' },
-	{ label: __('Modern', 'lightbox-block'), value: 'modern' },
-]
-
-export const ratioOpt = [
-	{ label: __('16:9 - Landscape', 'lightbox-block'), value: '16:9' },
-	{ label: __('4:3 - Horizontal', 'lightbox-block'), value: '4:3' },
-	{ label: __('1:1 - Square', 'lightbox-block'), value: '1:1' },
-	{ label: __('3:4 - Vertical', 'lightbox-block'), value: '3:4' },
-	{ label: __('9:16 - Potrait', 'lightbox-block'), value: '9:16' },
-]
-
-export const captionPOpt = [
-	{ label: __('Overly Center', 'lightbox-block'), value: 'overlyCenter' },
-	{ label: __('Overly Top', 'lightbox-block'), value: 'overlyTop' },
-	{ label: __('Overly Bottom', 'lightbox-block'), value: 'overlyBottom' },
-]
-
-export const imageAnimation = [
-	{ label: __('Default', 'lightbox-block'), value: 'default' },
-	{ label: __('Zoom In', 'lightbox-block'), value: 'zoomIn' },
-	{ label: __('Zoom Out', 'lightbox-block'), value: 'zoomOut' },
-	{ label: __('Rotate In', 'lightbox-block'), value: 'rotateIn' },
-	{ label: __('Rotate Out', 'lightbox-block'), value: 'rotateOut' },
-	{ label: __('Shine', 'lightbox-block'), value: 'shine' },
-]
-
-export const transitionOpt = [
-	{ label: __('Default', 'lightbox-block'), value: 'fade' },
-	{ label: __('Slide', 'lightbox-block'), value: 'slide' },
-	{ label: __('CrossFade', 'lightbox-block'), value: 'crossfade' },
-	{ label: __('Classic', 'lightbox-block'), value: 'classic' }
-]
-
-export const wheelOpt = [
-	{ label: __('Zoom', 'lightbox-block'), value: 'zoom' },
-	{ label: __('Slide', 'lightbox-block'), value: 'slide' },
-]
-
-export const thumbTypeOpt = [
-	{ label: __('Classic', 'lightbox-block'), value: 'classic' },
-	{ label: __('Modern', 'lightbox-block'), value: 'modern' },
-]
+import { audio, buttonIcon, image, newspaper, video } from './icons';
 
 export const layoutOpt = [
 	{ label: __('Default', 'lightbox-block'), value: 'default' },
@@ -113,7 +63,6 @@ export const thumbSizeOpt = [
 export const placeholderOpt = [
 	{ label: __('None', 'lightbox-block'), value: 'none' },
 	{ label: __('Color', 'lightbox-block'), value: 'color' },
-	{ label: __('Blur (LQIP)', 'lightbox-block'), value: 'blur' },
 ]
 
 export const loadedEffectOpt = [

@@ -1,12 +1,10 @@
 import { checkType, safeUrl, sanitizeCaption } from '../../utils/functions';
-import Caption from '../layout/Child/Caption';
 import ChildImage from '../layout/Child/ChildImage';
 import { useFullLookup } from '../../utils/responsiveImages';
 import { useThumbLookup } from '../../utils/responsiveImages';
 
-const Image = ({ attributes, type, mixAllData, id, caption, content, EImage, lightboxType, img, captionPosition, ButtonContent, altText, thumbnail }) => {
+const Image = ({ type, mixAllData, id, caption, content, EImage, lightboxType, ButtonContent, altText, thumbnail }) => {
 
-    const { content: showContent } = attributes;
     const getFull = useFullLookup();
     // Lightbox thumbnail strip: small thumb even before the grid image has loaded
     const getThumb = useThumbLookup();
@@ -30,9 +28,8 @@ const Image = ({ attributes, type, mixAllData, id, caption, content, EImage, lig
             {"button" === lightboxType ? (
                 <button className='lbbBtnDesign'><ButtonContent /></button>
             ) : (
-                <div className={`contentArea ${showContent?.overlyColor && "overlyColor"}`}>
-                    <ChildImage altText={altText} img={img} thumbnail={content} contentNullThumbs={thumbnail} />
-                    <Caption showContent={showContent} caption={caption} captionPosition={captionPosition} />
+                <div className='contentArea'>
+                    <ChildImage altText={altText} thumbnail={content} />
                 </div>
             )}
         </a>

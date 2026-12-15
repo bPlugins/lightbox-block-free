@@ -3,7 +3,7 @@ import Content from '../MediaType/Content';
 import Image from '../MediaType/Image';
 import Video from '../MediaType/Video';
 
-const CheckContentType = ({ commonProps, imageTypeNotSupport, activeIndex, EAudio, EVideo, setActiveIndex, setOpen, index, item, isOpen, Modal, ContentArea, custom, mixAllData, content, EImage, EPdf, attributes }) => {
+const CheckContentType = ({ commonProps, imageTypeNotSupport, activeIndex, EAudio, EVideo, setActiveIndex, setOpen, index, item, isOpen, Modal, ContentArea, custom, mixAllData, content, EImage, attributes }) => {
     return <>
         <Image {...commonProps} {...imageTypeNotSupport} mixAllData={mixAllData} content={content} EImage={EImage} attributes={attributes} />
 

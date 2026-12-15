@@ -1,4 +1,4 @@
-// Lazy load loading icon (Free: default spinner; more styles in Pro)
+// Lazy load loading icon: a spinner
 .lbbSpinner {
 	display: inline-block;
 	position: relative;
@@ -7,10 +7,6 @@
 	height: var(--lbbIconSize, 28px);
 	color: #888888;
 	--lbbIconStroke: max(2px, calc(var(--lbbIconSize, 28px) / 9));
-
-	i {
-		display: none;
-	}
 
 	&.lbbSpinner-spinner {
 		border: var(--lbbIconStroke) solid currentColor;

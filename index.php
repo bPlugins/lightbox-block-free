@@ -1,12 +1,15 @@
 <?php
 /**
  * Plugin Name: All In One Lightbox – show any media in beautiful popups
+ * Plugin URI: https://bplugins.com/products/lightbox-block/
  * Description: Lightbox block is an excellent choice for your WordPress Lightbox Block.
- * Version: 1.3.1
+ * Version: 1.4.0
+ * Requires at least: 6.5
+ * Requires PHP: 7.1
  * Author: bPlugins
- * Author URI: http://bplugins.com
+ * Author URI: https://bplugins.com
  * License: GPLv2 or later
- * License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: lightbox-block
  */
 
@@ -14,48 +17,18 @@
 if (!defined('ABSPATH')) {exit;}
 
     // Constant
-    if (defined('WP_DEBUG') && WP_DEBUG === true) {
-        define('LBB_LIGHTBOX_PLUGIN_VERSION', time());
-    } else {
-        define('LBB_LIGHTBOX_PLUGIN_VERSION', '1.3.1');
-    }
+    define('LBB_LIGHTBOX_PLUGIN_VERSION', '1.4.0');
     
     define('LBB_LIGHTBOX_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
     define('LBB_LIGHTBOX_DIR_URL', plugin_dir_url(__FILE__));
     define('LBB_LIGHTBOX_DIR_PATH', plugin_dir_path(__FILE__));
     
-    // Create a helper function for easy SDK access.
+    // Lightbox Block Pro looks for this function to tell that the free plugin is loaded. It does nothing else.
     if (!function_exists('lbb_fs')) {
         function lbb_fs()
         {
-            global $lbb_fs;
-
-            if (!isset($lbb_fs)) {
-                 
-                require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
-
-                $lbbConfig = (array(
-                    'id' => '13492',
-                    'slug' => 'lightbox-block',
-                    'type' => 'plugin',
-                    'public_key' => 'pk_8346b668170b2e4c33255d896d15c',
-                    'is_premium' => false,
-                    'menu' => array(
-                        'slug'           => 'edit.php?post_type=lbb',
-                        'first-path'  =>  'edit.php?post_type=lbb&page=lightbox-block#/pricing',
-                        'support'     => false,
-                    )
-                    
-                ));
-                $lbb_fs = fs_lite_dynamic_init( $lbbConfig );
-            }
-            return $lbb_fs;
+            return null;
         }
-
-        // Init Freemius.
-        lbb_fs();
-        // Signal that SDK was initiated.
-        do_action('lbb_fs_loaded');
     }
 
     // Light Box
@@ -67,23 +40,7 @@ if (!defined('ABSPATH')) {exit;}
                 add_action('init', [$this, 'onInit']);
                 add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets'], 10);
                 add_action('wp_ajax_bpllb_get_image_id', [$this, 'bpllb_get_image_id']);
-                add_action('wp_enqueue_scripts', [$this, 'lbb_custom_popup']);
                 add_filter( 'plugin_action_links', [$this, 'plugin_action_links'], 10, 2 ); 
-            }
-
-            public function lbb_custom_popup(){
-                global $post;
-
-                if ( ! is_singular() || ! ( $post instanceof WP_Post ) ) {
-                    return;
-                }
-
-                if ( ! has_block( 'lbb/lightbox', $post ) && ! has_shortcode( $post->post_content, 'lbb-lightbox-block' ) ) {
-                    return;
-                }
-
-                wp_enqueue_script('lbb-custom-popup',  LBB_LIGHTBOX_DIR_URL . 'build/custom-popup.js', [], LBB_LIGHTBOX_PLUGIN_VERSION, true);
-                wp_enqueue_style( 'lbb-custom-popup', LBB_LIGHTBOX_DIR_URL. 'build/custom-popup.css', [], LBB_LIGHTBOX_PLUGIN_VERSION );
             }
 
             function onInit(){
@@ -91,16 +48,11 @@ if (!defined('ABSPATH')) {exit;}
             }
 
             public function enqueueBlockAssets(){
-                wp_register_style( 'fontAwesome', LBB_LIGHTBOX_ASSETS_DIR . 'css/font-awesome.min.css', [], '6.5.2' ); // Icon — enqueued via block.json when block is present
+                wp_register_style( 'fontAwesome', LBB_LIGHTBOX_ASSETS_DIR . 'css/font-awesome.min.css', [], '6.4.2' ); // Icon — enqueued via block.json when block is present
                 
-                wp_register_style('fancyapps-carousel', LBB_LIGHTBOX_ASSETS_DIR . 'css/carousel.css', [], '5.0');
-                wp_register_style('fancyapps-thum', LBB_LIGHTBOX_ASSETS_DIR . 'css/carousel-thum.css', [], '5.0');
                 wp_register_style('lbb-shortcode', LBB_LIGHTBOX_ASSETS_DIR . 'css/shortcode.css', [], LBB_LIGHTBOX_PLUGIN_VERSION);
 
                 wp_register_style('lbb-plyr-style', LBB_LIGHTBOX_ASSETS_DIR . 'css/plyr.min.css', [], LBB_LIGHTBOX_PLUGIN_VERSION);
-
-                wp_register_script('fancyapps-carousel', LBB_LIGHTBOX_ASSETS_DIR . 'js/carousel.js', [], '5.0', true);
-                wp_register_script('fancyapps-thum', LBB_LIGHTBOX_ASSETS_DIR . 'js/carousel-thum.js', [], '5.0', true);
 
                 wp_register_script('lbb-plyr-script', LBB_LIGHTBOX_ASSETS_DIR . 'js/plyr.min.js', [], LBB_LIGHTBOX_PLUGIN_VERSION, true);
                 wp_register_script('lbb-shortcode', LBB_LIGHTBOX_ASSETS_DIR . 'js/shortcode.js', [], LBB_LIGHTBOX_PLUGIN_VERSION, true);
@@ -163,7 +115,7 @@ if (!defined('ABSPATH')) {exit;}
 
                 $dashboardLink = admin_url( 'edit.php?post_type=lbb&page=lightbox-block' );
 
-                $links['dashboard'] = sprintf( '<a href="%s" style="%s" target="_blank">%s</a>', $dashboardLink, 'color:#4527a4;font-weight:bold', __( 'Dashboard!', 'lightbox-block' ) );
+                $links['dashboard'] = sprintf( '<a href="%s">%s</a>', esc_url( $dashboardLink ), esc_html__( 'Dashboard', 'lightbox-block' ) );
             }
  
             return $links;

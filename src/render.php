@@ -1,18 +1,12 @@
 <?php
     if ( ! defined( 'ABSPATH' ) ) exit;
     $id = wp_unique_id( 'lbbLightBox-' );
-    extract($attributes);
 
     $lightboxType = $attributes['lightboxType'] ?? '';
-    $items        = $attributes['items'] ?? []; 
+    $items        = is_array( $attributes['items'] ?? null ) ? $attributes['items'] : [];
+    $lazyLoad     = $attributes['lazyLoad'] ?? [];
+    $columns      = $attributes['columns'] ?? [];
      
-    if ($attributes['layout'] == 'slider') {
-        wp_enqueue_script('fancyapps-carousel');
-        wp_enqueue_script('fancyapps-thum');
-        wp_enqueue_style('fancyapps-carousel');
-        wp_enqueue_style('fancyapps-thum');
-    }
-
     $contentBlock = [];
 
     // Images inside our own "content" items already open in this block's lightbox, so Auto Lightbox skips them
@@ -29,21 +23,26 @@
     }
     if ( class_exists( 'LBBAutoLightbox' ) ) LBBAutoLightbox::$paused--;
 
-    // Item URLs come from post content (Contributor+), so only http(s) or relative URLs reach view.js
+    // Item URLs come from post content (Contributor+), so only http(s) or relative URLs reach view.js.
+    // Every item but "content" (block markup, rendered above) holds a URL
     foreach ( $items as $index => $item ) {
         $type = in_array( $lightboxType, [ 'gallery', 'button' ], true ) ? ( $item['type'] ?? '' ) : $lightboxType;
-        if ( in_array( $type, [ 'image', 'video', 'youtube', 'audio', 'pdf', 'iframe' ], true ) && isset( $item['content'] ) ) {
-            $items[ $index ]['content'] = esc_url_raw( (string) $item['content'], [ 'http', 'https' ] );
+        if ( 'content' !== $type && isset( $item['content'] ) ) {
+            $items[ $index ]['content'] = is_string( $item['content'] ) ? esc_url_raw( $item['content'], [ 'http', 'https' ] ) : '';
         }
         if ( isset( $item['thumbnail'] ) ) {
             $items[ $index ]['thumbnail'] = esc_url_raw( (string) $item['thumbnail'], [ 'http', 'https' ] );
+            // Older blocks saved a remote placeholder thumbnail: show the copy bundled with the plugin
+            if ( 'https://bblockswp.com/wp-content/demo/img/green-hill.jpg' === $items[ $index ]['thumbnail'] ) {
+                $items[ $index ]['thumbnail'] = LBB_LIGHTBOX_ASSETS_DIR . 'img/placeholder.svg';
+            }
         }
     }
     $attributes['items'] = $items;
 
     // Responsive images map: grid thumbnail URL => smaller sizes + srcset, read by view.js
     $lazySettings = wp_parse_args( is_array( $lazyLoad ?? null ) ? $lazyLoad : [], [ 'enabled' => true, 'thumbSize' => 'large' ] );
-    $lazyEnabled = (bool) apply_filters( 'lbb_lazy_load_enabled', rest_sanitize_boolean( $lazySettings['enabled'] ), $attributes );
+    $lazyEnabled = rest_sanitize_boolean( $lazySettings['enabled'] );
     $thumbSize = in_array( $lazySettings['thumbSize'], array_merge( get_intermediate_image_sizes(), [ 'full' ] ), true ) ? $lazySettings['thumbSize'] : 'large';
     $responsive = [ 'lazy' => $lazyEnabled, 'images' => [] ];
     $useWebp = ! empty( $lazySettings['webp'] ) && class_exists( 'LBBWebP' ) && LBBWebP::supported();
@@ -54,10 +53,10 @@
         $vw = function ( $count ) {
             return (int) ceil( 100 / max( 1, (int) $count ) ) . 'vw';
         };
-        $sizes = 'slider' === $layout ? '100vw' : sprintf( '(max-width: 576px) %s, (max-width: 768px) %s, %s', $vw( $cols['mobile'] ), $vw( $cols['tablet'] ), $vw( $cols['desktop'] ) );
-        $eagerCount = 'slider' === $layout ? 1 : max( 1, (int) $cols['desktop'] );
-        // Default Large is too small for full-width galleries (slider, one column): their srcset may go up to the original
-        $srcsetCap = ( 'large' === $thumbSize && ( 'slider' === $layout || 1 === (int) $cols['desktop'] ) ) ? 'full' : $thumbSize;
+        $sizes = sprintf( '(max-width: 576px) %s, (max-width: 768px) %s, %s', $vw( $cols['mobile'] ), $vw( $cols['tablet'] ), $vw( $cols['desktop'] ) );
+        $eagerCount = max( 1, (int) $cols['desktop'] );
+        // Default Large is too small for full-width galleries (one column): their srcset may go up to the original
+        $srcsetCap = ( 'large' === $thumbSize && 1 === (int) $cols['desktop'] ) ? 'full' : $thumbSize;
         $stripScheme = function ( $url ) {
             return preg_replace( '#^https?:#i', '', (string) $url );
         };

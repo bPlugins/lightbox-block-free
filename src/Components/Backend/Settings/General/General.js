@@ -5,13 +5,11 @@ import { PanelBody, PanelRow, SelectControl, RangeControl, Button, Dashicon, __e
 
 import { HelpPanel, IconControl, Label, ItemsPanel, BtnGroup, Notice, Badge, HelpTooltip, ColorControl } from '../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
-import { AdvertiseCard, BControlPro, BtnGroupPro, PremiumBadge, PremiumPanel, SelectControlPro } from '../../../../../../bpl-tools/ProControls';
 import { placeholderImg } from '../../../../utils/links';
-import { layoutOpt, lbType, pxUnit, perUnit, emUnit, ratioOpt, sliderOpt, thumbSizeOpt, loadedEffectOpt, placeholderOpt } from '../../../../utils/options';
+import { layoutOpt, lbType, pxUnit, perUnit, emUnit, thumbSizeOpt, loadedEffectOpt, placeholderOpt } from '../../../../utils/options';
 import Item from './Item';
 import { useEffect } from 'react';
 import UploadGallery from '../../UploadGallery';
-import { adminUrl } from '../../../../utils/functions';
 import CropPositionGrid from '../../../../utils/CropPositionGrid';
 import { getLazyLoad, lazyOverrides } from '../../../../utils/responsiveImages';
 import LazyConflictNotice from '../../LazyConflictNotice';
@@ -26,7 +24,7 @@ const helpLabel = (label, text) => <>{label}<HelpTooltip text={text} /></>;
 const General = ({ attributes, setAttributes, isBtnType, updateAttr }) => {
 
     const [device, setDevice] = useState('desktop');
-    const { lightboxType, items, layout, image, columns, columnGap, rowGap, content, galleryIcon, button, sliderHeight, slider } = attributes
+    const { lightboxType, items, layout, image, columns, columnGap, rowGap, content, galleryIcon, button } = attributes
     // Defaults + this block's changed options; only the changed key is saved (keeps Pro's site-wide settings working after an upgrade)
     const lazyLoad = getLazyLoad(attributes.lazyLoad);
     const setLazy = (key, val) => setAttributes({ lazyLoad: { ...lazyOverrides(attributes.lazyLoad), [key]: val } });
@@ -100,43 +98,21 @@ const General = ({ attributes, setAttributes, isBtnType, updateAttr }) => {
             <PanelBody title={__('Layout', 'lightbox-block')} className="bPlPanelBody" initialOpen={false} >
                 <ToggleControl label={__('Showing the icon', 'lightbox-block')} checked={galleryIcon} onChange={(val) => { setAttributes({ galleryIcon: val }); }} />
 
-                <SelectControl label={__('Layout', 'lightbox-block')} className='mt10' labelPosition="side" value={layout} options={layoutOpt} onChange={(val) => { setAttributes({ layout: val }) }} __nextHasNoMarginBottom />
+                <SelectControl label={__('Layout', 'lightbox-block')} className='mt10' labelPosition="side" value={'masonry' === layout ? 'masonry' : 'default'} options={layoutOpt} onChange={(val) => { setAttributes({ layout: val }) }} __nextHasNoMarginBottom />
 
-                {
-                    layout !== "slider" && <>
-                        {/* column define option  */}
-                        <PanelRow className='mt20'>
-                            <Label mt='0'>{__('Columns:', 'lightbox-block')}</Label>
-                            <BDevice device={device} onChange={val => setDevice(val)} />
-                        </PanelRow>
-                        <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
-                    </>
-                }
+                {/* column define option  */}
+                <PanelRow className='mt20'>
+                    <Label mt='0'>{__('Columns:', 'lightbox-block')}</Label>
+                    <BDevice device={device} onChange={val => setDevice(val)} />
+                </PanelRow>
+                <RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
 
                 {/* column Gap  */}
                 <UnitControl className='mt20' label={__('Column Gap:', 'lightbox-block')} labelPosition='left' value={columnGap} onChange={val => setAttributes({ columnGap: val })} units={[pxUnit(30), perUnit(3), emUnit(2)]} isResetValueOnUnitChange={true} />
-                {
-                    layout !== "slider" &&
-                    <UnitControl className='mt20' label={__('Row Gap:', 'lightbox-block')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
-                }
-                <Notice status='premium' isIcon={true}>{__('Slider Layout are available in the Premium version.', 'lightbox-block')}</Notice>
+                <UnitControl className='mt20' label={__('Row Gap:', 'lightbox-block')} labelPosition='left' value={rowGap} onChange={val => setAttributes({ rowGap: val })} units={[pxUnit(40), perUnit(3), emUnit(2.5)]} isResetValueOnUnitChange={true} />
+                <Notice status='premium' isIcon={true}>{__('Slider layout, pagination, image aspect ratio and fit, and captions and overlay on the gallery are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
             </PanelBody>
         }
-
-
-        {/* Pagination is a Pro feature */}
-        {
-            !isBtnType && 'slider' !== layout && <PanelBody className='bPlPanelBody' title={<> {__('Pagination', 'lightbox-block')}<PremiumBadge />
-            </>} initialOpen={false}>
-                <PremiumPanel title={__('Pagination', 'lightbox-block')} description={__('Load More button, Infinite Scroll and Numbered Pages for big galleries, with items per page and a "Showing X of Y" counter, are available in the Premium version.', 'lightbox-block')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/lightbox-block/#demos' />
-            </PanelBody>
-        }
-
-        {
-            layout !== "masonry" && <PanelBody className='bPlPanelBody' title={<> {__('Image Aspect Ratio', 'lightbox-block')}<PremiumBadge />
-            </>} initialOpen={false}>
-                <PremiumPanel title={__('Ratio & Image Fit', 'lightbox-block')} description={__('Image Aspect Ratio(Landscape, Square, Potrait, Vertical and Horizontal) and Image Fit (show whole images in the grid, without cropping) are available in the Premium version.', 'lightbox-block')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/lightbox-block/#demos' />
-            </PanelBody>}
 
         {/* Lazy load & image loading — every type except button (no thumbnails there) */}
         {
@@ -222,13 +198,13 @@ const General = ({ attributes, setAttributes, isBtnType, updateAttr }) => {
                     className='mt15'
                     label={helpLabel(__('Placeholder', 'lightbox-block'), __('What fills the box before the image arrives.', 'lightbox-block'))}
                     labelPosition='side'
-                    value={'blur' === lazyLoad?.placeholder ? 'color' : (lazyLoad?.placeholder || 'none')}
-                    options={placeholderOpt.filter(opt => 'blur' !== opt.value)}
+                    value={'color' === lazyLoad?.placeholder ? 'color' : 'none'}
+                    options={placeholderOpt}
                     onChange={val => setLazy('placeholder', val)}
                     __nextHasNoMarginBottom
                 />
 
-                {'none' !== (lazyLoad?.placeholder || 'none') && <ColorControl label={__('Placeholder Color', 'lightbox-block')} value={lazyLoad?.placeholderColor} onChange={val => setLazy('placeholderColor', val)} defaultColor='#f0f0f1' />}
+                {'color' === lazyLoad?.placeholder && <ColorControl label={__('Placeholder Color', 'lightbox-block')} value={lazyLoad?.placeholderColor} onChange={val => setLazy('placeholderColor', val)} defaultColor='#f0f0f1' />}
 
                 <ToggleControl
                     className='mt15'
@@ -253,14 +229,6 @@ const General = ({ attributes, setAttributes, isBtnType, updateAttr }) => {
                 <IconControl className='mt20' value={button.icon} onChange={val => updateAttr('button', 'icon', val)} isSize={false} isColor={false} />
             </PanelBody>
         }
-
-        {
-            lightboxType !== 'button' && <PanelBody className='bPlPanelBody' title={<> {__('Gallery', 'lightbox-block')}<PremiumBadge />
-            </>} initialOpen={false}>
-                <PremiumPanel title={__('Gallery', 'lightbox-block')} description={__('Show Caption, Show Overlay and lightbox Caption are available in the Premium version.', 'lightbox-block')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/lightbox-block/#demos' />
-            </PanelBody>}
-
-        <AdvertiseCard planLink={adminUrl()} />
     </>
 }
 export default General;

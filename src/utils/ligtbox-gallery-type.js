@@ -1,4 +1,4 @@
-import { audioIcon, buttonIcon, contentIcon, htmlIcon, iframeIcon, imageIcon, pdfIcon, videoIcon, youtubeIcon } from './icons';
+import { audioIcon, buttonIcon, contentIcon, imageIcon, videoIcon } from './icons';
 
 export const lightbox_type = [
     {
@@ -40,36 +40,5 @@ export const lightbox_type = [
         class: "content",
         type: "content",
         status: true
-    }
-]
-
-export const pro_lightbox_types = [
-    {
-        icon: pdfIcon(40),
-        title: "PDF Viewer",
-        desc: "View PDF documents inline",
-        class: "pdf",
-        type: "pdf"
-    },
-    {
-        icon: youtubeIcon(40),
-        title: "YouTube",
-        desc: "Watch youtube videos",
-        class: "youtube",
-        type: "youtube"
-    },
-    {
-        icon: iframeIcon(40),
-        title: "Iframe",
-        desc: "Open website in iframe",
-        class: "website",
-        type: "iframe"
-    },
-    {
-        icon: htmlIcon(40),
-        title: "HTML Code",
-        desc: "Render custom HTML content",
-        class: "html",
-        type: "html"
     }
 ]

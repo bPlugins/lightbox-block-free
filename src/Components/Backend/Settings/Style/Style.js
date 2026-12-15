@@ -1,21 +1,17 @@
 
 import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
-import { captionPOpt, imageAnimation, pxUnit, perUnit, btnSopt, btnTypeOpt, aligns, } from '../../../../utils/options';
-import { PanelBody, PanelRow, SelectControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl, __experimentalBorderControl as BorderControl, __experimentalNumberControl as NumberControl, RangeControl } from '@wordpress/components';
+import { pxUnit, perUnit, btnSopt, btnTypeOpt, aligns, } from '../../../../utils/options';
+import { PanelBody, PanelRow, SelectControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl, __experimentalBorderControl as BorderControl, RangeControl } from '@wordpress/components';
 import { produce } from 'immer';
-import { Label, BtnGroup, Typography, ColorsControl, ColorControl, Notice } from '../../../../../../bpl-tools/Components';
-import { BControlPro, PremiumBadge, PremiumPanel } from '../../../../../../bpl-tools/ProControls';
+import { Label, BtnGroup, Typography, ColorsControl, Notice } from '../../../../../../bpl-tools/Components';
 import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
-import { adminUrl } from '../../../../utils/functions';
 
 const Style = ({ attributes, setAttributes, updateAttr, isBtnType }) => {
 
-    const { lightboxType, content, img, caption, imgBorder, overlyColor, playerColor, btnStyle, captionTypo, captionColors, btnWidth, btnHeight, btnType, btnColors, btnAlign, btnTypo, btnHovColors, btnPadding, btnBorder, button, btnSpaceBetween, btnRadius, audio, popupTheme, layout, slider, items } = attributes;
+    const { lightboxType, imgBorder, btnStyle, btnWidth, btnHeight, btnType, btnColors, btnAlign, btnTypo, btnHovColors, btnPadding, btnBorder, button, btnSpaceBetween, btnRadius, popupTheme } = attributes;
     const { closeIconColors, closeIconHColor } = popupTheme;
     const [device, setDevice] = useState('desktop');
-
-    const { player, typo } = audio;
 
     return <>  {
         'button' !== lightboxType && <>
@@ -25,22 +21,10 @@ const Style = ({ attributes, setAttributes, updateAttr, isBtnType }) => {
                 <BorderControl className="mb20" value={imgBorder} onChange={(value) => setAttributes({ imgBorder: value })}
                 />
 
-                <Notice status='premium' isIcon={true}>{__('Border Radius, Hover Effect are available in the Premium version.', 'lightbox-block')}</Notice>
+                <Notice status='premium' isIcon={true}>{__('Border radius, hover effects, caption style, pagination style and player color are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
             </PanelBody>
         </>
     }
-        {/* Pagination look is a Pro feature (with Pagination itself) */}
-        {'button' !== lightboxType && 'slider' !== layout &&
-            <PanelBody className='bPlPanelBody' title={<> {__('Pagination', 'lightbox-block')}<PremiumBadge />
-            </>} initialOpen={false}>
-                <PremiumPanel title={__('Pagination Style', 'lightbox-block')} description={__('Load More button and page-number style (filled or outline, color, text color, corner radius) for each gallery are available in the Premium version.', 'lightbox-block')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/lightbox-block/#demos' />
-            </PanelBody>}
-
-        {((lightboxType === 'gallery' && items.some(item => item.type === "video")) || lightboxType === 'video') &&
-            <PanelBody className='bPlPanelBody' title={<> {__('Player', 'lightbox-block')}<PremiumBadge />
-            </>} initialOpen={false}>
-                <PremiumPanel title={__('Controls Color', 'lightbox-block')} description={__('Player controls are available in the Premium version.', 'lightbox-block')} pricingUrl={adminUrl()} demoUrl='https://bplugins.com/products/lightbox-block/#demos' />
-            </PanelBody>}
 
         {
             isBtnType && <PanelBody className='bPlPanelBody lbbPanelBody' title={__('Button', 'lightbox-block')} initialOpen={true}>
@@ -189,12 +173,6 @@ const Style = ({ attributes, setAttributes, updateAttr, isBtnType }) => {
 
             <ColorsControl className='' label={__('Hover Colors', 'lightbox-block')} value={closeIconHColor} onChange={val => updateAttr('popupTheme', 'closeIconHColor', val)} />
         </PanelBody>
-
-        {
-            layout === "slider" && <PanelBody className='bPlPanelBody lbbPanelBody' title={__('Arrow', 'lightbox-block')} initialOpen={false}>
-                <ColorsControl label={__('Colors', 'lightbox-block')} value={slider?.arrowColors} className="mt10" onChange={val => updateAttr('slider', 'arrowColors', val)} />
-            </PanelBody>
-        }
 
     </>
 }

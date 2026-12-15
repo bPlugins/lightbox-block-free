@@ -3,11 +3,11 @@ import CloudflareSupport from './Cloudflarestream/CloudflareSupport';
 import CloudflarestreamNotSupport from './Cloudflarestream/CloudflarestreamNotSupport';
 
 
-const Video = ({ attributes, type, content, mixAllData, id, caption, EVideo, lightboxType, img, thumbnail, captionPosition, galleryIcon, ButtonContent, index, altText }) => {
+const Video = ({ type, content, mixAllData, id, caption, EVideo, lightboxType, thumbnail, galleryIcon, ButtonContent, index, altText }) => {
 
-    const cloudProps = { type, mixAllData, id, caption, content, lightboxType, img, thumbnail, captionPosition, galleryIcon, ButtonContent, attributes, altText }
+    const cloudProps = { type, mixAllData, id, caption, content, lightboxType, thumbnail, galleryIcon, ButtonContent, altText }
 
-    const isVideo = checkType(lightboxType, type, 'video') || checkType(lightboxType, type, 'youtube');
+    const isVideo = checkType(lightboxType, type, 'video');
 
     return <>
         {

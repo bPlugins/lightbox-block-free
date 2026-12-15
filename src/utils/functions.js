@@ -9,6 +9,10 @@ export const adminUrl = (isFreemiusFile) => {
   return window.location.origin + premiumPath;
 }
 
+// Gallery types and item types of this plugin; a block saved with others (PDF, YouTube, iFrame, HTML) shows nothing for them
+export const LIGHTBOX_TYPES = ['button', 'gallery', 'audio', 'video', 'content'];
+export const ITEM_TYPES = ['image', 'audio', 'video', 'content'];
+
 export const checkType = (lightboxType, type, t) => {
 
   if (lightboxType === t) {
@@ -17,16 +21,7 @@ export const checkType = (lightboxType, type, t) => {
   return (['button', 'gallery'].includes(lightboxType)) && t === type
 }
 
-export const ratioCheck = (val = "9:16") => {
-  const [width, height] = val.split(':');
-  const result = (parseInt(height) / parseInt(width)) * 100;
-  return result;
-}
-
-// Grid image fit: cover | containPortrait | contain (older Pro blocks only have the fitPortrait toggle)
-export const getImageFit = (image) => image?.fit || (image?.fitPortrait ? 'containPortrait' : 'cover');
-
-// Lightbox caption HTML: tags of bpl-tools sanitizeHTML, http/https links only (mailto: and tel: are Pro).
+// Lightbox caption HTML: tags of bpl-tools sanitizeHTML, http/https links only.
 // No style/class: a caption link could be stretched invisibly over the whole lightbox (clickjacking)
 const captionTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
 const captionAttrs = ['href', 'target', 'rel'];
@@ -73,26 +68,7 @@ export const sanitizeGridCaption = (input) => {
   return doc.body.innerHTML;
 }
 
-export const getNumber = (val) => {
-  const colGap = val;
-  const columnGap = colGap.match(/\d/g);
-  const gutterX = parseInt(columnGap.join(""));
-  return gutterX;
-}
-
 export const getBoxValue = object => Object.values(object).join(" ");
-
-
-export function loadFrameIfNotLoaded(iframe) {
-
-  if (iframe && iframe.contentDocument !== null) {
-    const source = iframe.src;
-    iframe.src = source;
-    setTimeout(() => {
-      loadFrameIfNotLoaded(iframe);
-    }, 1200);
-  }
-}
 
 
 export const manageVideo = (player) => {
@@ -124,7 +100,7 @@ export const checkUrlImage = (url) => {
   return hasImageExtension || isDataImage;
 }
 
-export const isAudioVideoOrYouTube = (content) => {
+export const isAudioOrVideo = (content) => {
   if (typeof content !== 'string') return false;
 
   const lowerContent = content.toLowerCase();
@@ -143,58 +119,7 @@ export const isAudioVideoOrYouTube = (content) => {
     lowerContent.startsWith('data:audio/') ||
     lowerContent.startsWith('data:video/');
 
-  // Check if it's a YouTube URL (regular or short)
-  const isYouTube =
-    lowerContent.includes('youtube.com/watch') ||
-    lowerContent.includes('youtu.be/');
-
-  return hasMediaExtension || isDataMedia || isYouTube;
-}
-
-export const isPdf = (content) => {
-  if (typeof content !== 'string') return false;
-
-  const lowerContent = content.toLowerCase();
-
-  // Check if it ends with .pdf extension
-  const hasPdfExtension = lowerContent.endsWith('.pdf');
-
-  // Check if it’s a Base64 data URL for PDF
-  const isDataPdf = lowerContent.startsWith('data:application/pdf');
-
-  return hasPdfExtension || isDataPdf;
-}
-
-export const isWebsite = (content) => {
-  if (typeof content !== 'string') return false;
-
-  try {
-    const url = new URL(content);
-    // Check if the protocol is http or https
-    return url.protocol === 'http:' || url.protocol === 'https:';
-  } catch (error) {
-    // If it throws, it's not a valid URL
-    return false;
-  }
-}
-
-export const isHtml = (content) => {
-  if (typeof content !== 'string') return false;
-
-  const trimmed = content.trim();
-
-  // Quick check: HTML usually starts and ends with angle brackets
-  const looksLikeHtml = /^<([a-z]+)([^>]*?)>([\s\S]*?)<\/\1>$/.test(trimmed);
-
-  // Alternatively, check for common HTML tags
-  const commonHtmlTags = [
-    '<html', '<div', '<span', '<p', '<a', '<body', '<head',
-    '<title', '<h1', '<h2', '<h3', '<img', '<ul', '<li', '<script', '<style'
-  ];
-
-  const containsHtmlTag = commonHtmlTags.some(tag => trimmed.toLowerCase().includes(tag));
-
-  return looksLikeHtml || containsHtmlTag;
+  return hasMediaExtension || isDataMedia;
 }
 
 /**
@@ -221,6 +146,16 @@ export const isCloudflareStream = (url) => {
   try {
     const { protocol, hostname } = new URL(url);
     return 'https:' === protocol && ('cloudflarestream.com' === hostname || hostname.endsWith('.cloudflarestream.com'));
+  } catch {
+    return false;
+  }
+}
+
+// YouTube and Vimeo pages: a Video item plays only video files and Cloudflare Stream, so these are left out
+export const isVideoSite = (url) => {
+  try {
+    const { hostname } = new URL(url, window.location.href);
+    return /(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com)$/i.test(hostname);
   } catch {
     return false;
   }

@@ -159,33 +159,6 @@ html :where(.lbbContent80 .wp-block) {
 				}
 			}
 
-			.lbb-pro-tag {
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%) scale(0.3);
-				opacity: 0;
-				transition: all 0.4s ease;
-				z-index: 10;
-
-				.ch-pro {
-					background: #fff;
-					color: #110e0e;
-					font-weight: 500;
-					font-size: 12px;
-					padding: 4px 8px;
-					border-radius: 12px;
-					box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-					pointer-events: none;
-
-				}
-			}
-
-			&:hover>.lbb-pro-tag {
-				opacity: 1;
-				transform: translate(-50%, -50%) scale(1);
-			}
-
 			.video {
 				color: #ef4444;
 			}
@@ -194,24 +167,8 @@ html :where(.lbbContent80 .wp-block) {
 				color: #10b981;
 			}
 
-			.pdf {
-				color: #3b82f6;
-			}
-
-			.youtube {
-				color: #dc2626;
-			}
-
 			.image {
 				color: #8b5cf6;
-			}
-
-			.website {
-				color: #06b6d4;
-			}
-
-			.html {
-				color: #f97316;
 			}
 
 			.content {
@@ -223,100 +180,9 @@ html :where(.lbbContent80 .wp-block) {
 			}
 
 			.marketing {
-				margin-top: 28px;
-
-				.marketing-inner {
-					display: flex;
-					flex-direction: column;
-					align-items: center;
-					gap: 14px;
-					background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-					border: 1px solid rgba(255, 255, 255, 0.12);
-					border-radius: 16px;
-					padding: 24px 28px;
-				}
-
-				.marketing-badge {
-					background: linear-gradient(90deg, #f59e0b, #ef4444);
-					color: #fff;
-					font-size: 11px;
-					font-weight: 700;
-					letter-spacing: 1.5px;
-					text-transform: uppercase;
-					padding: 4px 14px;
-					border-radius: 20px;
-				}
-
-				.marketing-headline {
-					margin: 0;
-					font-size: 15px;
-					color: #e2e8f0;
-					font-weight: 400;
-
-					strong {
-						color: #fff;
-						font-weight: 700;
-					}
-				}
-
-				.marketing-types {
-					display: flex;
-					gap: 10px;
-					flex-wrap: wrap;
-					justify-content: center;
-				}
-
-				.marketing-type {
-					display: inline-flex;
-					align-items: center;
-					gap: 6px;
-					padding: 6px 14px;
-					border-radius: 8px;
-					font-size: 13px;
-					font-weight: 600;
-					background: rgba(255, 255, 255, 0.08);
-					border: 1px solid rgba(255, 255, 255, 0.14);
-					color: #fff;
-					transition: background 0.2s;
-
-					&.pdf {
-						color: #60a5fa;
-					}
-
-					&.iframe {
-						color: #34d399;
-					}
-
-					&.youtube {
-						color: #f87171;
-					}
-
-					&.html {
-						color: #fb923c;
-					}
-
-					svg {
-						flex-shrink: 0;
-					}
-				}
-
-				.marketing-cta {
-					display: inline-block;
-					background: linear-gradient(90deg, #146ef5, #7c3aed);
-					color: #fff !important;
-					font-size: 14px;
-					font-weight: 600;
-					padding: 10px 26px;
-					border-radius: 8px;
-					text-decoration: none !important;
-					transition: opacity 0.2s, transform 0.2s;
-					margin-top: 4px;
-
-					&:hover {
-						opacity: 0.88;
-						transform: translateY(-1px);
-					}
-				}
+				margin: 28px 0 0;
+				font-size: 13px;
+				color: #50575e;
 			}
 		}
 
@@ -429,114 +295,6 @@ html :where(.lbbContent80 .wp-block) {
 }
 
 
-.lbbProModal {
-
-	.components-modal__content {
-		margin-top: 30px;
-
-		.components-modal__header {
-			padding-top: 10px;
-
-			.components-modal__header-heading-container {
-				margin-bottom: 10px;
-			}
-		}
-	}
-
-	.proList {
-
-
-		.title {
-			font-size: 17px;
-			margin: 0px 0;
-			margin-top: 0px;
-			font-weight: 600;
-			color: #333;
-			border-bottom: 2px solid #eee;
-			padding-bottom: 5px;
-			margin-top: 10px;
-		}
-
-		.list {
-			margin: 10px 0;
-			padding-left: 20px; // normal indent for list
-
-			.feature {
-				list-style: disc; // default bullet
-				font-size: 15px;
-				font-weight: 400;
-				color: #444;
-				margin: 1px 0;
-				line-height: 1.6;
-			}
-		}
-	}
-
-	.lbbProFeature {
-		text-align: left;
-		margin-top: 10px;
-
-		.upgradeBtn {
-			font-size: 16px;
-			font-weight: 500;
-			text-decoration: none;
-			display: inline-flex;
-			align-items: center;
-			gap: 10px;
-			position: relative;
-			padding: 12px 28px;
-			border: none;
-			border-radius: 0.5em;
-			outline: 0;
-			z-index: 0;
-			cursor: pointer;
-			overflow: hidden;
-			transition: all 0.5s ease-in-out;
-			background: #146EF5;
-			color: #fff;
-
-			&::before {
-				background: #070127;
-				content: "";
-				width: 0;
-				height: 100%;
-				position: absolute;
-				left: 0;
-				top: 0;
-				z-index: -1;
-				transition: all 0.5s ease-in-out;
-			}
-
-			&:hover::before {
-				width: 100%;
-			}
-		}
-
-	}
-}
-
-
-@keyframes popIn {
-	0% {
-		transform: translate(-50%, -50%) scale(0.3);
-		opacity: 0;
-	}
-
-	70% {
-		transform: translate(-50%, -50%) scale(1.1);
-		opacity: 1;
-	}
-
-	100% {
-		transform: translate(-50%, -50%) scale(1);
-		opacity: 1;
-	}
-}
-
-.media-card:hover .lbb-pro-tag {
-	animation: popIn 0.5s ease forwards;
-}
-
 .wp-block-lbb-lightbox {
 
 	.clipBtnWrapper {
@@ -645,108 +403,10 @@ html :where(.lbbContent80 .wp-block) {
 		margin-top: 10px;
 	}
 
-	.lbbYoutubeUrl {
-		.button {
-			display: none;
-		}
-	}
-
 	.marketing {
-		margin-top: 14px;
-
-		.marketing-inner {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 10px;
-			background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-			border: 1px solid rgba(255, 255, 255, 0.12);
-			border-radius: 12px;
-			padding: 16px 14px;
-			text-align: center;
-		}
-
-		.marketing-badge {
-			background: linear-gradient(90deg, #f59e0b, #ef4444);
-			color: #fff;
-			font-size: 10px;
-			font-weight: 700;
-			letter-spacing: 1.4px;
-			text-transform: uppercase;
-			padding: 3px 12px;
-			border-radius: 20px;
-		}
-
-		.marketing-headline {
-			margin: 0;
-			font-size: 12px;
-			color: #cbd5e1;
-			font-weight: 400;
-			line-height: 1.5;
-
-			strong {
-				color: #fff;
-				font-weight: 700;
-			}
-		}
-
-		.marketing-types {
-			display: flex;
-			gap: 6px;
-			flex-wrap: wrap;
-			justify-content: center;
-		}
-
-		.marketing-type {
-			display: inline-flex;
-			align-items: center;
-			gap: 5px;
-			padding: 4px 10px;
-			border-radius: 6px;
-			font-size: 11px;
-			font-weight: 600;
-			background: rgba(255, 255, 255, 0.07);
-			border: 1px solid rgba(255, 255, 255, 0.13);
-			color: #fff;
-
-			&.pdf {
-				color: #60a5fa;
-			}
-
-			&.iframe {
-				color: #34d399;
-			}
-
-			&.youtube {
-				color: #f87171;
-			}
-
-			&.html {
-				color: #fb923c;
-			}
-
-			svg {
-				flex-shrink: 0;
-			}
-		}
-
-		.marketing-cta {
-			display: inline-block;
-			background: linear-gradient(90deg, #146ef5, #7c3aed);
-			color: #fff !important;
-			font-size: 12px;
-			font-weight: 600;
-			padding: 8px 20px;
-			border-radius: 7px;
-			text-decoration: none !important;
-			margin-top: 2px;
-			transition: opacity 0.2s, transform 0.2s;
-
-			&:hover {
-				opacity: 0.88;
-				transform: translateY(-1px);
-			}
-		}
+		margin: 14px 0 0;
+		font-size: 12px;
+		color: #50575e;
 	}
 }
 

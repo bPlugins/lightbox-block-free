@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: All In One Lightbox – show any media in beautiful popups 1.3.1\n"
+"Project-Id-Version: All In One Lightbox – show any media in beautiful popups 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lightbox-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T05:03:21+00:00\n"
+"POT-Creation-Date: 2026-12-15T10:24:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lightbox-block\n"
@@ -17,6 +17,11 @@ msgstr ""
 #. Plugin Name of the plugin
 #: index.php
 msgid "All In One Lightbox – show any media in beautiful popups"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: index.php
+msgid "https://bplugins.com/products/lightbox-block/"
 msgstr ""
 
 #. Description of the plugin
@@ -31,7 +36,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: index.php
-msgid "http://bplugins.com"
+msgid "https://bplugins.com"
 msgstr ""
 
 #: inc/AdminMenu.php:23
@@ -50,92 +55,109 @@ msgid "Demo & Help"
 msgstr ""
 
 #: inc/AutoLightbox.php:281
+#: build/index.js:2
 #: build/view.js:2
 msgid "Gallery"
 msgstr ""
 
 #: inc/AutoLightbox.php:282
+#: build/index.js:2
 #: build/view.js:2
 msgid "Use the arrow keys to move between items. Press Escape to close."
 msgstr ""
 
 #. translators: keep {current} and {total}; they become the item number and the item count.
 #: inc/AutoLightbox.php:284
+#: build/index.js:2
 #: build/view.js:2
 msgid "Item {current} of {total}"
 msgstr ""
 
 #. translators: keep {current} and {total}; they become the item number and the item count.
 #: inc/AutoLightbox.php:286
+#: build/index.js:2
 #: build/view.js:2
 msgid "{current} / {total}"
 msgstr ""
 
 #: inc/AutoLightbox.php:287
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 #: build/view.js:2
 msgid "Close"
 msgstr ""
 
 #: inc/AutoLightbox.php:288
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 #: build/view.js:2
 msgid "Previous"
 msgstr ""
 
 #: inc/AutoLightbox.php:289
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 #: build/view.js:2
 msgid "Next"
 msgstr ""
 
 #: inc/AutoLightbox.php:290
+#: build/index.js:2
 #: build/view.js:2
 msgid "Zoom in"
 msgstr ""
 
 #: inc/AutoLightbox.php:291
+#: build/index.js:2
 #: build/view.js:2
 msgid "Zoom out"
 msgstr ""
 
 #: inc/AutoLightbox.php:292
+#: build/index.js:2
 #: build/view.js:2
 msgid "Full screen"
 msgstr ""
 
 #: inc/AutoLightbox.php:293
+#: build/index.js:2
 #: build/view.js:2
 msgid "Exit full screen"
 msgstr ""
 
 #: inc/AutoLightbox.php:294
+#: build/index.js:2
 #: build/view.js:2
 msgid "Play slideshow"
 msgstr ""
 
 #: inc/AutoLightbox.php:295
+#: build/index.js:2
 #: build/view.js:2
 msgid "Pause slideshow"
 msgstr ""
 
 #: inc/AutoLightbox.php:296
+#: build/index.js:2
 #: build/view.js:2
 msgid "Thumbnails"
 msgstr ""
 
 #. translators: keep {n}; it becomes the item number.
 #: inc/AutoLightbox.php:298
+#: build/index.js:2
 #: build/view.js:2
 msgid "Show item {n}"
 msgstr ""
 
 #: inc/AutoLightbox.php:299
+#: build/index.js:2
 #: build/view.js:2
 msgid "Loading"
 msgstr ""
 
 #: inc/AutoLightbox.php:300
+#: build/index.js:2
 #: build/view.js:2
 msgid "This image could not be loaded."
 msgstr ""
@@ -153,6 +175,7 @@ msgstr ""
 #: inc/custom-shortcode.php:21
 #: inc/custom-shortcode.php:22
 #: inc/custom-shortcode.php:23
+#: build/index.js:2
 msgid "Lightbox"
 msgstr ""
 
@@ -173,6 +196,7 @@ msgid "Edit"
 msgstr ""
 
 #: inc/custom-shortcode.php:28
+#: build/index.js:2
 msgid "New"
 msgstr ""
 
@@ -197,15 +221,31 @@ msgid "Search"
 msgstr ""
 
 #: inc/custom-shortcode.php:34
-msgid "Sorry, we couldn't find the that you are looking for."
+msgid "Sorry, we couldn't find the lightbox you are looking for."
 msgstr ""
 
-#: inc/WebP.php:99
-msgid "This server cannot create WebP images."
+#: inc/custom-shortcode.php:127
+msgid "Shortcode"
 msgstr ""
 
-#: index.php:166
-msgid "Dashboard!"
+#: inc/custom-shortcode.php:128
+msgid "Date"
+msgstr ""
+
+#: inc/custom-shortcode.php:138
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: inc/custom-shortcode.php:139
+msgid "Copied Successfully!"
+msgstr ""
+
+#: inc/custom-shortcode.php:140
+msgid "Shortcode, click to copy"
+msgstr ""
+
+#: index.php:118
+msgid "Dashboard"
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -265,6 +305,7 @@ msgid "Any gallery can still use its own settings or reset to the site defaults.
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Lazy Load"
 msgstr ""
 
@@ -281,14 +322,17 @@ msgid "Responsive srcset"
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Thumbnail Size"
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Loaded Effect"
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Loading Icon"
 msgstr ""
 
@@ -297,6 +341,7 @@ msgid "Color Placeholder"
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Crop Position"
 msgstr ""
 
@@ -317,6 +362,7 @@ msgid "Set it for each gallery in the Gutenberg editor: Lightbox block → Gener
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Watch tutorial"
 msgstr ""
 
@@ -365,6 +411,7 @@ msgid "Image & Gallery blocks, site-wide"
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Protection"
 msgstr ""
 
@@ -641,6 +688,7 @@ msgid "Save Changes"
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Disable Right-Click & Long-Press"
 msgstr ""
 
@@ -649,6 +697,7 @@ msgid "No \"Save image\" menu on gallery images, the lightbox image, videos and 
 msgstr ""
 
 #: build/admin-dashboard.js:2
+#: build/index.js:2
 msgid "Hide Download Buttons"
 msgstr ""
 
@@ -756,68 +805,547 @@ msgstr ""
 msgid "Uses the settings above, saved or not."
 msgstr ""
 
-#: build/view.js:2
-msgid "Share on Facebook"
-msgstr ""
-
-#: build/view.js:2
-msgid "Share on X (Twitter)"
-msgstr ""
-
+#: build/index.js:2
 #: build/view.js:2
 msgid "Zoom"
 msgstr ""
 
+#: build/index.js:2
 #: build/view.js:2
 msgid "Reset"
 msgstr ""
 
-#: build/view.js:2
-msgid "Actual size"
-msgstr ""
-
-#: build/view.js:2
-msgid "Rotate left"
-msgstr ""
-
-#: build/view.js:2
-msgid "Rotate right"
-msgstr ""
-
-#: build/view.js:2
-msgid "Flip horizontally"
-msgstr ""
-
-#: build/view.js:2
-msgid "Flip vertically"
-msgstr ""
-
-#: build/view.js:2
-msgid "Download"
-msgstr ""
-
+#: build/index.js:2
 #: build/view.js:2
 msgid "Video"
 msgstr ""
 
-#: build/view.js:2
-msgid "Embedded page"
-msgstr ""
-
+#: build/index.js:2
 #: build/view.js:2
 msgid "This item could not be shown."
 msgstr ""
 
+#: build/index.js:2
 #: build/view.js:2
 msgid "The content for this item was not found on the page."
 msgstr ""
 
-#: build/view.js:2
-msgid "This page cannot be shown here."
+#: build/index.js:2
+msgid "Default"
 msgstr ""
 
-#: build/view.js:2
-msgid "Open in a new tab"
+#: build/index.js:2
+msgid "Masonry"
+msgstr ""
+
+#: build/index.js:2
+msgid "General"
+msgstr ""
+
+#: build/index.js:2
+msgid "Popup"
+msgstr ""
+
+#: build/index.js:2
+msgid "Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Button"
+msgstr ""
+
+#: build/index.js:2
+msgid "Audio Player"
+msgstr ""
+
+#: build/index.js:2
+msgid "Video Player"
+msgstr ""
+
+#: build/index.js:2
+msgid "Content"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image"
+msgstr ""
+
+#: build/index.js:2
+msgid "Audio"
+msgstr ""
+
+#: build/index.js:2
+msgid "Circle"
+msgstr ""
+
+#: build/index.js:2
+msgid "Full Width"
+msgstr ""
+
+#: build/index.js:2
+msgid "Pill"
+msgstr ""
+
+#: build/index.js:2
+msgid "Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Center"
+msgstr ""
+
+#: build/index.js:2
+msgid "Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fill"
+msgstr ""
+
+#: build/index.js:2
+msgid "Outline"
+msgstr ""
+
+#: build/index.js:2
+msgid "Thumbnail (150px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Medium (300px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Medium Large (768px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Large (1024px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Full Size"
+msgstr ""
+
+#: build/index.js:2
+msgid "None"
+msgstr ""
+
+#: build/index.js:2
+msgid "Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade In"
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slide Up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Blur In"
+msgstr ""
+
+#: build/index.js:2
+msgid "Content Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "PDF, iFrame, YouTube and HTML items are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Thumbnail:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Image URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Thumbnail Alt"
+msgstr ""
+
+#: build/index.js:2
+msgid "top"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Image Alt Text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image Alt"
+msgstr ""
+
+#: build/index.js:2
+msgid "Popup Thumbnails show"
+msgstr ""
+
+#: build/index.js:2
+msgid "Audio:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Audio URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Video:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter Video URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Import Caption From Media"
+msgstr ""
+
+#: build/index.js:2
+msgid "Caption"
+msgstr ""
+
+#: build/index.js:2
+msgid "Upload Images"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top"
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bottom Right"
+msgstr ""
+
+#: build/index.js:2
+#, js-format
+msgid "%s may also lazy-load gallery images. If thumbnails stay blank, add the class \"skip-lazy\" to its lazy-load exclusions, or turn off Lazy Load Images here."
+msgstr ""
+
+#: build/index.js:2
+#, js-format
+msgid "%s lazy load is also on. It skips gallery images automatically, so both work together."
+msgstr ""
+
+#: build/index.js:2
+msgid "This gallery uses its own settings."
+msgstr ""
+
+#: build/index.js:2
+msgid "Using global settings."
+msgstr ""
+
+#: build/index.js:2
+msgid "Reset to global"
+msgstr ""
+
+#: build/index.js:2
+msgid "Edit defaults"
+msgstr ""
+
+#: build/index.js:2
+msgid "Protect Images"
+msgstr ""
+
+#: build/index.js:2
+msgid "Stops casual saving of this gallery's images. Screenshots and browser developer tools still work."
+msgstr ""
+
+#: build/index.js:2
+msgid "No \"Save image\" menu on computers (right-click) or on phones and tablets (long-press)."
+msgstr ""
+
+#: build/index.js:2
+msgid "Hides the lightbox Download button and the video / audio player download button."
+msgstr ""
+
+#: build/index.js:2
+msgid "Gallery Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Delete Gallery Data"
+msgstr ""
+
+#: build/index.js:2
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:2
+msgid "Showing the icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Columns:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Column Gap:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Row Gap:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slider layout, pagination, image aspect ratio and fit, and captions and overlay on the gallery are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "New to Lazy Load?"
+msgstr ""
+
+#: build/index.js:2
+msgid "Lazy Load Images"
+msgstr ""
+
+#: build/index.js:2
+msgid "Load images only when they scroll into view."
+msgstr ""
+
+#: build/index.js:2
+msgid "Load Distance (px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Start loading this many pixels before the image reaches the screen."
+msgstr ""
+
+#: build/index.js:2
+msgid "Load Delay (ms)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Wait this long after an image reaches the load distance before loading it. Skips images people scroll past quickly."
+msgstr ""
+
+#: build/index.js:2
+msgid "Max grid image size. Lightbox still opens the full image."
+msgstr ""
+
+#: build/index.js:2
+msgid "WebP"
+msgstr ""
+
+#: build/index.js:2
+msgid "WebP: grid images are converted to WebP (usually 25–40% smaller) in the background by your server; original files are kept. None: always the original JPG/PNG."
+msgstr ""
+
+#: build/index.js:2
+msgid "None (original)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Your server cannot create WebP images (GD/Imagick without WebP), so the original files will be used."
+msgstr ""
+
+#: build/index.js:2
+msgid "Which part of the image stays visible when it is cropped to the box."
+msgstr ""
+
+#: build/index.js:2
+msgid "Animation when an image appears."
+msgstr ""
+
+#: build/index.js:2
+msgid "Placeholder"
+msgstr ""
+
+#: build/index.js:2
+msgid "What fills the box before the image arrives."
+msgstr ""
+
+#: build/index.js:2
+msgid "Placeholder Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Spinner while the image loads."
+msgstr ""
+
+#: build/index.js:2
+msgid "Site-wide Lazy Load settings (control every gallery from one page), one-click WebP conversion of existing images, Blur placeholder (LQIP), Loading Icon Style (10 loaders + your own uploaded icon), Icon Size and Icon Color are available in the Premium version."
+msgstr ""
+
+#: build/index.js:2
+msgid "Text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Options"
+msgstr ""
+
+#: build/index.js:2
+msgid "Mixed All Content"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slideshow autostart and duration, mouse wheel and slide effect settings are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Top Bar"
+msgstr ""
+
+#: build/index.js:2
+msgid "Only the image gallery will work."
+msgstr ""
+
+#: build/index.js:2
+msgid "Middle "
+msgstr ""
+
+#: build/index.js:2
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:2
+msgid "Actual size, rotate, flip and full screen settings are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Right "
+msgstr ""
+
+#: build/index.js:2
+msgid "SlideShows"
+msgstr ""
+
+#: build/index.js:2
+msgid "Facebook and X share buttons, the Download button and thumbnail settings are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Player Controls"
+msgstr ""
+
+#: build/index.js:2
+msgid "Restart"
+msgstr ""
+
+#: build/index.js:2
+msgid "Play"
+msgstr ""
+
+#: build/index.js:2
+msgid "Rewind"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fast-forward"
+msgstr ""
+
+#: build/index.js:2
+msgid "Progress"
+msgstr ""
+
+#: build/index.js:2
+msgid "More player controls (mute, settings, download, current time, duration, volume, large play button, AirPlay and full screen) and audio player designs are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Popup size is available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Gallery Item"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border radius, hover effects, caption style, pagination style and player color are available in Lightbox Block Pro, a separate plugin."
+msgstr ""
+
+#: build/index.js:2
+msgid "Width"
+msgstr ""
+
+#: build/index.js:2
+msgid "Height"
+msgstr ""
+
+#: build/index.js:2
+msgid "Style:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Align:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Colors"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hover Colors"
+msgstr ""
+
+#: build/index.js:2
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border Radius"
+msgstr ""
+
+#: build/index.js:2
+msgid "Space between icon & text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Close Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Size:"
+msgstr ""
+
+#: build/index.js:2
+msgid "Apply"
+msgstr ""
+
+#: build/index.js:2
+msgid "Select a lightbox type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Open any media type in a beautiful lightbox"
 msgstr ""
 
 #: build/block.json

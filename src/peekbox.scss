@@ -1,9 +1,9 @@
 // The block's lightbox on Peekbox (src/config.js). The popup settings arrive as variables on the viewer.
-// Keep in sync with Pro's src/peekbox.scss.
 
 .lbbPeekbox {
-	// Popup Size: the width of everything but images (HTML, audio player, Cloudflare Stream, video, iframe, PDF)
-	--peekbox-content-width: var(--lbb-popup-w-desktop, 50%);
+	// Width of everything but images (audio player, Cloudflare Stream, video)
+	--peekbox-content-width: 50%;
+	--plyr-color-main: #03a5ed;
 
 	.peekbox-media--html {
 		--peekbox-content-max: 100%;
@@ -73,7 +73,7 @@
 	}
 
 	@media (max-width: 1024px) {
-		--peekbox-content-width: var(--lbb-popup-w-tablet, 70%);
+		--peekbox-content-width: 70%;
 
 		.peekbox-button--close {
 			width: var(--lbb-close-tablet, var(--peekbox-button-size));
@@ -87,7 +87,7 @@
 	}
 
 	@media (max-width: 640px) {
-		--peekbox-content-width: var(--lbb-popup-w-mobile, 90%);
+		--peekbox-content-width: 90%;
 
 		.peekbox-button--close {
 			width: var(--lbb-close-mobile, var(--peekbox-button-size));

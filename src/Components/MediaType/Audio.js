@@ -1,6 +1,5 @@
 
 import { checkType, safeUrl, sanitizeCaption } from '../../utils/functions';
-import Caption from '../layout/Child/Caption';
 import ChildImage from '../layout/Child/ChildImage';
 import Icon from '../layout/Child/Icon';
 import EAudio from '../../assets/img/audio.svg';
@@ -8,9 +7,8 @@ import EAudio from '../../assets/img/audio.svg';
 import PopUpArea from './AudioPlayer/PopUpArea';
 import { useThumbLookup } from '../../utils/responsiveImages';
 
-const Audio = ({ attributes, type, mixAllData, id, index, caption, content, lightboxType, img, thumbnail, captionPosition, galleryIcon, ButtonContent, altText, isAudioThumbnails }) => {
+const Audio = ({ attributes, type, mixAllData, id, index, caption, content, lightboxType, thumbnail, galleryIcon, ButtonContent, altText, isAudioThumbnails }) => {
     const getThumb = useThumbLookup();
-    const { content: showContent } = attributes;
 
     const commonAudioProps = { id, index, isAudioThumbnails, thumbnail, altText, content, attributes };
 
@@ -27,9 +25,8 @@ const Audio = ({ attributes, type, mixAllData, id, index, caption, content, ligh
                 {lightboxType === "button" ? (
                     <button className='lbbBtnDesign'><ButtonContent /></button>
                 ) : (
-                    <div className={`contentArea ${showContent?.overlyColor && "overlyColor"}`}>
-                        <ChildImage altText={altText} img={img} thumbnail={thumbnail} />
-                        <Caption showContent={showContent} caption={caption} captionPosition={captionPosition} />
+                    <div className='contentArea'>
+                        <ChildImage altText={altText} thumbnail={thumbnail} />
                         <Icon galleryIcon={galleryIcon} type={type} lightboxType={lightboxType} />
                     </div>
                 )}

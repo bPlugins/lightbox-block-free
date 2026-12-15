@@ -2,13 +2,11 @@
 
 import { sanitizeCaption } from '../../../utils/functions';
 import { useThumbLookup } from '../../../utils/responsiveImages';
-import Caption from '../../layout/Child/Caption';
 import ChildImage from '../../layout/Child/ChildImage';
 import Icon from '../../layout/Child/Icon';
 
 
-const CloudflareSupport = ({ type, attributes, id, index, content, mixAllData, caption, lightboxType, img, thumbnail, captionPosition, galleryIcon, ButtonContent, altText }) => {
-    const { content: showContent } = attributes;
+const CloudflareSupport = ({ type, id, index, content, mixAllData, caption, lightboxType, thumbnail, galleryIcon, ButtonContent, altText }) => {
     const getThumb = useThumbLookup();
     return <>
         <div id={`${id}-dialog-content${index}`} className='iframeHidden'>
@@ -22,9 +20,8 @@ const CloudflareSupport = ({ type, attributes, id, index, content, mixAllData, c
 
         <a data-lbb-gallery={`${mixAllData ? `${id}-allDataGallery` : `${id}-video-gallery`}`} data-src={`#${id}-dialog-content${index}`} data-caption={sanitizeCaption(caption)} className="feedItem" data-thumb-src={thumbnail ? getThumb(thumbnail) : undefined}>
             {"button" === lightboxType ? <button className='lbbBtnDesign'><ButtonContent /></button>
-                : <div className={`contentArea ${showContent?.overlyColor && "overlyColor"}`}>
-                    <ChildImage altText={altText} img={img} thumbnail={thumbnail} />
-                    <Caption showContent={showContent} caption={caption} captionPosition={captionPosition} />
+                : <div className='contentArea'>
+                    <ChildImage altText={altText} thumbnail={thumbnail} />
                     <Icon type={type} galleryIcon={galleryIcon} lightboxType={lightboxType} />
                 </div>
             }

@@ -9,8 +9,3 @@ a[data-lbb-auto^="lbb-auto-"]:focus-visible img {
 	outline: 3px solid #146ef5;
 	outline-offset: 3px;
 }
-
-// WooCommerce zoom copy that sits over the product image
-.woocommerce-product-gallery__image:has([data-lbb-auto^="lbb-auto-"]) .zoomImg {
-	cursor: zoom-in;
-}

@@ -1,60 +1,27 @@
-// The block's lightbox, built on Peekbox (github:bPlugins/peekbox). Keep in sync with Pro's src/config.js.
+// The block's lightbox, built on Peekbox (github:bPlugins/peekbox).
 // Block attributes keep their old (Fancybox) names, so saved blocks need no migration: they are mapped to Peekbox here.
 import { __ } from '@wordpress/i18n';
 import Peekbox from 'peekbox';
 import 'peekbox/style.css';
 import './peekbox.scss';
-import { isCloudflareStream, manageVideo } from './utils/functions';
+import { isCloudflareStream, isVideoSite, manageVideo } from './utils/functions';
+import { assetsUrl } from './utils/assetsUrl';
 
 /** Our own class and trigger attribute, so another plugin's Peekbox (or Fancybox) never restyles or captures this lightbox. */
 export const LIGHTBOX_CLASS = 'lbbPeekbox';
 export const GALLERY_ATTR = 'data-lbb-gallery';
 
-// Toolbar switches (popupIconLeft / Middle / Right) → Peekbox button names
-const BUTTONS = {
-    infobar: 'counter',
-    zoomIn: 'zoomIn',
-    zoomOut: 'zoomOut',
-    toggle1to1: 'actualSize',
-    rotateCCW: 'rotateLeft',
-    rotateCW: 'rotateRight',
-    flipX: 'flipH',
-    flipY: 'flipV',
-    fullscreen: 'fullscreen',
-    toggleFS: 'fullscreen',
-    download: 'download',
-    slideshow: 'slideshow',
-    thumbs: 'thumbnails',
-    facebook: 'facebook',
-    twitter: 'twitter',
-    close: 'close',
-};
-
-const TRANSITIONS = { fade: 'fade', crossfade: 'fade', slide: 'slide', classic: 'slide' };
-const WHEEL = { zoom: 'zoom', slide: 'navigate' };
-
-// Plyr options that are ours, not Plyr control names
-const NON_PLYR = ['skipTime', 'isHeart', 'isPlaybackSpeed'];
-
-const buttonsOf = group => [...new Set(Object.keys(group || {}).filter(key => group[key] && BUTTONS[key]).map(key => BUTTONS[key]))];
-
-const shareWindow = url => window.open(url, '', 'left=0,top=0,width=600,height=300,menubar=no,toolbar=no,resizable=yes,scrollbars=yes');
-const pageUrl = () => encodeURIComponent(window.location.href);
-const pageTitle = () => encodeURIComponent(document.title);
-const svg = path => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
-
-const shareButtons = () => ({
-    facebook: {
-        label: __('Share on Facebook', 'lightbox-block'),
-        icon: svg('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
-        onClick: () => shareWindow(`https://www.facebook.com/sharer/sharer.php?u=${pageUrl()}&t=${pageTitle()}`),
-    },
-    twitter: {
-        label: __('Share on X (Twitter)', 'lightbox-block'),
-        icon: svg('<path d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84 0 0 0 .497-3.753c0-.249 1.51-2.772 1.818-4.013z"/>'),
-        onClick: () => shareWindow(`https://twitter.com/intent/tweet?url=${pageUrl()}&text=${pageTitle()}`),
-    },
+// Toolbar: item counter; Zoom In / Zoom Out (Popup → Top Bar → Middle) and full screen; Slideshow / Thumbnails (Right) and close
+const toolbarOf = (middle = {}, right = {}) => ({
+    start: ['counter'],
+    center: [middle.zoomIn && 'zoomIn', middle.zoomOut && 'zoomOut', 'fullscreen'].filter(Boolean),
+    // Always a close button: a lightbox without one traps touch users
+    end: [right.slideshow && 'slideshow', right.thumbs && 'thumbnails', 'close'].filter(Boolean),
 });
+
+// Player controls: the ones set in Popup → Player Controls, between Plyr's large play button and volume / full screen
+const PLAYER_CONTROLS = ['restart', 'rewind', 'play', 'fast-forward', 'progress'];
+const plyrControlsOf = controls => ['play-large', ...PLAYER_CONTROLS.filter(key => controls?.[key]), 'volume', 'fullscreen'];
 
 // Every word the viewer shows or reads out, in the site's language. {current}, {total} and {n} are filled in by Peekbox.
 const labels = () => ({
@@ -71,14 +38,8 @@ const labels = () => ({
     zoomOut: __('Zoom out', 'lightbox-block'),
     zoom: __('Zoom', 'lightbox-block'),
     reset: __('Reset', 'lightbox-block'),
-    actualSize: __('Actual size', 'lightbox-block'),
-    rotateLeft: __('Rotate left', 'lightbox-block'),
-    rotateRight: __('Rotate right', 'lightbox-block'),
-    flipH: __('Flip horizontally', 'lightbox-block'),
-    flipV: __('Flip vertically', 'lightbox-block'),
     fullscreen: __('Full screen', 'lightbox-block'),
     exitFullscreen: __('Exit full screen', 'lightbox-block'),
-    download: __('Download', 'lightbox-block'),
     play: __('Play slideshow', 'lightbox-block'),
     pause: __('Pause slideshow', 'lightbox-block'),
     thumbnails: __('Thumbnails', 'lightbox-block'),
@@ -86,12 +47,9 @@ const labels = () => ({
     goTo: __('Show item {n}', 'lightbox-block'),
     loading: __('Loading', 'lightbox-block'),
     video: __('Video', 'lightbox-block'),
-    page: __('Embedded page', 'lightbox-block'),
     imageError: __('This image could not be loaded.', 'lightbox-block'),
     contentError: __('This item could not be shown.', 'lightbox-block'),
     elementMissing: __('The content for this item was not found on the page.', 'lightbox-block'),
-    frameBlocked: __('This page cannot be shown here.', 'lightbox-block'),
-    openInTab: __('Open in a new tab', 'lightbox-block'),
 });
 
 // Cloudflare Stream iframes keep their URL in data-lbb-src until their item is shown, so nothing loads (or plays) early
@@ -102,19 +60,23 @@ const showFrames = item => item?.media?.querySelectorAll('iframe[data-lbb-src]')
 });
 const stopFrames = item => item?.media?.querySelectorAll('iframe[data-lbb-src]').forEach(frame => frame.removeAttribute('src'));
 
+// Plyr's icon sprite and blank video ship with the plugin (assets/plyr/), so Plyr never loads them from cdn.plyr.io
+const plyrAssets = assetsUrl ? { iconUrl: `${assetsUrl}plyr/plyr.svg`, blankVideo: `${assetsUrl}plyr/blank.mp4` } : {};
+
 // Video files and the audio player use Plyr, with the block's Controls settings
 const setupPlayers = (item, controls) => {
     const Plyr = window.Plyr;
     if ('function' !== typeof Plyr || !item?.media || item.lbbPlayers) {
         return;
     }
-    const plyrControls = Object.keys(controls || {}).filter(key => controls[key] && !NON_PLYR.includes(key));
+    const plyrControls = plyrControlsOf(controls);
     const players = [];
 
     if ('video' === item.type) {
         const video = item.media.querySelector('video');
         if (video) {
             const player = new Plyr(video, {
+                ...plyrAssets,
                 controls: plyrControls,
                 fullscreen: { enabled: true, fallback: true, iosNative: true, container: null },
             });
@@ -123,7 +85,7 @@ const setupPlayers = (item, controls) => {
         }
     }
     item.media.querySelectorAll('.lbb-audio-player').forEach(audio => {
-        if (!audio.plyr) players.push(new Plyr(audio, { controls: plyrControls }));
+        if (!audio.plyr) players.push(new Plyr(audio, { ...plyrAssets, controls: plyrControls }));
     });
 
     // Dragging on a player's own controls must not swipe to the next item or close the viewer
@@ -136,16 +98,15 @@ const cleanup = viewer => viewer?.items?.forEach(item => {
     item.lbbPlayers = null;
 });
 
-// The popup's colour, size and close button, as variables on the viewer (it sits in <body>, out of reach of Common/Style.js)
+// The popup's colour and close button, as variables on the viewer (it sits in <body>, out of reach of Common/Style.js)
 const paint = (viewer, popupTheme = {}) => {
     const el = viewer?.root;
     if (!el) return;
     const set = (prop, value) => (value || 0 === value) && el.style.setProperty(prop, String(value));
-    const { color, size = {}, closeIconColors = {}, closeIconHColor = {}, closeIconSize = {} } = popupTheme;
+    const { color, closeIconColors = {}, closeIconHColor = {}, closeIconSize = {} } = popupTheme;
 
     set('--peekbox-backdrop', color);
     ['desktop', 'tablet', 'mobile'].forEach(device => {
-        if (Number.isFinite(Number(size[device])) && '' !== size[device]) set(`--lbb-popup-w-${device}`, `${Number(size[device])}%`);
         if (Number(closeIconSize[device]) > 0) set(`--lbb-close-${device}`, `${Number(closeIconSize[device])}px`);
     });
     set('--lbb-close-color', closeIconColors.color);
@@ -156,23 +117,17 @@ const paint = (viewer, popupTheme = {}) => {
 
 /** Peekbox options from a block's attributes. */
 export const lightboxOptions = (attributes, id) => {
-    const { popupIconLeft, popupIconMiddle, popupIconRight, thumb = {}, slideShow = {}, options = {}, controls, popupTheme, content = {} } = attributes;
-    const start = buttonsOf(popupIconLeft);
-    const center = buttonsOf(popupIconMiddle);
-    const end = buttonsOf(popupIconRight);
-    // Always a close button: a lightbox without one traps touch users
-    if (![...start, ...center, ...end].includes('close')) end.push('close');
+    const { popupIconMiddle, popupIconRight, controls, popupTheme } = attributes;
 
     return {
         className: `${LIGHTBOX_CLASS} ${id}-lbb_modal_area lbb_modal_area`,
         groupAttr: GALLERY_ATTR,
-        transition: TRANSITIONS[options.transition] || 'fade',
-        wheel: WHEEL[options.wheel] ?? false,
-        toolbar: { start, center, end },
-        buttons: shareButtons(),
-        thumbnails: { style: 'modern' === thumb.type ? 'compact' : 'strip', open: false !== thumb.showOnStart, minItems: 2 },
-        slideshow: { interval: Number(slideShow.timeout) > 0 ? Number(slideShow.timeout) : 3000, autostart: !!slideShow.playOnStart },
-        captions: false !== content.lightboxCaption,
+        transition: 'fade',
+        wheel: 'zoom',
+        toolbar: toolbarOf(popupIconMiddle, popupIconRight),
+        thumbnails: { style: 'strip', open: true, minItems: 2 },
+        slideshow: { interval: 3000, autostart: false },
+        captions: true,
         // Captions are cleaned (they come from the block's items); the HTML items are markup this block rendered itself
         sanitize: (html, { field }) => ('caption' === field ? Peekbox.sanitizeHtml(html) : html),
         labels: labels(),
@@ -192,19 +147,26 @@ export const lightboxOptions = (attributes, id) => {
 };
 
 // data-type the items were rendered with (Fancybox names) → Peekbox
-const TYPES = { html5video: 'video', video: 'video', image: 'image', iframe: 'iframe', pdf: 'pdf', html: 'html' };
+const TYPES = { html5video: 'video', video: 'video', image: 'image' };
 
-/** One gallery item from a trigger link. Hidden popups (audio, Cloudflare Stream) are copied in as HTML. */
+// The block's own hidden popups (audio player, Cloudflare Stream); no other markup becomes a popup
+const POPUP_CLASSES = ['llb-dialog-audio', 'iframeHidden'];
+
+/** One gallery item from a trigger link. The block's hidden popups are copied in as HTML. */
 const itemFrom = (trigger, container) => {
     const { caption = '', thumbSrc, downloadSrc } = trigger.dataset;
     const item = { trigger, caption };
     if (thumbSrc) item.thumb = thumbSrc;
 
     const inline = trigger.getAttribute('data-src');
-    const source = inline && /^#[\w-]+$/.test(inline) ? (container.querySelector(inline) || trigger.ownerDocument.querySelector(inline)) : null;
-    if (source) {
+    const source = inline && /^#[\w-]+$/.test(inline) ? container.querySelector(inline) : null;
+    if (source && POPUP_CLASSES.some(name => source.classList.contains(name))) {
+        // A DOM copy, so attribute values stay escaped
+        const copy = source.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.classList.add('lbbPopupHtml');
         item.type = 'html';
-        item.html = `<div class="${source.className} lbbPopupHtml">${source.innerHTML}</div>`;
+        item.html = copy.outerHTML;
         return item;
     }
 
@@ -228,10 +190,12 @@ export const registerBlock = (id, attributes, doc) => {
     // A block's own triggers never get here: its container handler stops the click (Lightbox.js)
     doc.addEventListener('click', e => {
         const trigger = e.target.closest?.(`[${GALLERY_ATTR}]`);
+        // Only copies shown in a "content" popup (view.js); nothing else on the page opens a block's lightbox
+        const popup = trigger?.closest('.ghbChildSection');
         const blockId = trigger?.getAttribute(GALLERY_ATTR)?.replace(GROUP_SUFFIX, '');
-        if (!blockId || e.defaultPrevented || !blocks.has(blockId)) return;
+        if (!popup || !blockId || e.defaultPrevented || !blocks.has(blockId)) return;
         e.preventDefault();
-        openLightbox(trigger, trigger.closest('.ghbChildSection') || doc.body, blocks.get(blockId), blockId);
+        openLightbox(trigger, popup, blocks.get(blockId), blockId);
     });
 };
 
@@ -245,9 +209,14 @@ export const openLightbox = (trigger, container, attributes, id) => {
     const triggers = [...container.querySelectorAll(`[${GALLERY_ATTR}]`)].filter(el => el.getAttribute(GALLERY_ATTR) === group);
     const list = triggers.includes(trigger) ? triggers : [trigger];
 
-    return Peekbox.open(list.map(el => itemFrom(el, container)), {
+    // Peekbox would embed a YouTube / Vimeo page: those stay out
+    const items = list.map(el => itemFrom(el, container)).filter(item => !(item.src && isVideoSite(item.src)));
+    if (!items.length) return null;
+    const start = Math.max(0, items.findIndex(item => item.trigger === trigger));
+
+    return Peekbox.open(items, {
         ...lightboxOptions(attributes, id),
-        start: Math.max(0, list.indexOf(trigger)),
+        start,
         trigger,
     });
 };

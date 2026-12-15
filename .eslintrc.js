@@ -21,7 +21,6 @@ module.exports = {
 		bsbInfo: 'readonly',
 		Plyr: 'readonly',
 		pluginAction: 'readonly',
-		Carousel: 'readonly',
 		Thumbs: 'readonly',
 		ajaxurl: 'readonly',
 		bpllbMediaUrlId: 'readonly',

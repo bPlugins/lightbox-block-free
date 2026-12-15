@@ -9,7 +9,8 @@ const SingleMediaUpload = ({ attributes, setAttributes }) => {
     const { lightboxType, items } = attributes;
     const [mediaUrl, setMediaUrl] = useState();
 
-    const mediaType = lightboxType === "audio" ? "audio" : lightboxType === "video" ? "video" : lightboxType === "content" ? "content" : lightboxType === "youtube" ? "youtube" : lightboxType === "iframe" ? "iframe" : lightboxType === "html" ? "html" : "pdf";
+    // Audio Player and Video Player galleries start here (the other types add their first item themselves)
+    const mediaType = 'video' === lightboxType ? 'video' : 'audio';
 
     // Handle "Apply" for manual URL entry
     const handleApply = () => {
@@ -29,24 +30,21 @@ const SingleMediaUpload = ({ attributes, setAttributes }) => {
     };
 
     return <>
-        {/* Appley button  */}
-        {(mediaType === "audio" || mediaType === "video" || mediaType === "pdf" || mediaType === "youtube" || mediaType === "iframe") &&
-            <div className="textInput">
-                <TextControl value={mediaUrl} onChange={value => setMediaUrl(value)} placeholder={"Enter Url"} />
-                <Button onClick={handleApply}>{__('Apply', 'lightbox-block')}</Button>
-            </div>
-        }
+        {/* Apply button  */}
+        <div className="textInput">
+            <TextControl value={mediaUrl} onChange={value => setMediaUrl(value)} placeholder={"Enter Url"} />
+            <Button onClick={handleApply}>{__('Apply', 'lightbox-block')}</Button>
+        </div>
 
         {/* Upload Media Gallery */}
-        {(mediaType === "audio" || mediaType === "video" || mediaType === "pdf") &&
-            <MediaUploadCheck>
-                <MediaUpload
-                    allowedTypes={mediaType}
-                    onSelect={handleMeidaSelect}
-                    render={({ open }) => <Button className='button button-primary' onClick={open}>
-                        {uploadIcon}{`Upload ${mediaType}`}</Button>}
-                />
-            </MediaUploadCheck>}
+        <MediaUploadCheck>
+            <MediaUpload
+                allowedTypes={mediaType}
+                onSelect={handleMeidaSelect}
+                render={({ open }) => <Button className='button button-primary' onClick={open}>
+                    {uploadIcon}{`Upload ${mediaType}`}</Button>}
+            />
+        </MediaUploadCheck>
     </>
 }
 export default SingleMediaUpload

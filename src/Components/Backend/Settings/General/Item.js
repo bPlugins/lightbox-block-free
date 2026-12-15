@@ -2,10 +2,10 @@ import { __ } from '@wordpress/i18n';
 import { SelectControl, TextControl, ToggleControl } from '@wordpress/components';
 import { produce } from 'immer';
 
-import { Label, InlineMediaUpload, InlineDetailMediaUpload, CustomCodeEditor, Notice } from '../../../../../../bpl-tools/Components';
-import { SelectControlPro } from '../../../../../../bpl-tools/ProControls';
+import { Label, InlineMediaUpload, InlineDetailMediaUpload, Notice } from '../../../../../../bpl-tools/Components';
 import { contentType } from '../../../../utils/options';
-import { checkType, checkUrlImage, isAudioVideoOrYouTube, isHtml, isPdf, isWebsite } from '../../../../utils/functions';
+import { checkType, checkUrlImage, isAudioOrVideo } from '../../../../utils/functions';
+import { isPlaceholderImg } from '../../../../utils/links';
 import { useEffect } from 'react';
 
 const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false }) => {
@@ -40,7 +40,6 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
 
             const newItems = produce(items, draft => {
                 if ((draft[index]['content'])) {
-                    // && draft[index]['thumbnail'] === "https://bblockswp.com/wp-content/demo/img/green-hill.jpg"
                     if (draft[index]['content'] && checkUrlImage(draft[index]['content'])) {
                         draft[index]['thumbnail'] = draft[index]['content'];
                         draft[index]['content'] = '';
@@ -52,94 +51,10 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
 
     }, [lightboxType, type])
 
-    // useEffect(() => {
-
-    //     if (lightboxType === "audio" || lightboxType === "video" || lightboxType === "youtube") {
-    //         const updatedItems = items.map((item) => {
-    //             const isMedia = isAudioVideoOrYouTube(item?.content);
-
-    //             const isThumbnail = item?.thumbnail;
-
-    //             const setContent = item?.content;
-    //             const isThumbnail2 = item?.thumbnail;
-    //             const setThumbnail = isThumbnail === "https://bblockswp.com/wp-content/demo/img/green-hill.jpg" ? setContent : isThumbnail2;
-
-    //             if (!isMedia) {
-    //                 return {
-    //                     ...item, thumbnail: setThumbnail, content: ''
-    //                 }
-    //             }
-    //             return item;
-    //         })
-    //         setAttributes({ items: updatedItems });
-    //     }
-    //     else if (lightboxType === "pdf") {
-    //         const updatedItems = items.map((item) => {
-    //             const isMedia = isPdf(item?.content);
-
-    //             const isThumbnail = item?.thumbnail;
-
-    //             const setContent = item?.content;
-    //             const isThumbnail2 = item?.thumbnail;
-    //             const setThumbnail = isThumbnail === "https://bblockswp.com/wp-content/demo/img/green-hill.jpg" ? setContent : isThumbnail2;
-
-    //             if (!isMedia) {
-    //                 return { ...item, thumbnail: setThumbnail, content: '' }
-    //             }
-    //             return item;
-    //         })
-    //         setAttributes({ items: updatedItems });
-    //     }
-    //     else if (lightboxType === "iframe") {
-    //         const updatedItems = items.map((item) => {
-    //             const isMedia = isWebsite(item?.content);
-
-    //             const isThumbnail = item?.thumbnail;
-
-    //             const setContent = item?.content;
-    //             const isThumbnail2 = item?.thumbnail;
-    //             const setThumbnail = isThumbnail === "https://bblockswp.com/wp-content/demo/img/green-hill.jpg" ? setContent : isThumbnail2;
-
-    //             if (!isMedia) {
-    //                 return { ...item, thumbnail: setThumbnail, content: '' }
-    //             }
-    //             return item;
-    //         })
-    //         setAttributes({ items: updatedItems });
-    //     } else if (lightboxType === "html") {
-    //         const updatedItems = items.map((item) => {
-    //             const isMedia = isHtml(item?.content);
-
-    //             const isThumbnail = item?.thumbnail;
-    //             const setContent = item?.content;
-    //             const isThumbnail2 = item?.thumbnail;
-    //             const setThumbnail = isThumbnail === "https://bblockswp.com/wp-content/demo/img/green-hill.jpg" ? setContent : isThumbnail2;
-
-    //             if (!isMedia) {
-    //                 return { ...item, thumbnail: setThumbnail, content: '' }
-    //             }
-    //             return item;
-    //         })
-    //         setAttributes({ items: updatedItems });
-    //     }
-
-    //     else if (lightboxType === "gallery") {
-    //         const updateItems = items?.map((item) => {
-    //             if (item?.content === '') {
-    //                 return { ...item, content: item?.thumbnail }
-    //             } else {
-    //                 return { ...item }
-    //             }
-    //         })
-    //         setAttributes({ items: updateItems });
-    //     }
-    // }, [lightboxType]);
-
     useEffect(() => {
         const validateContent = (item, checkFn) => {
             const isMedia = checkFn(item?.content);
-            const defaultThumbnail = "https://bblockswp.com/wp-content/demo/img/green-hill.jpg";
-            const setThumbnail = item?.thumbnail === defaultThumbnail ? item?.content : item?.thumbnail;
+            const setThumbnail = isPlaceholderImg(item?.thumbnail) ? item?.content : item?.thumbnail;
 
             if (!isMedia) {
                 return { ...item, thumbnail: setThumbnail, content: '' };
@@ -151,17 +66,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             switch (lightboxType) {
                 case "audio":
                 case "video":
-                case "youtube":
-                    return items.map((item) => validateContent(item, isAudioVideoOrYouTube));
-
-                case "pdf":
-                    return items.map((item) => validateContent(item, isPdf));
-
-                case "iframe":
-                    return items.map((item) => validateContent(item, isWebsite));
-
-                case "html":
-                    return items.map((item) => validateContent(item, isHtml));
+                    return items.map((item) => validateContent(item, isAudioOrVideo));
 
                 case "gallery":
                     return items.map((item) =>
@@ -191,7 +96,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                         draft[index]['content'] = '<!-- wp:paragraph --><!-- /wp:paragraph -->';
                     } else if (val === 'image') {
                         draft[index]['content'] = items[index]['thumbnail'];
-                    } else if (val === "audio" || val === "video" || val === "youtube") {
+                    } else if (val === "audio" || val === "video") {
                         draft[index]['content'] = items[index]['content'];
                     } else {
                         draft[index]['content'] = "";
@@ -199,7 +104,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                 });
                 setAttributes({ items: newItems });
             }} __nextHasNoMarginBottom />
-                <Notice status='premium' isIcon={true}>{__('Pdf, Iframe, YouTube and HTML content type are available in the Premium version.', 'lightbox-block')}</Notice>
+                <Notice status='premium' isIcon={true}>{__('PDF, iFrame, YouTube and HTML items are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
             </>
         }
 
@@ -253,28 +158,6 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
         {checkType(lightboxType, type, 'video') && <>
             <Label>{__('Video:', 'lightbox-block')}</Label>
             <InlineMediaUpload value={content} types={['video']} onChange={val => updateItem('content', index, val)} placeholder={__('Enter Video URL', 'lightbox-block')} />
-        </>}
-
-        {checkType(lightboxType, type, 'youtube') && <>
-            <Label>{__('YouTube Video Url:', 'lightbox-block')}</Label>
-            <TextControl value={content} onChange={val => updateItem('content', index, val)} placeholder={__('Enter YouTube Video Url', 'lightbox-block')} />
-        </>}
-
-        {/* pdf  */}
-        {checkType(lightboxType, type, 'pdf') && <>
-            <Label>{__('Pdf:', 'lightbox-block')}</Label>
-            <InlineMediaUpload value={content} types={['pdf']} onChange={val => updateItem('content', index, val)} placeholder={__('Enter Pdf URL', 'lightbox-block')} />
-        </>}
-
-        {checkType(lightboxType, type, 'iframe') && <>
-            <Label>{__('Iframe:', 'lightbox-block')}</Label>
-            <TextControl value={content} onChange={val => updateItem('content', index, val)} placeholder={__('Iframe Map URL', 'lightbox-block')} />
-            <span>{__('Note:Use only src', 'lightbox-block')}</span>
-        </>}
-
-        {checkType(lightboxType, type, 'html') && <>
-            <Label>{__('HTML:', 'lightbox-block')}</Label>
-            <CustomCodeEditor value={content} onChange={val => updateItem('content', index, val)} />
         </>}
 
         {/* caption area  */}

@@ -16,6 +16,7 @@ import UploadGallery from './UploadGallery';
 import SingleMediaUpload from './SingleMediaUpload';
 import MarketingBanner from './MarketingBanner';
 import { placeholderImg } from '../../utils/links';
+import { LIGHTBOX_TYPES } from '../../utils/functions';
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
 import '../../../../bpl-tools/Components/style.scss';
 const Edit = props => {
@@ -49,7 +50,7 @@ const Edit = props => {
 
 	useEffect(() => {
 
-		if ((lightboxType === "content" || lightboxType === "html" || lightboxType === "button") && items?.length === 0) {
+		if ((lightboxType === "content" || lightboxType === "button") && items?.length === 0) {
 			const newItem = { type: lightboxType === 'button' ? 'image' : lightboxType, id, content: "", title: "", caption: "", thumbnail: placeholderImg, artist: "Morgan Wallen", isAudioThumbnails: true, altText: '', importCaption: false, thumbCaption: "" }
 
 			setAttributes({ items: [...items, newItem] });
@@ -60,7 +61,8 @@ const Edit = props => {
 	return <div {...useBlockProps()}>
 		{CPTType === "lbb" && <ClipBoard shortcode={shortcode} />}
 
-		{!lightboxType ?
+		{/* No type yet, or a gallery type of another plugin: choose one */}
+		{!LIGHTBOX_TYPES.includes(lightboxType) ?
 			<div className='lbbLightBoxPlaceholder'>
 				<div className='lightboxlayout'>
 
@@ -96,7 +98,7 @@ const Edit = props => {
 						(lightboxType === 'gallery' && items?.length == 0) ? <>
 							<UploadGallery setAttributes={setAttributes} items={items} />
 						</> :
-							((lightboxType !== "content" && lightboxType !== "code" && lightboxType !== "button") && items?.length === 0) ?
+							((lightboxType !== "content" && lightboxType !== "button") && items?.length === 0) ?
 								<div className="createGalleryItemsPanel">
 									<SingleMediaUpload {...SingleMediaUploadProps} />
 								</div> :

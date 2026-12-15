@@ -1,19 +1,19 @@
 === All In One Lightbox – show any media in beautiful popups ===
-Contributors: bplugins, abuhayat, btechnologies, freemius
+Contributors: bplugins, abuhayat, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: block, lightbox, popup, slider, Gutenberg block
+Tags: block, lightbox, popup, gallery, Gutenberg block
 Requires at least: 6.5
-Stable tag: 1.3.1
-Tested up to: 7.1
+Stable tag: 1.4.0
+Tested up to: 7.2
 Requires PHP: 7.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Lightbox Block lets you display images, audio, video, and custom content in responsive lightbox galleries or media popups.
 
 == Description ==
 
-**Create Responsive Lightbox Popups and Galleries for Images, Audio, Video, PDFs, Iframes, and Custom Content Directly in the WordPress Block Editor.**
+**Create Responsive Lightbox Popups and Galleries for Images, Audio, Video and Custom Content Directly in the WordPress Block Editor.**
 
 [Lightbox Block](https://bplugins.com/products/lightbox-block/) | [Documentation](https://bplugins.com/docs/lightbox-block/) | [Pricing](https://bplugins.com/products/lightbox-block/pricing) | [Support](https://bplugins.com/support/) | [Demo](https://bplugins.com/products/lightbox-block/#demos)
 
@@ -29,48 +29,49 @@ The plugin is fully responsive, so your popups look good on desktops, tablets, a
 - **Gallery Content Support** – Build galleries with images, audio, video, or custom content blocks.
 - **Multiple Blocks on a Page** – Add different lightbox types within the same page without conflicts.
 - **Button Lightbox** – Trigger popups with customizable buttons, allowing flexible placement anywhere in your content.
-- **Embed External Media** – Supports YouTube, Vimeo, and self-hosted videos for quick video playback.
+- **Video & Audio Files** – Play your own video and audio files, and Cloudflare Stream videos, in the popup.
+- **Media Player Controls** – Restart, Play, Rewind, Fast-forward and Progress bar for video and audio.
 - **Mobile Responsive** – Popups automatically adapt to all screen sizes for a seamless experience on phones and tablets.
-- **Slideshow & Fullscreen Modes** – Present galleries as interactive slideshows or allow users to expand media fullscreen.
+- **Slideshow, Zoom & Thumbnails** – Zoom in and out, play the gallery as a slideshow and show a thumbnail strip from the popup toolbar.
+- **Popup Background Color** – Pick the color behind the popup.
+- **Close Icon Style** – Size and colors of the popup's close button, per device.
 - **Captions Support** – Add titles or descriptions to each popup for context.
 - **Independent Galleries** – Display multiple galleries on one site, each working separately.
 - **Layout Options** – Choose between the default grid or the Masonry layout for creative displays.
 - **Custom Layout Controls** – Adjust row/column gaps and layout spacing for better design control.
-- **Lazy Load (New)** – Gallery images load only when visitors scroll near them, with your own load distance and delay. Works for every media type.
-- **Responsive Images & Retina (New)** – Each screen gets the right image size through srcset, sharp on 2x/3x screens, with the thumbnail size you choose.
-- **WebP Images (New)** – Convert gallery images to WebP on your own server (usually 25–40% smaller). No external service or API key; original files are kept.
-- **Loaded Effect, Placeholder & Loading Icon (New)** – Fade, zoom, slide or blur images in, show a color box or a spinner while they load.
-- **Crop Position (New)** – Pick which part of the image stays visible when it is cropped to the grid box.
-- **Lazy-load Plugin Compatibility (New)** – Works alongside WP Rocket, LiteSpeed, Smush, Jetpack and others, with a notice when one of them is active.
+- **Shortcode** – Save a lightbox under Lightbox → All Lightboxes and show it anywhere with its [lbb-lightbox-block] shortcode.
+- **Auto Lightbox** – One switch (Lightbox → Settings → Auto Lightbox) opens the images of Image and Gallery blocks, Classic editor images and WooCommerce product description images in the lightbox, across the whole site.
+- **Image Protection** – Turn off right-click, long-press and dragging on gallery and popup images, and hide the Download buttons, for the whole site or for one gallery.
+- **Lazy Load** – Gallery images load only when visitors scroll near them, with your own load distance and delay. Works for every media type.
+- **Responsive Images & Retina** – Each screen gets the right image size through srcset, sharp on 2x/3x screens, with the thumbnail size you choose.
+- **WebP Images** – Convert gallery images to WebP on your own server (usually 25–40% smaller). No external service or API key; original files are kept.
+- **Loaded Effect, Placeholder & Loading Icon** – Fade, zoom, slide or blur images in, show a color box or a spinner while they load.
+- **Crop Position** – Pick which part of the image stays visible when it is cropped to the grid box.
+- **Lazy-load Plugin Compatibility** – Works alongside WP Rocket, LiteSpeed, Smush, Jetpack and others, with a notice when one of them is active.
 
-=== LightBox Block Pro – Unlock Premium Features ===
-The [Pro version](https://bplugins.com/products/lightbox-block/pricing) adds more flexibility and advanced controls for managing video playback and customization:
+=== Lightbox Block Pro ===
+[Lightbox Block Pro](https://bplugins.com/products/lightbox-block/pricing) is a separate plugin. It adds:
 
-==What’s New in the Pro Version?==
-
-- **Shortcode Support** – Insert lightboxes anywhere on your site, even outside Gutenberg, using shortcodes.
-- **Extended Media Types** – Go beyond basic content by embedding PDFs, iframes, YouTube videos, and custom HTML alongside images, audio, and video.
+- **Extended Media Types** – PDFs, iframes, YouTube videos and custom HTML alongside images, audio and video.
 - **Custom Overlay & Captions** – Change caption style and overlay colors to match your site’s branding.
 - **Autoplay Slideshows** – Automatically start popup slideshows for a smooth presentation.
 - **Mouse-Wheel Navigation** – Let users scroll with their mouse wheel to zoom or move between slides.
-- **Advanced Slide Effects** – Enhance transitions with Slide, CrossFade, Classic, or Default effects.
-- **Topbar Controls** – Show slide counts and allow zooming, rotating (clockwise/counter-clockwise), flipping, and fullscreen toggle directly in the popup topbar.
-- **Toolbar Actions** – Add sharing (Facebook, Twitter), downloads, slideshow controls, thumbnails, and close buttons inside the popup.
-- **Thumbnail Previews** – Display gallery thumbnails in Classic or Modern styles for easy navigation.
-- **Advanced Media Player Controls** – Full audio/video control panel including play/pause, restart, rewind, fast-forward, progress bar, duration, mute, volume, PiP, Airplay, settings, download, and fullscreen.
-- **Multiple Audio Players** – Choose from four different audio player designs to suit your style.
-- **Hover Effects** – Add engaging hover animations such as Zoom, Rotate, or Shine for gallery items.
-- **Gallery Styling Options** – Customize border radius and choose from five aspect ratios (Landscape, Square, Horizontal, Vertical, Portrait).
-- **Color & Size Controls** – Personalize the modal background, close icon colors, and adjust modal/icon sizes per device.
-- **Slider Layout** – Use a slider format for galleries instead of grid or masonry when needed.
-- **Global Lazy Load Settings (New)** – Set lazy load once for every gallery from Lightbox → Settings, with a live preview; any gallery can still use its own settings.
-- **10 Loading Icons + Your Own (New)** – Material, iOS lines, ripple, grid and more, or upload a GIF/SVG/PNG loader, with icon size and color.
-- **Blur Placeholder / LQIP (New)** – A tiny blurred preview fades into the sharp image.
-- **One-click WebP Conversion (New)** – Convert every gallery image at once with your own quality setting.
-- **Pagination (New)** – Load More button, Infinite Scroll or Numbered Pages for big galleries, with items per page, a "Showing X of Y" counter and global or per-gallery button style.
-
-
-[Try the Pro Version](https://bplugins.com/products/lightbox-block/pricing) – Unlock all premium features today!
+- **Slide Effects** – Slide, CrossFade, Classic or Default transitions.
+- **More Top Bar Controls** – Actual size, rotate and flip buttons, and the choice to hide the slide counter or the full screen button.
+- **More Toolbar Buttons** – Facebook and Twitter sharing and a Download button.
+- **Thumbnail Styles** – Show or hide thumbnails, in Classic or Modern style.
+- **More Media Player Controls** – Mute, current time, duration, settings, PiP, AirPlay and download, and the choice to hide volume, full screen or the large play button.
+- **Multiple Audio Players** – Choose from four different audio player designs.
+- **Hover Effects** – Zoom, Rotate or Shine hover animations for gallery items.
+- **Ratio & Image Fit** – Five aspect ratios (Landscape, Square, Horizontal, Vertical, Portrait) and whole, uncropped images in the grid.
+- **Popup Size** – Popup width per device.
+- **Slider Layout** – Show a gallery as a slider instead of a grid or masonry.
+- **Watermark** – Text or logo watermark on gallery and popup images.
+- **Global Lazy Load Settings** – Set lazy load once for every gallery from Lightbox → Settings, with a live preview; any gallery can still use its own settings.
+- **10 Loading Icons + Your Own** – Material, iOS lines, ripple, grid and more, or upload a GIF/SVG/PNG loader, with icon size and color.
+- **Blur Placeholder / LQIP** – A tiny blurred preview fades into the sharp image.
+- **One-click WebP Conversion** – Convert every gallery image at once with your own quality setting.
+- **Pagination** – Load More button, Infinite Scroll or Numbered Pages for big galleries, with items per page, a "Showing X of Y" counter and global or per-gallery button style.
 
 === How to Use Lightbox Block – Quick Start Guide ===
 
@@ -82,14 +83,13 @@ Follow these steps:
 1. Install and activate Lightbox Block.
 2. In the Gutenberg editor, add a Lightbox Block from the Widgets section.
 3. Select your lightbox type (Gallery, Button, Audio, Video, Content).
-4. Upload media or embed from YouTube/Vimeo.
+4. Upload images, audio or video files, or add your own content.
 5. Adjust layout, spacing, and display options from the block sidebar.
-(Optional) Upgrade to Pro for advanced customization, shortcode support, and extended media types.
 6. Publish your post or page and enjoy your new interactive lightbox!
 
 That’s it!
 
-[Live Demo](https://bplugins.com/products/lightbox-block/#demos) | [Try the Pro Version](https://bplugins.com/products/lightbox-block/pricing)
+[Live Demo](https://bplugins.com/products/lightbox-block/#demos)
 
 === Make Your Galleries Load Fast – Lazy Load Tutorial ===
 
@@ -161,15 +161,25 @@ Please report security bugs found in the source code of the LightBox Block plugi
 5. Modern
 6. Album
 7. Simple List
-8. Slider Layout
-9. YouTube
+8. Slider Layout (Pro)
+9. YouTube (Pro)
 10. Short-Code
 
 == Changelog ==
 
+= 1.4.0 - 15 December, 2026 =
+* New: Image Protection. Turn off right-click, long-press and image dragging, and hide download buttons, for the whole site (Lightbox → Settings → Protection) or for one block (General → Protection).
+* Update: The lightbox popup now uses Peekbox (MIT) in place of Fancybox.
+* Update: Plyr 3.8.5. The player icons and the placeholder image now ship with the plugin, so nothing loads from another site.
+* Update: Removed the Freemius Lite SDK, with its opt-in screen, redirect after activation and usage data.
+* Update: Removed the temporary deal page.
+* Update: Lightbox posts no longer lock the editor, and the shortcode shows the whole post. The shortcode only shows Lightbox posts.
+* Update: The free plugin no longer contains code for the Slider layout or the item types and options of Lightbox Block Pro. Blocks saved with them use the free defaults: a Slider gallery shows as a grid, and PDF, iFrame, YouTube and HTML items are not shown.
+* Fix: Copying the shortcode from the Lightbox list.
+* Fix: Some texts could not be translated.
+
 = 1.3.1 - 2 December, 2026 =
-* New: Black Friday deal page under the Lightbox menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
-* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+* Update: Added a temporary deal page under the Lightbox menu.
 
 = 1.3.0 - 14 Nov, 2026 =
 * New: Auto Lightbox (Lightbox → Settings → Auto Lightbox). One switch opens every WordPress Image and Gallery block image in the lightbox across the whole site, old posts included. No block to insert.
@@ -230,8 +240,8 @@ Please report security bugs found in the source code of the LightBox Block plugi
 = 1.1.39 - 7 Feb, 2026 =
 * The free plugin now supports shortcodes.
 
-= 2.0.8 - 22 Jan, 2026 =
-* There were some minor issues with the title and the query, but I have resolved them..
+= 1.1.38 - 28 Jan, 2026 =
+* Fix: Block Editor popup issue.
 
 = 1.1.37 - 25 Jan, 2026 =
 * You need to change the gallery type and control the show or hide options.
@@ -378,6 +388,9 @@ Please report security bugs found in the source code of the LightBox Block plugi
 
 == Upgrade Notice ==
 
+= 1.4.0 - 15 December, 2026 =
+* The lightbox now uses Peekbox, and Image Protection is added. Galleries saved with Lightbox Block Pro options show with the free defaults unless Pro is active.
+
 = 1.3.0 - 14 Nov, 2026 =
 * New: Auto Lightbox opens the Image and Gallery block images on your whole site in the lightbox, old posts included. It is off after the update; turn it on in Lightbox → Settings → Auto Lightbox.
 
@@ -390,218 +403,73 @@ Please report security bugs found in the source code of the LightBox Block plugi
 = 1.2.0 - 19 Oct, 2026 =
 * New: Lazy Load, WebP images and responsive srcset make big galleries open much faster. It’s on by default; adjust it in the block under General → Lazy Load.
 
-= 1.1.45 - 17 July, 2026 =
-* When I added a block from the block editor search, I was not getting CSS and JS, but now it is fixed.
 
-= 1.1.44- 23 June, 2026 =
-* Update: Added new modern dashboard.
+== External Services ==
 
-= 1.1.42 - 9 April, 2026 =
-* Added a new aspect ratio feature for the slider layout.
+The plugin does not send any data from your site until one of the actions below happens.
 
-= 1.1.41 - 6 April, 2026 =
-* Added a new modern dashboard;
+= Cloudflare Stream =
+* What: Cloudflare's video streaming service.
+* When: Only when a visitor opens a video item whose URL is a cloudflarestream.com link.
+* Data sent: The video ID, plus the visitor's IP address and browser details.
+* Terms: https://www.cloudflare.com/website-terms/ – Privacy: https://www.cloudflare.com/privacypolicy/
 
-= 1.1.40 - 18 March, 2026 =
-* The slider DOM element wasn’t working properly. It’s now fixed.
+= Google Fonts =
+* What: Google's font service (fonts.googleapis.com).
+* When: Only when you choose a Google font in a block's typography settings. No Google font is used by default.
+* Data sent: The font name, plus the visitor's IP address and browser details.
+* Terms: https://policies.google.com/terms – Privacy: https://policies.google.com/privacy
 
-= 1.1.39 - 7 Feb, 2026 =
-* The free plugin now supports shortcodes.
+= bPlugins website and API =
+* What: Product information for the plugin's admin dashboard (api.bplugins.com), and images from bplugins.com and WordPress.org (ps.w.org).
+* When: Only when an administrator opens the plugin's dashboard pages in wp-admin.
+* Data sent: The plugin's name in the request, plus the administrator's IP address and browser details. No site or personal data.
+* Terms: https://bplugins.com/terms-of-service/ – Privacy: https://bplugins.com/privacy-policy/
 
-= 1.1.38 - 28 Jan, 2026 =
-* Fix:I fixed the Block Editor popup issue.
-
-= 1.1.37 - 25 Jan, 2026 =
-* You need to change the gallery type and control the show or hide options.
-
-= 1.1.36 - 14 Dec, 2025 =
-* Global custom LightBox has been added;
-
-= 1.1.35 - 12 Nov, 2025 =
-* We have fixed the issue where using two sliders on the same page caused conflicts. A new feature has also been added to change the arrow color.
-
-= 1.1.34 - 9 Nov, 2025 =
-* freemius sdk update and new feature added;
-
-= 1.1.33 - 26 Oct, 2025 =
-* Fixed issues with slider layout thumbnails and popup image width.
-
-= 1.1.32 - 26 Aug, 2025 =
-* New feature coming soon;
-
-= 1.1.31 - 5 July, 2025 =
-* Resolved a vulnerability related to Cross-Site Scripting (XSS);
-
-= 1.1.30 - 30 April, 2025 =
-* Compatible with WordPress 6.8;
-
-= 1.1.29 - 11 April, 2025 =
-* Some issues fixed.
-
-= 1.1.28 - 1 March, 2025 =
-* Added a new feature: Image alt attribute.
-
-= 1.1.27 - 24 Feb, 2025 =
-* Added iOS native player support and improved player controls.
-
-= 1.1.26 - 17 Feb, 2025 =
-* I have solved the issues;
-
-= 1.1.25 - 27 Jan, 2025 =
-* Added the new version of Freemius SDK and BPL tools.
-
-= 1.1.24 - 23 Nov, 2024 =
-* _load_textdomain_just_in_time notice solved
-
-= 1.1.23 - 6 Nov, 24 =
-* The issue with undefined CSS styles has been resolved.
-
-= 1.1.22 - 5 Oct 24 =
-* New feature added: Import caption media.
-
-= 1.1.21 - 25 Sept 24 =
-* Resolved the issue where multiple instances of the same content were displayed.
-
-= 1.1.20 - 5 Sept 24 =
-* The pdf problem has been fixed.
-
-= 1.1.19 - 2 August 24 =
-* I solved the problem
-
-= 1.1.18 - 16 July 24 =
-* Solved the Firefox height problem.
-
-= 1.1.17 - 4 July 24 =
-* Plyr css,js problem fixed.
-
-= 1.1.16 - 1 July 24 =
-* Drag-and-drop feature added to the premium version.
-
-= 1.1.14 - 23 June 24 =
-* New option added: change modal background color.
-
-= 1.1.13 - 12 June 24 =
-* Fixed the issue where Safari thumbnails and titles were not showing.
-
-= 1.1.12 - 5 April 24 =
-* Solved the issues
-
-= 1.1.11 - 26 March 24 =
-* Added new slider layout
-
-= 1.1.10 - 21 March 24 =
-* Popup modal issue resolved.
-
-= 1.1.9 Feb 24 =
-* Problem fixed
-
-= 1.1.8-18 Jan, 24 =
-* Block alignment problem solved
-
-= 1.1.7-17 Dec, 23 =
-* Problem fix 
-
-= 1.1.6-1 Dec,23 =
-* Time zone problem fixed.
-
-= 1.1.5- 19 Nov,23 =
-* Added the image ratio option
-
-= 1.1.4- 9 Nov,23 =
-* WordPress version update
-
-= 1.1.3- 27 sept, 23 =
-* The Lightbox block is conflicting with another plugin; we are working to resolve the issues.
-
-= 1.1.2 =
-* We have added Pro Modal, a list of features, and included admin CSS and JS.
-
-= 1.1.1 =
-* New version release.
-* Problem fix.
-
-
-= 1.1.0 =
-* The same modal was appearing with all the buttons. This issue has been resolved.
-
-= 1.0.9 =
-* Masonry Layout added
-
-= 1.0.8 =
-* Cloudflare video supported.
-
-= 1.0.7 =
-* Caption link use
-
-= 1.0.6 =
-* All content mixed show/hide option added
-
-= 1.0.5 =
-* Gallery Icons Hide/Show option added
-
-= 1.0.4 =
-* Title and Description responsive device added
-
-= 1.0.3 =
-* Display caption lightbox
-
-= 1.0.2 =
-* Button Typography and color option update
-
-= 1.0.1 =
-* Popup Slide Count
-
-= 1.0.0 =
-* Initial Release
-
+= Freemius checkout =
+* What: The Freemius checkout (checkout.freemius.com), where Lightbox Block Pro is sold.
+* When: Only when an administrator clicks a Buy button in the plugin's dashboard.
+* Data sent: Only what you enter in the checkout.
+* Terms: https://freemius.com/terms/ – Privacy: https://freemius.com/privacy/
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**Lightbox Block on GitHub**](https://github.com/bPlugins/lightbox-block-free)
+The JavaScript and CSS files in the build/ folder are compiled from the human-readable source in the src/ folder. The full source code is public on GitHub: https://github.com/bPlugins/lightbox-block-free
+
+To rebuild build/ yourself:
+
+1. Install Node.js 22 or newer.
+2. Clone the plugin into a folder named lightbox-block: `git clone --branch v1.4.0 https://github.com/bPlugins/lightbox-block-free.git lightbox-block`
+3. Clone bpl-tools at tag v2.3.0 next to it (in the same parent folder): `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools`
+4. In bpl-tools, run: `npm install --omit=dev --legacy-peer-deps`
+5. In lightbox-block, run: `npm install --legacy-peer-deps && npm run build`
 
 == Third-party Libraries ==
 
 = Peekbox =
-* Used for: Lightbox popup (images, video, audio, embeds), toolbar, thumbnails and slideshow
+* Used for: Lightbox popup (images, video, audio, content), toolbar, thumbnails and slideshow
 * Version: 1.1.1
 * Source: https://github.com/bPlugins/peekbox
-* License: MIT
-* License URI: https://opensource.org/licenses/MIT
-* External Services: Peekbox contacts a service only when a visitor opens an item that points to it: YouTube (privacy-enhanced mode, youtube-nocookie.com; Terms: https://www.youtube.com/t/terms, Privacy: https://policies.google.com/privacy) or Vimeo (with Do Not Track; Terms: https://vimeo.com/terms, Privacy: https://vimeo.com/privacy).
-
-= Fancyapps Carousel =
-* Used for: Slider layout and its thumbnail navigation
-* Version: 5.0
-* Source: https://fancyapps.com/
-* License: Fancyapps UI License
-* License URI: https://fancyapps.com/pricing/
-
-= Font Awesome Free =
-* Used for: Icons throughout the plugin interface
-* Version: 6.4.2
-* Source: https://fontawesome.com/
-* License: Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License
-* License URI: https://fontawesome.com/license/free
+* License: MIT – https://opensource.org/licenses/MIT
 
 = Plyr =
-* Used for: Audio and video media player controls
-* Version: 3.x
-* Source: https://plyr.io/
-* License: MIT
-* License URI: https://opensource.org/licenses/MIT
+* Used for: Audio and video player controls, with its icon sprite and blank video file (assets/plyr/)
+* Version: 3.8.5
+* Source: https://github.com/sampotts/plyr
+* License: MIT – https://opensource.org/licenses/MIT
 
+= Font Awesome Free =
+* Used for: Icons
+* Version: 6.4.2
+* Source: https://fontawesome.com/
+* License: Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
+
+= React libraries bundled in build/ =
+* immer 10.1.1 (MIT) – https://github.com/immerjs/immer
+* react-responsive-masonry 2.7.2 (MIT) – https://github.com/cedricdelpoux/react-responsive-masonry
+* react-router-dom 7.7.1 (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* Used for: Shared admin dashboard components and block editor controls
+* Source: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-= Freemius Lite SDK =
-
-* **Source:** [https://bplugins.com/](https://bplugins.com/)
-* **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
-* **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy) and [Freemius Privacy Policy](https://freemius.com/privacy/).

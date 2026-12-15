@@ -2,23 +2,14 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 
 // Per-block data: srcset map + lazy flag from render.php (data-responsive), loaded effect / icon from the lazyLoad attribute.
 // Editor gets no map, so grid images keep their saved URL there.
-const ResponsiveContext = createContext({ lazy: false, aboveFold: false, images: {}, effect: 'none', loadingIcon: false, iconStyle: 'spinner', iconSize: 28, iconColor: '', customIcon: '', placeholder: 'none', placeholderColor: '', cropPosition: 'center center', distance: 200, delay: 0 });
+const ResponsiveContext = createContext({ lazy: false, aboveFold: false, images: {}, effect: 'none', loadingIcon: false, placeholder: 'none', placeholderColor: '', cropPosition: 'center center', distance: 200, delay: 0 });
 
-// Loading icon markup: <i> pieces per style (dots, lines, grid...), SVG arc for material. Shapes live in _loading-icons.scss
-const iconPieces = { dots: 3, bars: 3, lines: 12, circleDots: 8, ripple: 2, grid: 9 };
+// Loading icon: a spinner (_loading-icons.scss)
+const LoadingIcon = () => <span className='lbbSpinner lbbSpinner-spinner' aria-hidden='true' />;
 
-// 'custom' shows the user's own uploaded loader (GIF / SVG / PNG) at the chosen size
-export const LoadingIcon = ({ type = 'spinner', color, size, src = '', className = '' }) => <span className={`lbbSpinner lbbSpinner-${type} ${className}`.trim()} style={{ ...(color ? { color } : {}), ...(size ? { '--lbbIconSize': `${size}px` } : {}) }} aria-hidden='true'>
-    {'custom' === type ? (src ? <img src={src} alt='' /> : null) : 'material' === type ?
-        <svg viewBox='0 0 50 50'><circle cx='25' cy='25' r='20' /></svg> :
-        Array.from({ length: iconPieces[type] || 0 }, (_, i) => <i key={i} />)}
-</span>;
+export const LAZY_DEFAULTS = { enabled: true, distance: 200, delay: 0, thumbSize: 'large', effect: 'fadeIn', loadingIcon: false, placeholder: 'none', placeholderColor: '#f0f0f1', cropPosition: 'center center', webp: false };
 
-// Same defaults as the Pro plugin's site-wide settings
-export const LAZY_DEFAULTS = { enabled: true, distance: 200, delay: 0, thumbSize: 'large', effect: 'fadeIn', loadingIcon: false, iconStyle: 'spinner', iconSize: 28, iconColor: '#888888', customIcon: '', placeholder: 'none', placeholderColor: '#f0f0f1', cropPosition: 'center center', webp: false };
-
-// Block's lazyLoad holds only its overrides; site-wide settings (window.lbbLazyDefaults, editor only) fill the rest.
-// On the front end render.php already sends the merged object.
+// Block's lazyLoad holds only its overrides; the defaults above fill the rest.
 // The block stores only the options it changed; an empty {} default reaches the editor as [] via PHP, so arrays count as "nothing changed"
 export const lazyOverrides = (lazyLoad) => (lazyLoad && 'object' === typeof lazyLoad && !Array.isArray(lazyLoad)) ? lazyLoad : {};
 export const getLazyLoad = (lazyLoad) => ({ ...LAZY_DEFAULTS, ...lazyOverrides(lazyLoad) });
@@ -69,10 +60,10 @@ export const parseResponsive = (raw) => {
 // Adds the block's loaded effect / loading icon settings on top of the map (used by Lightbox.js in editor + front end)
 export const LazyLoadProvider = ({ lazyLoad, children }) => {
     const parent = useContext(ResponsiveContext);
-    // Icon style / size / color, custom icon and the blur placeholder are Pro features: Free uses the default spinner and a color box
     const { effect, loadingIcon, placeholder, placeholderColor, cropPosition, distance, delay } = getLazyLoad(lazyLoad);
     const value = useMemo(() => ({
-        ...parent, effect, loadingIcon: !!loadingIcon, iconStyle: 'spinner', iconSize: 28, iconColor: '', customIcon: '', placeholder: 'blur' === placeholder ? 'color' : placeholder, placeholderColor, cropPosition, distance: Math.max(0, parseInt(distance, 10) || 0), delay: Math.max(0, parseInt(delay, 10) || 0)
+        // Placeholder: none or a color box
+        ...parent, effect, loadingIcon: !!loadingIcon, placeholder: 'color' === placeholder ? 'color' : 'none', placeholderColor, cropPosition, distance: Math.max(0, parseInt(distance, 10) || 0), delay: Math.max(0, parseInt(delay, 10) || 0)
     }), [parent, effect, loadingIcon, placeholder, placeholderColor, cropPosition, distance, delay]);
 
     return <ResponsiveProvider value={value}>{children}</ResponsiveProvider>
@@ -84,7 +75,7 @@ export const useFullLookup = () => {
     return (url) => (url && !Array.isArray(images) && images[url]?.full) || url;
 }
 
-// Small (thumbnail size) URL for a grid image, for lists like the slider thumb strip
+// Small (thumbnail size) URL for a grid image, for lists like the lightbox's thumbnail strip
 export const useThumbLookup = () => {
     const { images } = useContext(ResponsiveContext);
     return (url) => (url && !Array.isArray(images) && images[url]?.thumb) || url;
@@ -96,7 +87,7 @@ export const useThumbLookup = () => {
  * (it holds the placeholder layer and the loading icon).
  */
 export const useResponsiveImg = (url, className = '', onLoad) => {
-    const { lazy, aboveFold, images, effect, loadingIcon, iconStyle, iconSize, iconColor, customIcon, placeholder, placeholderColor, cropPosition, distance, delay } = useContext(ResponsiveContext);
+    const { lazy, aboveFold, images, effect, loadingIcon, placeholder, placeholderColor, cropPosition, distance, delay } = useContext(ResponsiveContext);
     const r = (url && !Array.isArray(images) && images[url]) || null;
     const [isLoaded, setLoaded] = useState(false);
     const [isRevealed, setRevealed] = useState(false);
@@ -170,13 +161,9 @@ export const useResponsiveImg = (url, className = '', onLoad) => {
         return () => clearTimeout(timer);
     }, [isLoaded]);
 
-    // Blur = tiny thumbnail blown up (LQIP); falls back to the color box when the image has no thumbnail (external URL)
-    const phType = 'blur' === placeholder && !r?.thumb ? 'color' : placeholder;
-    const phLayer = isRevealed || !phType || 'none' === phType ? null :
-        'blur' === phType ? (isNear ? <img className='lbbPlaceholder lbbPlaceholder-blur' src={r.thumb} alt='' aria-hidden='true' style={cropStyle} /> : <span className='lbbPlaceholder' style={{ background: placeholderColor }} />) :
-            <span className='lbbPlaceholder' style={{ background: placeholderColor }} />;
+    const phLayer = isRevealed || 'color' !== placeholder ? null : <span className='lbbPlaceholder' style={{ background: placeholderColor }} />;
 
-    const icon = (loadingIcon && !isLoaded) ? <LoadingIcon type={iconStyle} color={iconColor} size={iconSize} src={customIcon} /> : null;
+    const icon = (loadingIcon && !isLoaded) ? <LoadingIcon /> : null;
     const spinner = (phLayer || icon) ? <>{phLayer}{icon}</> : null;
 
     return { src: r?.src, thumb: r?.thumb, imgProps, spinner };

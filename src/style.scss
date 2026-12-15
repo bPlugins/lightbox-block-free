@@ -47,7 +47,7 @@
 	padding: 40px 30px;
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 
-	width: 80%; // 👉 ব্যবহারকারী % সেট করতে পারবে
+	width: 50%;
 	max-width: 100%; // যাতে overflow না হয়
 	max-height: 80vh; // height সীমা
 	overflow-y: auto; // বেশি হলে scroll আসবে
@@ -62,6 +62,14 @@
 		width: 35px;
 		height: 35px;
 		cursor: pointer;
+	}
+
+	@media (max-width: 1024px) {
+		width: 70%;
+	}
+
+	@media (max-width: 640px) {
+		width: 90%;
 	}
 }
 
@@ -118,11 +126,12 @@
 				display: grid;
 
 				.contentArea {
+					// 4:3 boxes
 					.img {
 						position: relative;
 						width: 100%;
 						height: 100%;
-						padding-top: 100%;
+						padding-top: 75%;
 
 						img {
 							position: absolute;
@@ -140,76 +149,6 @@
 				}
 			}
 		}
-
-		&.slider {
-			display: initial;
-
-			.f-carousel {
-
-				.f-carousel__nav {
-
-					// button.is-next {
-					// 	border-radius: 50%;
-					// 	right: -20px;
-					// 	background: #fff;
-					// 	box-shadow: 1px 1px 3px 1px #00000038;
-					// }
-
-					// button.is-prev {
-					// 	border-radius: 50%;
-					// 	left: -20px;
-					// 	background: #fff;
-					// 	box-shadow: 1px 1px 3px 1px #00000038;
-					// }
-				}
-
-				.f-carousel__slide {
-					// display: flex;
-					// justify-content: center;
-					// align-items: center;
-				}
-
-				.contentArea {
-					.img {
-
-						position: relative;
-						width: 100%;
-						height: 100%;
-						padding-top: 100%;
-
-						img {
-							position: absolute;
-							top: 0;
-							left: 0;
-							bottom: 0;
-							right: 0;
-							text-align: center;
-							height: 100%;
-							width: 100%;
-							object-fit: cover;
-						}
-					}
-				}
-			}
-
-			.f-thumbs__track {
-				padding: 0;
-				padding-top: 10px;
-
-				.f-thumbs__slide {
-					width: auto;
-
-					button {
-						img {
-							height: 100%;
-						}
-					}
-				}
-
-			}
-
-		}
-
 
 		&.llbButton {
 			display: block;
@@ -233,26 +172,13 @@
 			position: relative;
 			overflow: hidden;
 			width: 100%;
+			border-radius: 5px;
 
 			.contentArea {
 				position: relative;
 				overflow: hidden;
 				width: 100%;
 				height: 100%;
-
-				&.overlyColor::after {
-					content: '';
-					position: absolute;
-					top: 0;
-					left: 0;
-					width: 100%;
-					height: 100%;
-					background: #00000061;
-					z-index: 5;
-					opacity: 0;
-					border-radius: 5px;
-					transition: 0.3s;
-				}
 
 				.img {
 					width: 100%;
@@ -261,149 +187,11 @@
 					img {
 						transition: 0.3s;
 					}
-
-					&.zoomOut {
-						img {
-							transform: scale(1.1);
-						}
-					}
-
-					&.rotateOut {
-						img {
-							transform: scale(1.1) rotate(3deg);
-						}
-					}
-
-					&.shine {
-						position: relative;
-
-						&::before {
-							content: '';
-							display: block;
-							position: absolute;
-							top: 0;
-							left: -75%;
-							z-index: 2;
-							width: 50%;
-							height: 100%;
-							background: linear-gradient(to right, #fff0 0%, #ffffff4d 100%);
-							transform: skewX(-25deg);
-						}
-					}
 				}
 
-				.caption {
-					position: absolute;
-					top: 0;
-					left: 0;
-					width: 100%;
-					height: 100%;
-					margin: 0;
-					z-index: 9;
-					transition: all 0.3s ease-in-out;
-
-					p {
-						position: absolute;
-						margin: 0;
-						font-size: 16px;
-						font-weight: 500;
-						color: #fff;
-						z-index: 10;
-						width: 100%;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						background: red;
-						padding: 7px;
-					}
-
-					&.overlyTop p {
-						top: -100%;
-						left: 50%;
-						transform: translate(-50%, 0%);
-						transition: all 0.3s ease-in-out;
-						opacity: 0;
-					}
-
-					&.overlyCenter p {
-						top: 50%;
-						left: 50%;
-						transform: translate(-50%, -50%);
-						transition: all 0.3s ease-in-out;
-						opacity: 0;
-					}
-
-					&.overlyBottom p {
-						bottom: -100%;
-						left: 50%;
-						transform: translate(-50%, 0%);
-						transition: all 0.3s ease-in-out;
-						opacity: 0;
-					}
-				}
-
-				&:hover {
-					&.overlyColor::after {
-						opacity: 1;
-						transition: 0.3s;
-					}
-
-					.img {
-						transition: 0.3s;
-
-						&.zoomIn {
-							img {
-								transform: scale(1.1);
-
-							}
-						}
-
-						&.zoomOut {
-							img {
-								transform: scale(1);
-							}
-						}
-
-						&.rotateIn {
-							img {
-								transform: scale(1.1) rotate(3deg);
-							}
-						}
-
-						&.rotateOut {
-							img {
-								transform: scale(1) rotate(0deg);
-							}
-						}
-
-						&.shine::before {
-							animation: ifbShine .75s;
-						}
-					}
-
-
-					.caption {
-						opacity: 1;
-						transition: 0.3s;
-
-						&.overlyBottom p {
-							opacity: 1;
-							bottom: 0;
-							transition: all 0.3s ease-in-out;
-						}
-
-						&.overlyTop p {
-							opacity: 1;
-							top: 0;
-							transition: all 0.3s ease-in-out;
-						}
-
-						&.overlyCenter p {
-							opacity: 1;
-							transition: all 0.3s ease-in-out;
-						}
-
-					}
+				// Image zooms in on hover
+				&:hover .img.zoomIn img {
+					transform: scale(1.1);
 				}
 			}
 
@@ -438,17 +226,6 @@
 			}
 		}
 
-		img {
-			// border-radius: 5px;
-		}
-
-		// Portrait images fill the frame like landscape ones (no black side bars); "Image Fit" setting can contain them
-		.lbbContent_area .contentArea .img.portrait {
-			background: transparent;
-			img {
-				object-fit: cover;
-			}
-		}
 
 		.content-thumbnail {
 			cursor: pointer;
@@ -605,12 +382,6 @@
 	}
 }
 
-@keyframes ifbShine {
-	100% {
-		left: 125%;
-	}
-}
-
 .llb-dialog-audio {
 	display: none;
 	width: 40%;
@@ -630,13 +401,6 @@
 
 }
 
-// .wp-block-lbb-lightbox {
-// 	.lbbLightBox {
-// 		.f-carousel__thumbs.is-classic {
-// 			--f-thumbs-gap: 50px !important;
-// 		}
-// 	}
-// }
 
 /*
 * Lazy load: loaded effects + loading icon (shapes and keyframes are shared with the admin preview)
@@ -654,13 +418,9 @@
 		&:has(> .lbbPlaceholder) {
 			min-height: max(80px, calc(var(--lbbIconSize, 28px) + 20px));
 		}
-
-		&:has(> .lbbPlaceholder-blur) {
-			overflow: hidden;
-		}
 	}
 
-	// Placeholder: color box or blurred thumbnail shown until the image arrives
+	// Placeholder: color box shown until the image arrives
 	.lbbLightBox .img > .lbbPlaceholder {
 		position: absolute;
 		inset: 0;
@@ -669,19 +429,6 @@
 		width: 100%;
 		height: 100%;
 		pointer-events: none;
-	}
-
-	.lbbLightBox .img > img.lbbPlaceholder-blur {
-		object-fit: cover !important;
-		filter: blur(14px);
-		transform: scale(1.15) !important;
-	}
-
-	// Uploaded custom loader keeps its own proportions, untouched by the grid's img rules / hover zoom
-	.lbbLightBox .img .lbbSpinner-custom img {
-		position: static !important;
-		object-fit: contain !important;
-		transform: none !important;
 	}
 
 	// Loading icon centered over the image box; margins, since the spin animations already use transform
