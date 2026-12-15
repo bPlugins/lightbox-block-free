@@ -10,8 +10,8 @@ const Default = ({ isAudioThumbnails, thumbnail, altText, content }) => {
     const { src: playerSrc } = useResponsiveImg(thumbnail);
 
     // Manage the audio element imperatively to avoid React's virtual DOM
-    // conflicting with Plyr's DOM wrapping (Plyr is initialized by config.js
-    // inside the Fancybox `done` event, not here).
+    // conflicting with Plyr's DOM wrapping (Plyr is set up by config.js
+    // when the lightbox shows a copy of this player, not here).
     useEffect(() => {
         const container = audioContainerRef.current;
         if (!container) return;

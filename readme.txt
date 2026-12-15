@@ -562,9 +562,17 @@ You can find the source code, report bugs, and contribute to the development of 
 
 == Third-party Libraries ==
 
-= @fancyapps/ui (Fancybox & Carousel) =
-* Used for: Lightbox popup, carousel slider, and thumbnail navigation
-* Version: 5.0.36
+= Peekbox =
+* Used for: Lightbox popup (images, video, audio, embeds), toolbar, thumbnails and slideshow
+* Version: 1.1.1
+* Source: https://github.com/bPlugins/peekbox
+* License: MIT
+* License URI: https://opensource.org/licenses/MIT
+* External Services: Peekbox contacts a service only when a visitor opens an item that points to it: YouTube (privacy-enhanced mode, youtube-nocookie.com; Terms: https://www.youtube.com/t/terms, Privacy: https://policies.google.com/privacy) or Vimeo (with Do Not Track; Terms: https://vimeo.com/terms, Privacy: https://vimeo.com/privacy).
+
+= Fancyapps Carousel =
+* Used for: Slider layout and its thumbnail navigation
+* Version: 5.0
 * Source: https://fancyapps.com/
 * License: Fancyapps UI License
 * License URI: https://fancyapps.com/pricing/

@@ -2,10 +2,9 @@ import { getTypoCSS, getColorsCSS } from '../../../../bpl-tools/utils/getCSS';
 import { getBoxValue, getImageFit, ratioCheck, sanitizeCSSValue as s } from '../../utils/functions';
 
 const Style = ({ attributes, id, index = 0 }) => {
-	const { columnGap, rowGap, img, image, imgBorder, playerColor, overlyColor, captionTypo, captionColors, btnTypo, btnWidth, btnHeight, btnAlign, btnColors, btnHovColors, btnPadding, btnBorder, btnRadius, btnSpaceBetween, sliderHeight, popupTheme, audio, slider, content } = attributes;
+	const { columnGap, rowGap, img, image, imgBorder, playerColor, overlyColor, captionTypo, captionColors, btnTypo, btnWidth, btnHeight, btnAlign, btnColors, btnHovColors, btnPadding, btnBorder, btnRadius, btnSpaceBetween, sliderHeight, popupTheme, audio, slider } = attributes;
 
 	const { closeIconSize } = popupTheme;
-	const { lightboxCaption } = content;
 
 
 	const { typo } = audio;
@@ -45,14 +44,6 @@ const Style = ({ attributes, id, index = 0 }) => {
 	${mainSl} .default .contentArea .img, ${lightboxSl} .f-carousel .contentArea .img {
 		 
 		padding-top: ${ratioCheck(image?.ratio)}%;
-	}
-
-	.${s(id)}-lbb_modal_area .fancybox__caption {
-		display: ${lightboxCaption ? 'block' : 'none'};
-	}
-
-	.${s(id)}-lbb_modal_area .fancybox__caption a {
-		color: inherit;
 	}
 
 	${lightboxSl} .lbbContent_area {
@@ -98,30 +89,12 @@ const Style = ({ attributes, id, index = 0 }) => {
 		background: ${s(popupTheme?.color)};
 	}
 
-	.fancybox__container.${s(id)}-lbb_modal_area {
-		--fancybox-bg:${s(popupTheme?.color)} !important;
-		z-index: 99999 ;
-	}
-
 	@media (min-width: 1025px) {
 
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content,
 		#lbb_audio_modal-${s(id)} .llb-custom-modal-content,
 		#llb-dialog-html-${s(id)},
 		#ghbModal-${s(id)} .ghbChildSection {
 			width: ${s(popupTheme?.size?.desktop)}%!important;
-		}
-
-		 
-		
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn {
-			width: ${s(closeIconSize?.desktop)}px;
-			height: ${s(closeIconSize?.desktop)}px;
-		}
-
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn svg {
-			width: ${closeIconSize?.desktop - 10}px;
-			height: ${closeIconSize?.desktop - 10}px;
 		}
 
 		${audioPlayerModal} .llb-custom-modal-content .llb-custom-modal-close{
@@ -136,27 +109,13 @@ const Style = ({ attributes, id, index = 0 }) => {
 
 	@media (max-width: 1024px) {
 
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content,
 		 #lbb_audio_modal-${s(id)} .llb-custom-modal-content,
 		 #llb-dialog-html-${s(id)},
 		 #ghbModal-${s(id)} .ghbChildSection {
 			width: ${s(popupTheme?.size?.tablet)}%!important;
 		}
 
-		${lightboxSl} .f-carousel { 
-			 
-		}	
-
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn {
-			width: ${s(closeIconSize?.tablet)}px;
-			height: ${s(closeIconSize?.tablet)}px;
-		}
-
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn svg {
-			width: ${closeIconSize?.tablet - 10}px;
-			height: ${closeIconSize?.tablet - 10}px;
-		}
-
+	
 		${audioPlayerModal} .llb-custom-modal-content .llb-custom-modal-close{
 			width: ${s(closeIconSize?.tablet)}px;
 			height: ${s(closeIconSize?.tablet)}px;
@@ -170,7 +129,6 @@ const Style = ({ attributes, id, index = 0 }) => {
 
 	@media (max-width: 640px) {
 
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content,
 		#lbb_audio_modal-${s(id)} .llb-custom-modal-content,
 		#llb-dialog-html-${s(id)}, 
 		#ghbModal-${s(id)} .ghbChildSection {
@@ -179,16 +137,6 @@ const Style = ({ attributes, id, index = 0 }) => {
 
 		${lightboxSl} .f-carousel {
 			 
-		}
-
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn {
-			width: ${s(closeIconSize?.mobile)}px;
-			height: ${s(closeIconSize?.mobile)}px;
-		}
-
-		.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn svg {
-			width: ${closeIconSize?.mobile - 10}px;
-			height: ${closeIconSize?.mobile - 10}px;
 		}
 
 		${audioPlayerModal} .llb-custom-modal-content .llb-custom-modal-close{
@@ -200,23 +148,6 @@ const Style = ({ attributes, id, index = 0 }) => {
 			width: ${closeIconSize?.mobile - 10}px;
 			height: ${closeIconSize?.mobile - 10}px;	
 		}	
-	}
-	.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn{
-		background: ${s(popupTheme?.closeIconColors?.bg)};	 
-	}	
-	
-	.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn:hover{
-		background: ${s(popupTheme?.closeIconHColor?.bg)};
-	}
-
-	.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn svg {
-		fill:${s(popupTheme?.closeIconColors?.color)};
-		stroke:${s(popupTheme?.closeIconColors?.color)};
-	}
-	
-	.${s(id)}-lbb_modal_area .fancybox__slide .fancybox__content .f-button.is-close-btn:hover svg {
-		fill:${s(popupTheme?.closeIconHColor?.color)};
-		stroke:${s(popupTheme?.closeIconHColor?.color)};
 	}
 	
 	${audioPlayerModal} .llb-custom-modal-content .llb-custom-modal-close {

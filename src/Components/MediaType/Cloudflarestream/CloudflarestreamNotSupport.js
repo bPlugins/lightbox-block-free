@@ -10,7 +10,7 @@ const CloudflarestreamNotSupport = ({ attributes, type, mixAllData, id, caption,
     const getThumb = useThumbLookup();
     const { content: showContent } = attributes;
 
-    return <a data-fancybox={`${mixAllData ? `${id}-allDataGallery` : `${id}-video-gallery`}`} data-caption={sanitizeCaption(caption)} className="lbbmodalbtn" href={safeUrl(content, EVideo)} data-type={`${content === '' ? '' : 'html5video'}`} data-thumb-src={thumbnail ? getThumb(thumbnail) : undefined}>
+    return <a data-lbb-gallery={`${mixAllData ? `${id}-allDataGallery` : `${id}-video-gallery`}`} data-caption={sanitizeCaption(caption)} className="lbbmodalbtn" href={safeUrl(content, EVideo)} data-type={`${content === '' ? '' : 'html5video'}`} data-thumb-src={thumbnail ? getThumb(thumbnail) : undefined}>
         {"button" === lightboxType ? <button className='lbbBtnDesign'><ButtonContent /></button>
             : <div className={`contentArea ${showContent?.overlyColor && "overlyColor"}`}>
                 <ChildImage altText={altText} img={img} thumbnail={thumbnail} />

@@ -5,9 +5,9 @@ import './protection.scss';
 
 const site = window.lbbGuard || {};
 const BLOCK = '.wp-block-lbb-lightbox';
-const AUTO = '[data-fancybox^="lbb-auto-"]';
-const MODAL_SUFFIX = '-lbb_modal_area'; // src/Lightbox.js gives a block's lightbox the class `${blockId}-lbb_modal_area`
-const OWNER = `${BLOCK}, .lbbItemContent, .fancybox__container, ${AUTO}`;
+const AUTO = '[data-lbb-auto^="lbb-auto-"]';
+const MODAL_SUFFIX = '-lbb_modal_area'; // src/config.js gives a block's lightbox the class `${blockId}-lbb_modal_area`
+const OWNER = `${BLOCK}, .lbbItemContent, .peekbox, ${AUTO}`;
 
 const guards = new WeakMap();
 const guardOfBlock = block => {
@@ -75,7 +75,7 @@ if (site.protect) {
     document.querySelectorAll(AUTO).forEach(el => decorate(el, site));
 }
 
-// Lightboxes: Fancybox adds its container to <body> on open; a block's class arrives later (src/Lightbox.js, 100 ms), so wait for it
+// Lightboxes: Peekbox adds its <dialog> to <body> on open, with the block's class already on it (or Auto Lightbox's); the observer stays in case it arrives later
 const onLightbox = container => {
     const apply = () => {
         const guard = guardOf(container);
@@ -89,5 +89,5 @@ const onLightbox = container => {
 };
 
 new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
-    if (1 === node.nodeType && node.classList.contains('fancybox__container')) onLightbox(node);
+    if (1 === node.nodeType && node.classList.contains('peekbox')) onLightbox(node);
 }))).observe(document.body, { childList: true });

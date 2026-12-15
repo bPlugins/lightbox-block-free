@@ -106,8 +106,6 @@ export const manageVideo = (player) => {
       screen?.orientation?.lock("portrait");
     });
   }
-
-  player.elements?.container?.classList.add('fancybox__content');
 }
 
 export const checkUrlImage = (url) => {
