@@ -1,6 +1,6 @@
 
 import { useEffect, useState, useRef } from 'react';
-import { openLightbox, GALLERY_ATTR } from './config';
+import { openLightbox, registerBlock, GALLERY_ATTR } from './config';
 import EImage from './assets/img/image.svg';
 import EAudio from './assets/img/audio.svg';
 import EPdf from './assets/img/pdf.svg';
@@ -33,6 +33,8 @@ const Lightbox = ({ ContentArea, attributes, isBackend = false, custom, id, Moda
 		if (!isBackend) return;
 		const el = containerRef.current;
 		if (!el) return;
+
+		registerBlock(id, attributes, el.ownerDocument);
 
 		const onClick = e => {
 			const trigger = e.target.closest(`[${GALLERY_ATTR}]`);

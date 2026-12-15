@@ -2,9 +2,10 @@
 // Keep in sync with Pro's src/peekbox.scss.
 
 .lbbPeekbox {
-	// Popup Size: the width of HTML items (audio player, Cloudflare Stream)
+	// Popup Size: the width of everything but images (HTML, audio player, Cloudflare Stream, video, iframe, PDF)
+	--peekbox-content-width: var(--lbb-popup-w-desktop, 50%);
+
 	.peekbox-media--html {
-		--peekbox-content-width: var(--lbb-popup-w-desktop, 50%);
 		--peekbox-content-max: 100%;
 	}
 
@@ -72,9 +73,7 @@
 	}
 
 	@media (max-width: 1024px) {
-		.peekbox-media--html {
-			--peekbox-content-width: var(--lbb-popup-w-tablet, 70%);
-		}
+		--peekbox-content-width: var(--lbb-popup-w-tablet, 70%);
 
 		.peekbox-button--close {
 			width: var(--lbb-close-tablet, var(--peekbox-button-size));
@@ -88,9 +87,7 @@
 	}
 
 	@media (max-width: 640px) {
-		.peekbox-media--html {
-			--peekbox-content-width: var(--lbb-popup-w-mobile, 90%);
-		}
+		--peekbox-content-width: var(--lbb-popup-w-mobile, 90%);
 
 		.peekbox-button--close {
 			width: var(--lbb-close-mobile, var(--peekbox-button-size));

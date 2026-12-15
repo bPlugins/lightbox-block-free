@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 
 import './style.scss';
 import Lightbox from './Lightbox';
+import { GALLERY_ATTR } from './config';
 
 import Style from './Components/Common/Style';
 import { parseResponsive, ResponsiveProvider } from './utils/responsiveImages';
@@ -59,16 +60,17 @@ const RenderLayout = ({ attributes, id, contentBlock, index }) => {
 
             modalWrapper.appendChild(modal);
 
-            const images = dom.querySelectorAll('[data-fancybox]');
-            let id = dom.getAttribute('fancy-id');
+            // A gallery among the inner blocks: its triggers move to the copy shown here (config.js registerBlock opens them)
+            const images = dom.querySelectorAll(`[${GALLERY_ATTR}]`);
+            let id = dom.getAttribute('data-lbb-group');
             const cloneDom = dom.cloneNode(true);
             if (!id) {
-                images.forEach(img => id = img.getAttribute('data-fancybox'));
-                dom.setAttribute('fancy-id', id);
-                images.forEach(img => img.removeAttribute('data-fancybox'));
+                images.forEach(img => id = img.getAttribute(GALLERY_ATTR));
+                if (id) dom.setAttribute('data-lbb-group', id);
+                images.forEach(img => img.removeAttribute(GALLERY_ATTR));
             } else {
                 const cloneImages = cloneDom.querySelectorAll('a');
-                cloneImages.forEach(img => img.setAttribute('data-fancybox', id));
+                cloneImages.forEach(img => img.setAttribute(GALLERY_ATTR, id));
             }
             modal.innerHTML = cloneDom.innerHTML;
 

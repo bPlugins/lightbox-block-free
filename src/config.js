@@ -215,6 +215,26 @@ const itemFrom = (trigger, container) => {
     return item;
 };
 
+// Each block's settings by id, for copies of its triggers outside the block: the "content" popup (view.js) shows a
+// copy of the item's inner blocks, and a gallery among them has no click handler of its own there
+const blocks = new Map();
+const GROUP_SUFFIX = /-(gallery|audio-gallery|video-gallery|allDataGallery)$/;
+
+/** Registers a block, and (once per document) opens the copies of its triggers. */
+export const registerBlock = (id, attributes, doc) => {
+    blocks.set(id, attributes);
+    if (!doc || doc.lbbCopiesBound) return;
+    doc.lbbCopiesBound = true;
+    // A block's own triggers never get here: its container handler stops the click (Lightbox.js)
+    doc.addEventListener('click', e => {
+        const trigger = e.target.closest?.(`[${GALLERY_ATTR}]`);
+        const blockId = trigger?.getAttribute(GALLERY_ATTR)?.replace(GROUP_SUFFIX, '');
+        if (!blockId || e.defaultPrevented || !blocks.has(blockId)) return;
+        e.preventDefault();
+        openLightbox(trigger, trigger.closest('.ghbChildSection') || doc.body, blocks.get(blockId), blockId);
+    });
+};
+
 /**
  * Opens the gallery a trigger belongs to, at that trigger. Used on the front end and in the editor alike
  * (in the editor the block sits in an iframe, so Peekbox's own document listener never sees the click).
