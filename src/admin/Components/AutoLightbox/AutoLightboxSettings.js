@@ -7,11 +7,11 @@ import { checkIcon, layersIcon, expandIcon, lockIcon, cartIcon } from '../LazyLo
 import './settingsBase.scss';
 import './autoLightbox.scss';
 
-// Preview scenes (same as Pro's Lazy Load page)
+// Preview scenes (same as Pro's Lazy Load page); also used by the Protection page
 const svg = markup => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' ${markup}</svg>`)}`;
 const tallScene = (sky1, sky2, sun, hill1, hill2) => svg(`viewBox='0 0 300 450'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${sky1}'/><stop offset='1' stop-color='${sky2}'/></linearGradient></defs><rect width='300' height='450' fill='url(#s)'/><circle cx='150' cy='72' r='40' fill='${sun}'/><path d='M0 320 L80 215 L150 290 L225 190 L300 280 V450 H0Z' fill='${hill1}'/><path d='M0 385 L110 320 L300 372 V450 H0Z' fill='${hill2}'/>`);
 const wideScene = (sky1, sky2, sun, ground, tree) => svg(`viewBox='0 0 600 300'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${sky1}'/><stop offset='1' stop-color='${sky2}'/></linearGradient></defs><rect width='600' height='300' fill='url(#s)'/><circle cx='85' cy='105' r='42' fill='${sun}'/><path d='M0 225 Q150 185 300 222 T600 210 V300 H0Z' fill='${ground}'/><rect x='494' y='120' width='14' height='100' rx='3' fill='#5d4037'/><circle cx='501' cy='108' r='44' fill='${tree}'/>`);
-const PREVIEW_TILES = [
+export const PREVIEW_TILES = [
     tallScene('#fda085', '#f6d365', '#fff7d6', '#b56576', '#6d597a'),
     wideScene('#8fd3f4', '#e0f7fa', '#fff59d', '#43a047', '#1b5e20'),
     tallScene('#a18cd1', '#fbc2eb', '#ffffff', '#5e548e', '#231942'),
@@ -20,7 +20,7 @@ const PREVIEW_TILES = [
     wideScene('#84fab0', '#8fd3f4', '#ffffff', '#2e7d32', '#004d40'),
 ];
 
-const Toggle = ({ checked, onChange, label, disabled }) => <button
+export const Toggle = ({ checked, onChange, label, disabled }) => <button
     type='button'
     role='switch'
     aria-checked={checked}

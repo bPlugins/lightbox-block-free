@@ -1,0 +1,121 @@
+// Protection settings tab (shares .lbbLazyPage cards, hero and save bar)
+.lbbProtectPage .lbbProtectList {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		margin: 0;
+		padding: 10px 12px;
+		background: var(--lbbSoft);
+	}
+
+	strong {
+		display: block;
+		font-size: 13px;
+		color: var(--lbbTitle);
+	}
+
+	small {
+		display: block;
+		margin-top: 2px;
+		font-size: 12px;
+		line-height: 1.4;
+	}
+}
+
+.lbbProtectPage .lbbProtectLimits {
+	margin: 12px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+
+	strong {
+		color: var(--lbbTitle);
+	}
+}
+
+// Live preview: one sample photo
+.lbbProtectPage .lbbProtectPreview {
+	position: relative;
+
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	&.isNoDrag img {
+		-webkit-user-drag: none;
+		user-select: none;
+	}
+
+	&.isNoTouch img {
+		-webkit-touch-callout: none;
+	}
+
+	.lbbHelp {
+		margin-top: 10px;
+	}
+}
+
+.lbbProtectPage .lbbProtectBadge {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 8px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #6b7280;
+	background: rgba(255, 255, 255, 0.9);
+	pointer-events: none;
+
+	svg {
+		width: 14px;
+		height: 14px;
+	}
+
+	&.isOn {
+		color: #fff;
+		background: var(--lbbPrimary);
+	}
+}
+
+.lbbProtectPage .lbbProtectToast {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #fff;
+	white-space: nowrap;
+	background: rgba(7, 1, 39, 0.88);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	animation: lbbProtectIn 0.15s ease-out;
+}
+
+@keyframes lbbProtectIn {
+	from {
+		opacity: 0;
+	}
+}
+
+.lbbProtectPage .lbbFieldRow > div:first-child {
+	flex: 1;
+	min-width: 0;
+}
+
+.lbbProtectPage .lbbFieldRow .lbbFieldLabel {
+	justify-content: flex-start;
+	margin-bottom: 0;
+}

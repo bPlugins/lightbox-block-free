@@ -15,6 +15,7 @@ module.exports = {
 		'admin-dashboard': './src/admin/dashboard.js',
 		'custom-popup': './src/custom-popup.js',
 		'auto-lightbox': './src/auto-lightbox.js',
+		'protection': './src/protection.js',
 	},
 	plugins: [
 		...plugins,

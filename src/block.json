@@ -191,6 +191,10 @@
 			"type": "object",
 			"default": {}
 		},
+		"protection": {
+			"type": "object",
+			"default": {}
+		},
 		"pagination": {
 			"type": "object",
 			"default": {

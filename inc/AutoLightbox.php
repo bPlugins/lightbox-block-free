@@ -217,6 +217,9 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
             if ( $found ) {
                 self::enqueue();
+                if ( class_exists( 'LBBImageProtection' ) ) {
+                    LBBImageProtection::forAutoLightbox();
+                }
             }
 
             return $p->get_updated_html();

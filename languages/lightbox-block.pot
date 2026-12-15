@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: All In One Lightbox – show any media in beautiful popups 1.3.0\n"
+"Project-Id-Version: All In One Lightbox – show any media in beautiful popups 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lightbox-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-15T02:31:56+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:38:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lightbox-block\n"
@@ -49,12 +49,12 @@ msgstr ""
 msgid "Demo & Help"
 msgstr ""
 
-#: inc/AutoLightbox.php:284
+#: inc/AutoLightbox.php:287
 msgid "Open image in lightbox"
 msgstr ""
 
 #. translators: %s: image alt text
-#: inc/AutoLightbox.php:286
+#: inc/AutoLightbox.php:289
 #, php-format
 msgid "%s, open in lightbox"
 msgstr ""
@@ -113,7 +113,7 @@ msgstr ""
 msgid "This server cannot create WebP images."
 msgstr ""
 
-#: index.php:165
+#: index.php:166
 msgid "Dashboard!"
 msgstr ""
 
@@ -271,6 +271,14 @@ msgstr ""
 
 #: build/admin-dashboard.js:2
 msgid "Image & Gallery blocks, site-wide"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Protection"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click & download guard"
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -551,6 +559,122 @@ msgstr ""
 
 #: build/admin-dashboard.js:2
 msgid "Save Changes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Disable Right-Click & Long-Press"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "No \"Save image\" menu on gallery images, the lightbox image, videos and audio: not with a right-click on computers, not with a long-press on phones and tablets."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Hide Download Buttons"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The Download button in the lightbox toolbar and in video / audio players is hidden."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lightbox Block galleries"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Thumbnails, sliders and every media type."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The lightbox itself"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The full-size image, the one most worth taking."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Auto Lightbox images"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Image and Gallery block images it opens."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Screenshots"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Browser developer tools and page source"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Images outside Lightbox Block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Sample photo"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click blocked"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Drag blocked"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Protected"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Not protected"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click or drag the image to try it."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Right-click the image: the browser offers to save it."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Image Protection"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Stop visitors from saving your gallery and lightbox images with a right-click, a drag or a long-press."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Every gallery, or just some"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "These settings apply to all galleries and Auto Lightbox images. To change one gallery, use Lightbox block → General → Protection. Protection is a deterrent: it stops casual copying, but a screenshot or the browser's developer tools can still get an image."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Choose what visitors can't do with your images."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Where It Works"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Scripts load only on pages that have one of these."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Not stopped:"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Uses the settings above, saved or not."
 msgstr ""
 
 #: build/block.json

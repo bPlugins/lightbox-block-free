@@ -16,6 +16,7 @@ import CropPositionGrid from '../../../../utils/CropPositionGrid';
 import { getLazyLoad, lazyOverrides } from '../../../../utils/responsiveImages';
 import LazyConflictNotice from '../../LazyConflictNotice';
 import MarketingBanner from '../../MarketingBanner';
+import ProtectionPanel from './ProtectionPanel';
 
 
 // Label with a hover help icon (keeps the Lazy Load panel compact)
@@ -239,6 +240,9 @@ const General = ({ attributes, setAttributes, isBtnType, updateAttr }) => {
                 <Notice status='premium' isIcon={true}>{__('Site-wide Lazy Load settings (control every gallery from one page), one-click WebP conversion of existing images, Blur placeholder (LQIP), Loading Icon Style (10 loaders + your own uploaded icon), Icon Size and Icon Color are available in the Premium version.', 'lightbox-block')}</Notice>
             </PanelBody>
         }
+
+        {/* Image Protection: site settings from Lightbox → Settings → Protection, overridden per block */}
+        <ProtectionPanel attributes={attributes} setAttributes={setAttributes} />
 
         {/* lightbox type button than show button settings  */}
         {

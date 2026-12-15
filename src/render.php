@@ -141,12 +141,18 @@
     if ( $webpQueue ) {
         LBBWebP::queue( $webpQueue );
     }
+
+    // Image Protection: site settings + this block's overrides; Download buttons off, script loaded
+    $guard = [];
+    if ( class_exists( 'LBBImageProtection' ) ) {
+        list( $attributes, $guard ) = LBBImageProtection::forBlock( $attributes );
+    }
     ?>
 
     <div 
     <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?>
         id="<?php echo esc_attr( $id ); ?>"
-        data-attributes='<?php echo esc_attr(wp_json_encode($attributes)); ?>' data-content-indexs="<?php echo esc_attr(wp_json_encode(array_keys($contentBlock))) ?>" data-responsive='<?php echo esc_attr( wp_json_encode( $responsive ) ); ?>'></div>
+        data-attributes='<?php echo esc_attr(wp_json_encode($attributes)); ?>' data-content-indexs="<?php echo esc_attr(wp_json_encode(array_keys($contentBlock))) ?>" data-responsive='<?php echo esc_attr( wp_json_encode( $responsive ) ); ?>'<?php if ( $guard ) : ?> data-lbb-guard='<?php echo esc_attr( wp_json_encode( $guard ) ); ?>'<?php endif; ?>></div>
 
         <?php foreach ($contentBlock as $index => $block) {?>
             <div class="lbbItemContent" id="<?php echo esc_attr($id . '-content-' . $index) ?>">

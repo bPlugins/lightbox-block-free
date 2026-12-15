@@ -1,0 +1,17 @@
+// Image Protection (src/protection.js adds the classes)
+
+// Drag off: our images, inside a protected block, lightbox or Auto Lightbox image
+.lbbNoDrag img,
+img.lbbNoDrag {
+	-webkit-user-drag: none;
+	user-select: none;
+}
+
+// iOS long-press "Save to Photos" menu (Android fires contextmenu, handled in JS).
+// Links too: a thumbnail's link would offer "Open in New Tab" with the full-size URL.
+.lbbNoCallout img,
+.lbbNoCallout a,
+img.lbbNoCallout,
+a.lbbNoCallout {
+	-webkit-touch-callout: none;
+}
