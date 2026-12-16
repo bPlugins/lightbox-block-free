@@ -1,50 +1,53 @@
 import { getTypoCSS, getColorsCSS } from '../../../../bpl-tools/utils/getCSS';
-import { getBoxValue, sanitizeCSSValue as s } from '../../utils/functions';
+import { cssAlign, cssBorder, cssBox, cssColor, cssId, cssLen, defaultOf as d, safeColors, safeTypo } from '../../utils/css';
 
+// Every attribute is checked before it reaches the <style>: a value its control could not produce uses the block.json default
 const Style = ({ attributes, id, index = 0 }) => {
 	const { columnGap, rowGap, imgBorder, btnTypo, btnWidth, btnHeight, btnAlign, btnColors, btnHovColors, btnPadding, btnBorder, btnRadius, btnSpaceBetween, popupTheme } = attributes;
 
-	const mainSl = `#${s(id)}`;
-	const lightboxSl = `${mainSl} #lightbox-${s(index)}`;
+	const mainSl = `#${cssId(id)}`;
+	const lightboxSl = `${mainSl} #lightbox-${cssId(index)}`;
+	const typo = safeTypo(btnTypo, d('btnTypo'));
+	const align = cssAlign(btnAlign, d('btnAlign'));
 
 	const newStyles = `
-	${getTypoCSS('', btnTypo)?.googleFontLink}
-	${getTypoCSS(`${lightboxSl} button`, btnTypo)?.styles}
+	${getTypoCSS('', typo)?.googleFontLink}
+	${getTypoCSS(`${lightboxSl} button`, typo)?.styles}
 
 	${lightboxSl}{
-		grid-gap: ${s(rowGap)} ${s(columnGap)};
-		justify-content:${s(btnAlign)};
+		grid-gap: ${cssLen(rowGap, d('rowGap'))} ${cssLen(columnGap, d('columnGap'))};
+		justify-content:${align};
 	}
 
 	${lightboxSl} a{
-		width:${s(btnWidth)};
-		height:${s(btnHeight)};
+		width:${cssLen(btnWidth, d('btnWidth'))};
+		height:${cssLen(btnHeight, d('btnHeight'))};
 	}
 
 	${lightboxSl} .lbbContent_area {
-		border:${s(getBoxValue(imgBorder))};
+		border:${cssBorder(imgBorder, d('imgBorder'))};
 	}
 
 	${lightboxSl}.llbButton .flex{
-		justify-content: ${s(btnAlign)};
+		justify-content: ${align};
 	}
 
 	${lightboxSl} .lbbBtnDesign {
-		${getColorsCSS(btnColors)};
-		padding:${s(getBoxValue(btnPadding))};
-		border:${s(getBoxValue(btnBorder))};
-		column-gap:${s(btnSpaceBetween)};
-		border-radius:${s(getBoxValue(btnRadius))};
+		${getColorsCSS(safeColors(btnColors, d('btnColors')))};
+		padding:${cssBox(btnPadding, d('btnPadding'))};
+		border:${cssBorder(btnBorder, d('btnBorder'))};
+		column-gap:${cssLen(btnSpaceBetween, d('btnSpaceBetween'))};
+		border-radius:${cssBox(btnRadius, d('btnRadius'))};
 		width:100%;
 		height:100%;
 	}
 
 	${lightboxSl} .lbbBtnDesign:hover{
-		${getColorsCSS(btnHovColors)};
+		${getColorsCSS(safeColors(btnHovColors, d('btnHovColors')))};
 	}
 
-	#ghbModal-${s(id)} {
-		background: ${s(popupTheme?.color)};
+	#lbbModal-${cssId(id)} {
+		background: ${cssColor(popupTheme?.color, d('popupTheme')?.color)};
 	}
 `;
 

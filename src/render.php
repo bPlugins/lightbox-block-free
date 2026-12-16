@@ -10,7 +10,7 @@
     $contentBlock = [];
 
     // Images inside our own "content" items already open in this block's lightbox, so Auto Lightbox skips them
-    if ( class_exists( 'LBBAutoLightbox' ) ) LBBAutoLightbox::$paused++;
+    if ( class_exists( 'BPLLB_Auto_Lightbox' ) ) BPLLB_Auto_Lightbox::$paused++;
     foreach ($items as $index => $item) {
         if ($item['type'] === 'content' || $lightboxType === "content") {
             $blocks = parse_blocks($item['content']);
@@ -21,7 +21,7 @@
             $contentBlock[$index] = $content;
         }
     }
-    if ( class_exists( 'LBBAutoLightbox' ) ) LBBAutoLightbox::$paused--;
+    if ( class_exists( 'BPLLB_Auto_Lightbox' ) ) BPLLB_Auto_Lightbox::$paused--;
 
     // Item URLs come from post content (Contributor+), so only http(s) or relative URLs reach view.js.
     // Every item but "content" (block markup, rendered above) holds a URL
@@ -34,7 +34,7 @@
             $items[ $index ]['thumbnail'] = esc_url_raw( (string) $item['thumbnail'], [ 'http', 'https' ] );
             // Older blocks saved a remote placeholder thumbnail: show the copy bundled with the plugin
             if ( 'https://bblockswp.com/wp-content/demo/img/green-hill.jpg' === $items[ $index ]['thumbnail'] ) {
-                $items[ $index ]['thumbnail'] = LBB_LIGHTBOX_ASSETS_DIR . 'img/placeholder.svg';
+                $items[ $index ]['thumbnail'] = BPLLB_ASSETS_DIR . 'img/placeholder.svg';
             }
         }
     }
@@ -45,7 +45,7 @@
     $lazyEnabled = rest_sanitize_boolean( $lazySettings['enabled'] );
     $thumbSize = in_array( $lazySettings['thumbSize'], array_merge( get_intermediate_image_sizes(), [ 'full' ] ), true ) ? $lazySettings['thumbSize'] : 'large';
     $responsive = [ 'lazy' => $lazyEnabled, 'images' => [] ];
-    $useWebp = ! empty( $lazySettings['webp'] ) && class_exists( 'LBBWebP' ) && LBBWebP::supported();
+    $useWebp = ! empty( $lazySettings['webp'] ) && class_exists( 'BPLLB_WebP' ) && BPLLB_WebP::supported();
     $webpQueue = [];
 
     if ( 'button' !== $lightboxType ) {
@@ -72,8 +72,8 @@
             if ( isset( $responsive['images'][ $url ] ) ) {
                 $responsive['images'][ $url ]['eager'] = $responsive['images'][ $url ]['eager'] || $index < $eagerCount;
                 // Same file seen first as another item's thumbnail: an image item still needs its WebP lightbox copy
-                if ( 'image' === $type && $useWebp && empty( $responsive['images'][ $url ]['full'] ) && LBBWebP::url( $url ) !== $url ) {
-                    $responsive['images'][ $url ]['full'] = LBBWebP::url( $url );
+                if ( 'image' === $type && $useWebp && empty( $responsive['images'][ $url ]['full'] ) && BPLLB_WebP::url( $url ) !== $url ) {
+                    $responsive['images'][ $url ]['full'] = BPLLB_WebP::url( $url );
                 }
                 continue;
             }
@@ -109,13 +109,13 @@
 
             // WebP copies once converted; until then the JPG/PNG is used and the image is queued for conversion
             if ( $useWebp ) {
-                if ( LBBWebP::isConverted( $attachmentId ) ) {
-                    $mainUrl = LBBWebP::url( $mainUrl );
-                    $thumbUrl = LBBWebP::url( $thumbUrl );
-                    $srcset = $srcset ? LBBWebP::srcset( $srcset ) : '';
+                if ( BPLLB_WebP::isConverted( $attachmentId ) ) {
+                    $mainUrl = BPLLB_WebP::url( $mainUrl );
+                    $thumbUrl = BPLLB_WebP::url( $thumbUrl );
+                    $srcset = $srcset ? BPLLB_WebP::srcset( $srcset ) : '';
                     // Image items open this file in the lightbox, so it gets the WebP copy too
-                    if ( 'image' === $type && LBBWebP::url( $url ) !== $url ) {
-                        $fullUrl = LBBWebP::url( $url );
+                    if ( 'image' === $type && BPLLB_WebP::url( $url ) !== $url ) {
+                        $fullUrl = BPLLB_WebP::url( $url );
                     }
                 } else {
                     $webpQueue[] = $attachmentId;
@@ -138,13 +138,13 @@
     }
 
     if ( $webpQueue ) {
-        LBBWebP::queue( $webpQueue );
+        BPLLB_WebP::queue( $webpQueue );
     }
 
     // Image Protection: site settings + this block's overrides; Download buttons off, script loaded
     $guard = [];
-    if ( class_exists( 'LBBImageProtection' ) ) {
-        list( $attributes, $guard ) = LBBImageProtection::forBlock( $attributes );
+    if ( class_exists( 'BPLLB_Image_Protection' ) ) {
+        list( $attributes, $guard ) = BPLLB_Image_Protection::forBlock( $attributes );
     }
     ?>
 

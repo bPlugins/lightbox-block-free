@@ -46,12 +46,12 @@ const RenderLayout = ({ attributes, id, contentBlock, index }) => {
         useEffect(() => {
 
             const modalWrapper = document.createElement('div');
-            modalWrapper.classList.add('ghbModalMainSection');
+            modalWrapper.classList.add('lbbModalMainSection');
 
-            modalWrapper.setAttribute('id', `ghbModal-${clientId}`);
+            modalWrapper.setAttribute('id', `lbbModal-${clientId}`);
 
             const modal = document.createElement('div');
-            modal.classList.add('ghbChildSection');
+            modal.classList.add('lbbChildSection');
 
             const closeBtn = document.createElement('div');
             closeBtn.classList.add('closeBtn');
@@ -85,7 +85,7 @@ const RenderLayout = ({ attributes, id, contentBlock, index }) => {
 
             // modal outside click modal remove 
             modalWrapper.addEventListener('click', function (e) {
-                if (e.target.classList.contains('ghbModalMainSection')) {
+                if (e.target.classList.contains('lbbModalMainSection')) {
                     document.body.removeChild(modalWrapper);
                     onRequestClose();
                 }

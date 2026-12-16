@@ -19,7 +19,7 @@ const Audio = ({ attributes, type, mixAllData, id, index, caption, content, ligh
                 data-caption={sanitizeCaption(caption)}
                 className="lbbmodalbtn"
                 href={safeUrl(content, EAudio)}
-                data-src={`#llb-dialog-audio-${id}-${index}`}
+                data-src={`#lbb-dialog-audio-${id}-${index}`}
                 data-thumb-src={thumbnail ? getThumb(thumbnail) : undefined}
             >
                 {lightboxType === "button" ? (

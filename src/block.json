@@ -391,23 +391,23 @@
 		"file:./index.js",
 		"wp-api",
 		"wp-util",
-		"lbb-plyr-script"
+		"bpllb-plyr-script"
 	],
 	"editorStyle": [
 		"file:./index.css",
-		"fontAwesome",
-		"lbb-plyr-style",
+		"bpllb-font-awesome",
+		"bpllb-plyr-style",
 		"wp-edit-blocks"
 	],
 	"style": [
 		"file:./view.css",
-		"fontAwesome",
-		"lbb-plyr-style"
+		"bpllb-font-awesome",
+		"bpllb-plyr-style"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
 		"wp-util",
-		"lbb-plyr-script"
+		"bpllb-plyr-script"
 	]
 }

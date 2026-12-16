@@ -122,53 +122,6 @@
 	}
 }
 
-// Pro notice (Free plugin preview mode)
-.lbbLazyPage .lbbProNotice {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin-bottom: 12px;
-	padding: 14px 18px;
-	border-radius: 0;
-	color: #fff;
-	background: linear-gradient(120deg, #6155f5, #8c74fd 55%, #f59e0b);
-	box-shadow: 0 12px 28px rgba(97, 85, 245, 0.25);
-
-	h3 {
-		color: #fff;
-		font-size: 16px;
-	}
-
-	p {
-		margin-top: 4px;
-		font-size: 13px;
-		line-height: 1.5;
-		opacity: 0.92;
-	}
-
-	> div {
-		flex: 1;
-	}
-
-	.lbbPrimaryBtn {
-		color: #6155f5;
-		background: #fff;
-		box-shadow: none;
-		white-space: nowrap;
-	}
-}
-
-.lbbLazyPage .lbbProNoticeIcon {
-	display: grid;
-	place-items: center;
-	width: 44px;
-	height: 44px;
-	border-radius: 0;
-	font-size: 22px;
-	background: rgba(255, 255, 255, 0.18);
-	flex-shrink: 0;
-}
-
 // Hero
 .lbbLazyPage .lbbHero {
 	display: flex;
@@ -391,12 +344,6 @@
 		color: var(--lbbTitle);
 	}
 
-	&.isLocked {
-		input[type='range'],
-		.lbbSwatches {
-			opacity: 0.5;
-		}
-	}
 }
 
 .lbbLazyPage .lbbFieldLabel {
@@ -753,32 +700,12 @@
 		box-shadow: 0 0 0 3px rgba(var(--lbbPrimaryRgb), 0.12);
 	}
 
-	&.isLocked .lbbSpinner {
-		opacity: 0.45;
-	}
-
 	em {
 		position: absolute;
 		top: 6px;
 		right: 6px;
 		font-size: 11px;
 		color: #9ca3af;
-	}
-}
-
-.lbbLazyPage .lbbProBadge {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	padding: 2px 8px;
-	border-radius: 0;
-	font-size: 11px;
-	font-weight: 700;
-	color: #fff;
-	background: linear-gradient(135deg, #f59e0b, #ef4444);
-
-	svg {
-		font-size: 10px;
 	}
 }
 
@@ -1111,7 +1038,6 @@
 
 @media (max-width: 600px) {
 	.lbbLazyPage .lbbHero,
-	.lbbLazyPage .lbbProNotice,
 	.lbbLazyPage .lbbFreeBar {
 		flex-direction: column;
 		align-items: flex-start;

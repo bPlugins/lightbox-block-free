@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) {exit;}
 
-class LBB_Lightbox_Custom_Post{
+class BPLLB_Custom_Post{
 	public $post_type = 'lbb';
 
 	public function __construct(){
@@ -38,7 +38,7 @@ class LBB_Lightbox_Custom_Post{
 			'show_in_rest'			=> true,							
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> true,
-			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
+			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- SVG menu icon as a data URI.		
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
@@ -149,4 +149,4 @@ class LBB_Lightbox_Custom_Post{
 		return $use;
 	}
 }
-new LBB_Lightbox_Custom_Post();
+new BPLLB_Custom_Post();

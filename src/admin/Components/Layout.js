@@ -1,13 +1,15 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
-import Header from '../../../../bpl-tools/Admin/Header';
+// The free variant: no plan flag in this bundle.
+import Header from '../../../../bpl-tools/Admin/Header/Free';
 
-const navigation = [
-    { name: 'Welcome', href: '/welcome' },
-    { name: 'Demos', href: '/demos' },
-    { name: 'Settings', href: '/settings/lazy-load', base: '/settings', isNew: true },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Feature Comparison', href: '/feature-comparison' }
+const navigation = () => [
+    { name: __('Welcome', 'lightbox-block'), href: '/welcome' },
+    { name: __('Demos', 'lightbox-block'), href: '/demos' },
+    { name: __('Settings', 'lightbox-block'), href: '/settings/auto-lightbox', base: '/settings' },
+    { name: __('Pricing', 'lightbox-block'), href: '/pricing' },
+    { name: __('Feature Comparison', 'lightbox-block'), href: '/feature-comparison' }
 ];
 
 const Layout = (props) => {
@@ -16,14 +18,13 @@ const Layout = (props) => {
     return <div className='bPlDashboard'>
         <Header {...props}>
             <nav className='bPlDashboardNav'>
-                {navigation
-                    ?.map((item, index) => <Link
+                {navigation()
+                    .map((item, index) => <Link
                         key={index}
                         to={item.href}
                         className={`navLink ${location.pathname === item.href || (item.base && location.pathname.startsWith(item.base)) ? 'active' : ''}`}
                     >
                         {item.name}
-                        {item.isNew && <span className='lbbNavNew'>New</span>}
                     </Link>)}
             </nav>
         </Header>

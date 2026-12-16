@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Opens core Image and Gallery block images in our lightbox site-wide, old posts included, without inserting our block.
  * Images added with the Classic editor (Classic block, classic posts, inline in a paragraph) count as Image blocks.
  */
-if ( ! class_exists( 'LBBAutoLightbox' ) ) {
-    class LBBAutoLightbox {
+if ( ! class_exists( 'BPLLB_Auto_Lightbox' ) ) {
+    class BPLLB_Auto_Lightbox {
 
         const OPTION  = 'lbb_auto_lightbox';
-        const HANDLE  = 'lbb-auto-lightbox';
-        const KEY     = '__lbbAuto';          // per-block decision, set in render_block_data and read when the block renders
+        const HANDLE  = 'bpllb-auto-lightbox';
+        const KEY     = '__bpllbAuto';          // per-block decision, set in render_block_data and read when the block renders
         const PENDING = 'lbb-auto-pending';   // gallery images wait for the gallery to give them one group
         const ATTR    = 'data-lbb-auto';      // the image's group; src/auto-lightbox.js opens it
         const IMAGE_EXT = '/\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i';
@@ -54,7 +54,7 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
         // Saved through /wp/v2/settings from the dashboard page (manage_options)
         public function register() {
-            register_setting( 'lbb_settings', self::OPTION, [
+            register_setting( 'bpllb_settings', self::OPTION, [
                 'type'              => 'object',
                 'default'           => self::defaults(),
                 'sanitize_callback' => [ __CLASS__, 'sanitize' ],
@@ -218,8 +218,8 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
             if ( $found ) {
                 self::enqueue();
-                if ( class_exists( 'LBBImageProtection' ) ) {
-                    LBBImageProtection::forAutoLightbox();
+                if ( class_exists( 'BPLLB_Image_Protection' ) ) {
+                    BPLLB_Image_Protection::forAutoLightbox();
                 }
             }
 
@@ -315,7 +315,7 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
 
             wp_enqueue_script( self::HANDLE, $url . 'auto-lightbox.js', $asset['dependencies'], $asset['version'], [ 'in_footer' => true, 'strategy' => 'defer' ] );
             // Screen-reader labels for images made keyboard-openable, and the lightbox's own words
-            wp_add_inline_script( self::HANDLE, 'window.lbbAutoLightboxL10n = ' . wp_json_encode( [
+            wp_add_inline_script( self::HANDLE, 'window.bpllbAutoLightboxL10n = ' . wp_json_encode( [
                 'open'      => __( 'Open image in lightbox', 'lightbox-block' ),
                 /* translators: %s: image alt text */
                 'openNamed' => __( '%s, open in lightbox', 'lightbox-block' ),
@@ -326,5 +326,5 @@ if ( ! class_exists( 'LBBAutoLightbox' ) ) {
             }
         }
     }
-    new LBBAutoLightbox();
+    new BPLLB_Auto_Lightbox();
 }

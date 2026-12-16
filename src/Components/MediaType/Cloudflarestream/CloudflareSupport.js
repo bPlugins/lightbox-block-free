@@ -9,7 +9,7 @@ import Icon from '../../layout/Child/Icon';
 const CloudflareSupport = ({ type, id, index, content, mixAllData, caption, lightboxType, thumbnail, galleryIcon, ButtonContent, altText }) => {
     const getThumb = useThumbLookup();
     return <>
-        <div id={`${id}-dialog-content${index}`} className='iframeHidden'>
+        <div id={`${id}-dialog-content${index}`} className='lbbIframeHidden'>
             <div className="feedPopUpArea">
                 <div className="feedPopUp">
                     {/* src is set when the lightbox shows this item (config.js showFrames) */}

@@ -1,17 +1,14 @@
-import { Link } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
-import { boltIcon, checkIcon, crownIcon, layersIcon, lockIcon } from './icons';
+import { checkIcon, layersIcon } from './icons';
 import './lazyLoadProNotice.scss';
 
 const PRO_FEATURES = [
-    { title: __('One place for every gallery', 'lightbox-block'), text: __('Set lazy load once — every Lightbox block on your site follows it.', 'lightbox-block') },
-    { title: __('10 loading icons + your own', 'lightbox-block'), text: __('Material, iOS lines, ripple, grid… or upload a GIF / SVG loader.', 'lightbox-block') },
-    { title: __('Icon size & color', 'lightbox-block'), text: __('Match the loader to your brand.', 'lightbox-block') },
-    { title: __('Blur placeholder (LQIP)', 'lightbox-block'), text: __('A tiny blurred preview fades into the sharp image.', 'lightbox-block') },
-    { title: __('One-click WebP conversion', 'lightbox-block'), text: __('Convert every gallery image at once, with your own quality setting.', 'lightbox-block') },
-    { title: __('Live preview', 'lightbox-block'), text: __('See effect, loader, placeholder and crop before saving.', 'lightbox-block') },
-    { title: __('Per-gallery override', 'lightbox-block'), text: __('Any gallery can still use its own settings or reset to the site defaults.', 'lightbox-block') },
+    __('Site-wide Lazy Load settings for every gallery, with a live preview', 'lightbox-block'),
+    __('Ten loading icons or your own GIF / SVG loader, with icon size and color', 'lightbox-block'),
+    __('Blur placeholder (LQIP)', 'lightbox-block'),
+    __('Convert every gallery image to WebP at once, with your own quality setting', 'lightbox-block'),
+    __('Load More, Infinite Scroll and numbered pages for big galleries', 'lightbox-block'),
 ];
 
 const FREE_FEATURES = [
@@ -32,9 +29,9 @@ const FREE_FEATURES = [
 const LAZY_TUTORIAL_URL = 'https://www.youtube.com/watch?v=XZCoyDO768M';
 
 // New page with a Lightbox gallery block already inserted (filled by AdminMenu::starterContent)
-const tryItUrl = adminUrl => `${adminUrl}post-new.php?post_type=page&lbb_starter=1`;
+const tryItUrl = adminUrl => `${adminUrl}post-new.php?post_type=page&bpllb_starter=1`;
 
-// Free plugin: site-wide Lazy Load settings live in Pro, so this tab only explains them
+// Lazy Load is set per gallery in the block; this tab explains where
 const LazyLoadProNotice = ({ adminUrl = '' }) => <div className='lbbLazyNotice'>
     <section className='lbbLazyNoticeFreeBar'>
         <span className='lbbLazyNoticeFreeIcon'>{checkIcon}</span>
@@ -51,26 +48,6 @@ const LazyLoadProNotice = ({ adminUrl = '' }) => <div className='lbbLazyNotice'>
         </div>
     </section>
 
-    <section className='lbbLazyNoticeHero'>
-        <span className='lbbLazyNoticeIcon'>{boltIcon}</span>
-        <span className='lbbLazyNoticeBadge'>{crownIcon} {__('Pro Feature', 'lightbox-block')}</span>
-        <h1>{__('Global Lazy Load Settings', 'lightbox-block')}</h1>
-        <p>{__('In Lightbox Block Pro you control lazy load for all your galleries from this page — loader style, placeholder, crop and more, set once for the whole site.', 'lightbox-block')}</p>
-
-        <div className='lbbLazyNoticeActions'>
-            <Link to='/pricing' className='lbbLazyNoticeBtn isPrimary'>{crownIcon} {__('Upgrade to Pro', 'lightbox-block')}</Link>
-            <Link to='/feature-comparison' className='lbbLazyNoticeBtn'>{__('Compare Free vs Pro', 'lightbox-block')}</Link>
-        </div>
-    </section>
-
-    <section className='lbbLazyNoticeGrid'>
-        {PRO_FEATURES.map(item => <div key={item.title} className='lbbLazyNoticeItem'>
-            <span className='lbbLazyNoticeLock'>{lockIcon}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-        </div>)}
-    </section>
-
     <section className='lbbLazyNoticeFree'>
         <span className='lbbLazyNoticeFreeIcon'>{layersIcon}</span>
         <div>
@@ -80,6 +57,17 @@ const LazyLoadProNotice = ({ adminUrl = '' }) => <div className='lbbLazyNotice'>
                 {FREE_FEATURES.map(name => <li key={name}>{checkIcon} {name}</li>)}
             </ul>
         </div>
+    </section>
+
+    <section className='lbbLazyNoticePro'>
+        <h3>{__('In Lightbox Block Pro', 'lightbox-block')}</h3>
+        <p>
+            {__('Lightbox Block Pro is a separate plugin. It adds:', 'lightbox-block')}{' '}
+            <a href='https://bplugins.com/products/lightbox-block/' target='_blank' rel='noopener noreferrer'>{__('Learn more', 'lightbox-block')}</a>
+        </p>
+        <ul>
+            {PRO_FEATURES.map(name => <li key={name}>{name}</li>)}
+        </ul>
     </section>
 </div>;
 export default LazyLoadProNotice;

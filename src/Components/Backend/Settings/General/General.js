@@ -177,7 +177,7 @@ const General = ({ attributes, setAttributes, isBtnType, updateAttr }) => {
                     onChange={val => setLazy('webp', 'webp' === val)}
                     __nextHasNoMarginBottom
                 />
-                {lazyLoad?.webp && false === window.lbbWebpSupported && <Notice status='warning'>{__('Your server cannot create WebP images (GD/Imagick without WebP), so the original files will be used.', 'lightbox-block')}</Notice>}
+                {lazyLoad?.webp && false === window.bpllbWebpSupported && <Notice status='warning'>{__('Your server cannot create WebP images (GD/Imagick without WebP), so the original files will be used.', 'lightbox-block')}</Notice>}
 
                 {'masonry' !== layout && <PanelRow className='mt15'>
                     <Label mt='0'>{helpLabel(__('Crop Position', 'lightbox-block'), __('Which part of the image stays visible when it is cropped to the box.', 'lightbox-block'))}</Label>

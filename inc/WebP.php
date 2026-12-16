@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Each JPG/PNG size gets a sibling "photo-1024x683.jpg.webp"; originals are never changed.
  * Missing copies are queued from render.php and converted in the background by WP-Cron.
  */
-if ( ! class_exists( 'LBBWebP' ) ) {
-    class LBBWebP {
+if ( ! class_exists( 'BPLLB_WebP' ) ) {
+    class BPLLB_WebP {
 
         const QUEUE = 'lbb_webp_queue';
         const CRON = 'lbb_webp_convert';
@@ -22,7 +22,7 @@ if ( ! class_exists( 'LBBWebP' ) ) {
 
         // Block panel shows a warning when the server can't write WebP
         public function editorData() {
-            wp_add_inline_script( 'lbb-lightbox-editor-script', 'window.lbbWebpSupported = ' . wp_json_encode( self::supported() ) . ';', 'before' );
+            wp_add_inline_script( 'lbb-lightbox-editor-script', 'window.bpllbWebpSupported = ' . wp_json_encode( self::supported() ) . ';', 'before' );
         }
 
         public static function supported() {
@@ -145,5 +145,5 @@ if ( ! class_exists( 'LBBWebP' ) ) {
             }
         }
     }
-    new LBBWebP();
+    new BPLLB_WebP();
 }

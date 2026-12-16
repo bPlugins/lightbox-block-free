@@ -17,23 +17,23 @@
 	}
 
 	// Audio player and Cloudflare Stream: they fill the popup, no padding around them
-	.peekbox-media--html:has(.llb-dialog-audio) {
+	.peekbox-media--html:has(.lbb-dialog-audio) {
 		padding: 0;
 	}
 
 	// Audio player: the cover image leaves room for the player under it
-	.llb-dialog-audio .modal_imag_area img {
+	.lbb-dialog-audio .modal_imag_area img {
 		height: auto;
 		max-height: calc(100cqh - 110px);
 		object-fit: cover;
 	}
 
-	.peekbox-media--html:has(.iframeHidden) {
+	.peekbox-media--html:has(.lbbIframeHidden) {
 		padding: 0;
 		background: transparent;
 	}
 
-	.peekbox-media--html .lbbPopupHtml.iframeHidden {
+	.peekbox-media--html .lbbPopupHtml.lbbIframeHidden {
 		.feedPopUpArea,
 		.feedPopUp {
 			width: 100%;

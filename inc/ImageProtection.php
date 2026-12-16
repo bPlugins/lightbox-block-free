@@ -8,11 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * The site settings are every gallery's defaults; a block's Protection panel overrides them per key.
  * Keep in sync with Pro's inc/ImageProtection.php (Pro also adds the Watermark).
  */
-if ( ! class_exists( 'LBBImageProtection' ) ) {
-    class LBBImageProtection {
+if ( ! class_exists( 'BPLLB_Image_Protection' ) ) {
+    class BPLLB_Image_Protection {
 
         const OPTION = 'lbb_protection';
-        const HANDLE = 'lbb-protection';
+        const HANDLE = 'bpllb-protection';
 
         private static $settings = null;
 
@@ -67,7 +67,7 @@ if ( ! class_exists( 'LBBImageProtection' ) ) {
             foreach ( array_keys( self::defaults() ) as $key ) {
                 $properties[ $key ] = [ 'type' => 'boolean' ];
             }
-            register_setting( 'lbb_settings', self::OPTION, [
+            register_setting( 'bpllb_settings', self::OPTION, [
                 'type'              => 'object',
                 'default'           => self::defaults(),
                 'sanitize_callback' => [ __CLASS__, 'sanitize' ],
@@ -83,22 +83,24 @@ if ( ! class_exists( 'LBBImageProtection' ) ) {
 
         // Editor panel shows the site values until a block overrides them
         public function editorDefaults() {
-            $script = 'window.lbbProtectionDefaults = ' . wp_json_encode( self::get() ) . ';';
-            $script .= 'window.lbbProtectionSettingsUrl = ' . wp_json_encode( admin_url( 'edit.php?post_type=lbb&page=lightbox-block-settings#/settings/protection' ) ) . ';';
+            $script = 'window.bpllbProtectionDefaults = ' . wp_json_encode( self::get() ) . ';';
+            $script .= 'window.bpllbProtectionSettingsUrl = ' . wp_json_encode( admin_url( 'edit.php?post_type=lbb&page=lightbox-block-settings#/settings/protection' ) ) . ';';
             wp_add_inline_script( 'lbb-lightbox-editor-script', $script, 'before' );
         }
 
         /**
          * What the front end applies: { protect: {…} } when on. Empty array = nothing to do.
          * $protect: the block's overrides, or null for the site settings alone (Auto Lightbox).
-         * Filter lbb_protection_enabled turns protection off for a page view, e.g. for logged-in editors.
+         * Filter bpllb_protection_enabled turns protection off for a page view, e.g. for logged-in editors.
+         * The old name lbb_protection_enabled still runs, as deprecated.
          */
         private static function guard( $protect = null ) {
             $guard = [];
             $settings = array_merge( self::get(), self::sanitizeOverrides( $protect ) );
             // Drag is always blocked while protection is on (no setting: in the lightbox a drag only slides)
             $on = $settings['enabled'];
-            if ( apply_filters( 'lbb_protection_enabled', $on && ! is_admin(), $settings ) ) {
+            $enabled = apply_filters_deprecated( 'lbb_protection_enabled', [ $on && ! is_admin(), $settings ], '1.4.0', 'bpllb_protection_enabled' );
+            if ( apply_filters( 'bpllb_protection_enabled', $enabled, $settings ) ) {
                 unset( $settings['enabled'] );
                 $guard['protect'] = $settings;
             }
@@ -148,11 +150,11 @@ if ( ! class_exists( 'LBBImageProtection' ) ) {
 
             wp_enqueue_script( self::HANDLE, $url . 'protection.js', $asset['dependencies'], $asset['version'], [ 'in_footer' => true, 'strategy' => 'defer' ] );
             // Site settings, for Auto Lightbox images (blocks carry their own in data-lbb-guard)
-            wp_add_inline_script( self::HANDLE, 'window.lbbGuard = ' . wp_json_encode( (object) self::guard() ) . ';', 'before' );
+            wp_add_inline_script( self::HANDLE, 'window.bpllbGuard = ' . wp_json_encode( (object) self::guard() ) . ';', 'before' );
             if ( file_exists( $dir . 'protection.css' ) ) {
                 wp_enqueue_style( self::HANDLE, $url . 'protection.css', [], $asset['version'] );
             }
         }
     }
-    new LBBImageProtection();
+    new BPLLB_Image_Protection();
 }

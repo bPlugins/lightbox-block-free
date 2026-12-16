@@ -210,11 +210,6 @@
 	}
 }
 
-// Pro-only row
-.lbbAutoPage .lbbFieldRow.isLocked .lbbToggle {
-	opacity: 0.5;
-}
-
 // Card title with an icon (WooCommerce card)
 .lbbAutoPage .lbbAutoCardTitle {
 	display: flex;
@@ -243,4 +238,10 @@
 .lbbAutoPage .lbbFieldRow .lbbFieldLabel {
 	justify-content: flex-start;
 	margin-bottom: 0;
+}
+
+// Plain note about what Lightbox Block Pro handles
+.lbbAutoPage .lbbAutoProNote {
+	margin: 0;
+	padding: 0 4px;
 }

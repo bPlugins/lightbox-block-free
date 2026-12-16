@@ -1,150 +1,90 @@
-import { adminUrl } from '../../utils/functions';
-import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
+import { __ } from '@wordpress/i18n';
+import { imageIcon, videoIcon } from '../../utils/icons';
 import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
 
 const slug = 'lightbox-block';
 
 export const dashboardInfo = (info) => {
-    const { version, isPremium, hasPro, adminUrl, licenseActiveNonce, deleteDataOnUninstall = false, uninstallNonce = '', autoLightbox = {}, protection = {}, wooActive = false } = info;
-
-
-    const proSuffix = isPremium ? ' Pro' : '';
+    const { version, adminUrl, imagesUrl = '', autoLightbox = {}, protection = {}, wooActive = false, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
 
     return {
-        name: `Lightbox Block${proSuffix}`,
-        displayName: `Lightbox Block${proSuffix} - All In One Lightbox – Display Images, Audio, and Video in Popups`,
+        name: 'Lightbox Block',
+        displayName: 'Lightbox Block - All In One Lightbox – Display Images, Audio, and Video in Popups',
         description: 'Lightbox Block lets you display images, audio, video, and custom content in responsive lightbox galleries or media popups.',
         slug,
         version,
-        isPremium,
         autoLightbox,
         protection,
         wooActive,
-        hasPro,
-        displayOurPlugins: true,
+        deleteDataOnUninstall,
+        uninstallNonce,
+        displayOurPlugins: false,
         media: {
-            logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-            banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-            thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-            // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
-            video: 'https://www.youtube.com/watch?v=wgwfteRLQcc',
-            isYoutube: true
+            logo: `${imagesUrl}dashboard-icon.png`,
+            banner: `${imagesUrl}dashboard-banner.png`,
+            thumbnail: `${imagesUrl}dashboard-thumbnail.png`,
+            video: 'https://www.youtube.com/watch?v=wgwfteRLQcc'
         },
         pages: {
             org: `https://wordpress.org/plugins/${slug}/`,
-            // landing: `https://bplugins.com/products/${slug}/`,
             docs: `https://bplugins.com/docs/${slug}/`,
             pricing: `https://bplugins.com/products/${slug}/pricing`,
         },
         freemius: {
             product_id: 13492,
-            plan_id: 22600,
-            public_key: 'pk_8346b668170b2e4c33255d896d15c'
+            plan_id: 22600
         },
         adminUrl,
-        licenseActiveNonce,
-        deleteDataOnUninstall,
-        uninstallNonce,
-        startButton: {          // ← new — drives the primary CTA button in the hero card
+        startButton: {
             label: 'Start Now',
             url: `${adminUrl}post-new.php?post_type=lbb`
         }
     }
 }
 
+// Settings → Uninstall: "Delete data on uninstall" (saved by inc/AdminMenu.php, used by uninstall.php)
+export const settingsInfo = {
+    ajaxAction: 'bpllb_save_uninstall_option',
+    cleanupItems: [
+        __('All lightboxes saved under Lightbox → All Lightboxes (their shortcodes stop showing anything)', 'lightbox-block'),
+        __('Plugin settings: Auto Lightbox, Image Protection and this setting', 'lightbox-block'),
+        __('The WebP copies made for gallery images (the original images stay)', 'lightbox-block')
+    ]
+};
+
+// Each demo opens on the demo site in a new tab. "(Pro)" demos need Lightbox Block Pro.
 export const demoInfo = {
     allInOneLabel: 'See All Demos',
     allInOneLink: 'https://bplugins.com/products/lightbox-block/#demos',
     demos: [
         {
-            icon: '',
-            title: 'Grid + Lightbox',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-grid-lightbox/'
+            icon: imageIcon(24),
+            title: 'Gallery Layouts',
+            children: [
+                { title: 'Grid + Lightbox', url: 'https://bblockswp.com/demo/lightbox-block-grid-lightbox/' },
+                { title: 'Modern Lightbox', url: 'https://bblockswp.com/demo/lightbox-block-modern-lightbox/' },
+                { title: 'Album', url: 'https://bblockswp.com/demo/lightbox-block-album/' },
+                { title: 'Masonry', url: 'https://bblockswp.com/demo/lightbox-block-masonry/' },
+                { title: 'Slider Layout (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-slider-layout/' }
+            ]
         },
         {
-            icon: '',
-            title: 'Modern Lightbox',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-modern-lightbox/'
-        },
-        {
-            icon: '',
-            title: 'Album',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-album/'
-        },
-        {
-            icon: '',
-            title: 'YouTube Video Album',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-youtube-video-album/'
-        },
-        {
-            icon: '',
-            title: 'Vimeo Video Album',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-vimeo-video-album/'
-        },
-        {
-            icon: '',
-            title: 'Masonry',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-masonry/'
-        },
-        {
-            icon: '',
-            title: 'PDF',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-pdf/'
-        },
-        {
-            icon: '',
-            title: 'Iframe',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-iframe/'
-        },
-        {
-            icon: '',
-            title: 'Slider Layout',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-slider-layout/'
-        },
-        {
-            icon: '',
-            title: 'Video Gallery',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-video-gallery/'
-        },
-        {
-            icon: '',
-            title: 'HTML Table',
-            type: 'iframe',
-            url: 'https://bblockswp.com/demo/lightbox-block-html-table'
-        },
-
+            icon: videoIcon(24),
+            title: 'Media Types',
+            children: [
+                { title: 'Video Gallery', url: 'https://bblockswp.com/demo/lightbox-block-video-gallery/' },
+                { title: 'YouTube Video Album (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-youtube-video-album/' },
+                { title: 'Vimeo Video Album (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-vimeo-video-album/' },
+                { title: 'PDF (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-pdf/' },
+                { title: 'Iframe (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-iframe/' },
+                { title: 'HTML Table (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-html-table' }
+            ]
+        }
     ]
 }
 
-export const pricingInfo = {
-    logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`, // Optional
-    pluginId: 13492,
-    planId: 22600,
-    licenses: [
-        1,
-        3,
-        null
-    ],
-    button: {
-        label: 'Buy Now ➜'
-    },
-    featured: {
-        selected: 3, // choose from licenses item
-    }
-}
-
 export const welcomeInfo = (adminUrl) => ({
-    keywords: ['Image', 'Audio', 'Video', 'Content', 'Iframe', 'PDF', 'HTML', 'Vimeo'],
+    keywords: ['Image', 'Audio', 'Video', 'Content'],
     keywordsLabel: 'Select Media Type',
     gettingStarted: {
         tabs: [
@@ -161,28 +101,18 @@ export const welcomeInfo = (adminUrl) => ({
                     },
                     {
                         num: 2,
-                        title: 'Extended Media Types',
-                        body: 'Go beyond basic content by embedding <strong>PDF</strong>, <strong>Iframe</strong>, <strong>YouTube</strong>, <strong>Vimeo</strong>, <strong>HTML</strong>, and <strong>Custom HTML</strong> alongside images, audio, and video.'
+                        title: 'Select Lightbox Type',
+                        body: 'Choose <strong>Gallery</strong>, <strong>Button</strong>, <strong>Audio</strong>, <strong>Video</strong> or <strong>Content</strong>. PDF, iframe, YouTube and HTML items are available in Lightbox Block Pro, a separate plugin.'
                     },
                     {
                         num: 3,
-                        title: 'Advanced Slide Effects',
-                        body: 'Enhance transitions with <strong>Slide</strong>, <strong>CrossFade</strong>, <strong>Classic</strong>, or <strong>Default</strong> effects.'
+                        title: 'Add Your Items',
+                        body: 'Upload images, audio or video files, or add your own content, and give each item a caption.'
                     },
                     {
                         num: 4,
-                        title: 'Multiple Audio Players',
-                        body: 'Choose from four different audio player designs to suit your style.'
-                    },
-                    {
-                        num: 5,
-                        title: 'Advanced Media Player Controls',
-                        body: 'Full audio/video control panel including <strong>play/pause</strong>, <strong>restart</strong>, <strong>rewind</strong>, <strong>fast-forward</strong>, <strong>progress bar</strong>, <strong>duration</strong>, <strong>mute</strong>, <strong>volume</strong>, <strong>PiP</strong>, <strong>Airplay</strong>, <strong>settings</strong>, <strong>download</strong>, and <strong>fullscreen</strong>.'
-                    },
-                    {
-                        num: 6,
-                        title: 'Gallery Styling Options',
-                        body: 'Customize border radius and choose from five aspect ratios (<strong>Landscape</strong>, <strong>Square</strong>, <strong>Horizontal</strong>, <strong>Vertical</strong>, <strong>Portrait</strong>).'
+                        title: 'Adjust and Publish',
+                        body: 'Pick the <strong>Default</strong> grid or <strong>Masonry</strong> layout, set columns, gaps, lazy load and the popup toolbar from the block sidebar, then publish.'
                     }
                 ]
             },
@@ -193,19 +123,19 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Open ShortCode Generator',
-                        body: 'Go to <strong>Lightbox &rsaquo; ShortCode Generator</strong> in your WordPress admin and click <strong>Add New ShortCode</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=lbb`, label: 'ShortCode Generator' }
+                        title: 'Add a New Lightbox',
+                        body: 'Go to <strong>Lightbox &rsaquo; All Lightboxes</strong> in your WordPress admin and click <strong>Add New</strong>.',
+                        link: { url: `${adminUrl}edit.php?post_type=lbb`, label: 'All Lightboxes' }
                     },
                     {
                         num: 2,
-                        title: 'Select Media Type',
-                        body: 'Choose your preferred media type below (image, audio, video, text, HTML, iframe, YouTube, PDF, Vimeo) to configure your block.'
+                        title: 'Select Lightbox Type',
+                        body: 'Choose Gallery, Button, Audio, Video or Content, and add your items.'
                     },
                     {
                         num: 3,
                         title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the post. Return to the ShortCode Generator list — the shortcode <code>[lbb-lightbox-block id=POST_ID]</code> is shown in the list table. Click it to copy to clipboard.'
+                        body: 'Publish the post. Return to the All Lightboxes list — the shortcode <code>[lbb-lightbox-block id=POST_ID]</code> is shown in the list table. Click it to copy to clipboard.'
                     },
                     {
                         num: 4,
@@ -221,9 +151,9 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>Lightbox Block &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the shortcode from the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=lbb`, label: 'ShortCode Generator' }
+                        title: 'Create a Lightbox',
+                        body: 'Go to <strong>Lightbox &rsaquo; All Lightboxes</strong>, click <strong>Add New</strong>, add your items, then publish. Note the shortcode from the list table.',
+                        link: { url: `${adminUrl}edit.php?post_type=lbb`, label: 'All Lightboxes' }
                     },
                     {
                         num: 2,
@@ -233,7 +163,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Enter & Preview',
-                        body: 'Type <code>[lbb-lightbox-block id=3128]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live.'
+                        body: 'Type <code>[lbb-lightbox-block id=YOUR_ID]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong>.'
                     }
                 ]
             },
@@ -244,14 +174,14 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>LightBox Block &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the post ID shown in the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=lbb`, label: 'ShortCode Generator' }
+                        title: 'Create a Lightbox',
+                        body: 'Go to <strong>Lightbox &rsaquo; All Lightboxes</strong>, click <strong>Add New</strong>, add your items, then publish. Note the post ID shown in the list table.',
+                        link: { url: `${adminUrl}edit.php?post_type=lbb`, label: 'All Lightboxes' }
                     },
                     {
                         num: 2,
                         title: 'Open Your Template',
-                        body: 'Open the theme template file where you want to display the posts block — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
+                        body: 'Open the theme template file where you want to show the lightbox — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
                     },
                     {
                         num: 3,
@@ -264,103 +194,59 @@ export const welcomeInfo = (adminUrl) => ({
     },
     changelogs: [
         {
-            version: '1.1.43 - 23 June, 2026',
+            version: '1.4.0 - 15 December, 2026',
             type: 'new',
             list: [
-                '<strong>Update</strong> Added a new, modern dashboard.'
+                '<strong>New</strong> Image Protection: turn off right-click, long-press and image dragging, and hide download buttons.',
+                '<strong>New</strong> Settings → Uninstall can delete the plugin data when the plugin is deleted (off by default).',
+                '<strong>Update</strong> The lightbox popup now uses Peekbox, and Plyr is updated to 3.8.5.',
+                '<strong>Update</strong> Removed the Freemius Lite SDK and the temporary deal page.',
+                '<strong>Update</strong> The dashboard and the player load nothing from other sites.'
             ]
         },
         {
-            version: '1.1.42 - 9 April, 2026',
+            version: '1.3.0 - 14 Nov, 2026',
             type: 'new',
             list: [
-                '<strong>New:</strong>Added a new aspect ratio feature for the slider layout.',
+                '<strong>New</strong> Auto Lightbox opens Image and Gallery block images, Classic editor images and WooCommerce description images in the lightbox, site-wide.'
             ]
         },
         {
-            version: '1.1.41 - 6 April, 2026',
-            type: 'new',
-            list: [
-                '<strong>New:</strong>Added a new modern dashboard',
-            ]
-        },
-        {
-            version: '1.1.40 - 18 March, 2026',
+            version: '1.2.2 - 27 Oct, 2026',
             type: 'update',
             list: [
-                '<strong>Update:</strong>The slider DOM element wasn’t working properly. It’s now fixed.',
+                '<strong>Fix</strong> Portrait images are no longer cropped in the lightbox, and captions with HTML or links display correctly.'
             ]
         },
         {
-            version: '1.1.39 - 7 Feb, 2026',
+            version: '1.2.1 - 26 Oct, 2026',
+            type: 'update',
+            list: [
+                '<strong>Security</strong> Item URLs only allow http and https; Cloudflare Stream videos play again.'
+            ]
+        },
+        {
+            version: '1.2.0 - 19 Oct, 2026',
             type: 'new',
             list: [
-                '<strong>New:</strong>The free plugin now supports shortcodes.',
+                '<strong>New</strong> Lazy Load, responsive srcset, WebP images and Crop Position for gallery images.'
             ]
         },
         {
-            version: '2.0.8 - 22 Jan, 2026',
+            version: '1.1.45 - 17 July, 2026',
             type: 'update',
             list: [
-                '<strong>Update:</strong>There were some minor issues with the title and the query, but I have resolved them.',
+                '<strong>Fix</strong> CSS and JS were missing when the block was added from the block editor search.'
             ]
         },
         {
-            version: '1.1.37 - 25 Jan, 2026',
+            version: '1.1.44 - 23 June, 2026',
             type: 'new',
             list: [
-                '<strong>New:</strong>You need to change the gallery type and control the show or hide options;',
-            ]
-        },
-        {
-            version: '1.1.36 - 14 Dec, 2025',
-            type: 'new',
-            list: [
-                '<strong>New:</strong>Global custom LightBox has been added;',
-            ]
-        },
-        {
-            version: '1.1.35 - 12 Nov, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update:</strong>We have fixed the issue where using two sliders on the same page caused conflicts. A new feature has also been added to change the arrow color;',
-            ]
-        },
-        {
-            version: '1.1.34 - 9 Nov, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update:</strong>freemius sdk update and new feature added;',
-            ]
-        },
-        {
-            version: '1.1.33 - 26 Oct, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update:</strong>Fixed issues with slider layout thumbnails and popup image width;',
+                '<strong>New</strong> Added a new, modern dashboard.'
             ]
         }
-
     ],
     changelogsLimit: 6,
     changelogsReadMoreLabel: 'View More Changelogs',
-    proFeatures: [
-        'Extended Media Types – Go beyond basic content by embedding PDFs, iframes, YouTube videos, and custom HTML alongside images, audio, and video.',
-        'Custom Overlay & Captions – Change caption style and overlay colors to match your site’s branding.',
-        'Autoplay Slideshows – Automatically start popup slideshows for a smooth presentation.',
-        'Mouse-Wheel Navigation – Let users scroll with their mouse wheel to zoom or move between slides.',
-        'Advanced Slide Effects – Enhance transitions with Slide, CrossFade, Classic, or Default effects.',
-        'Topbar Controls – Show slide counts and allow zooming, rotating (clockwise/counter-clockwise), flipping, and fullscreen toggle directly in the popup topbar.',
-        'Toolbar Actions – Add sharing (Facebook, Twitter), downloads, slideshow controls, thumbnails, and close buttons inside the popup.',
-        'Thumbnail Previews – Display gallery thumbnails in Classic or Modern styles for easy navigation.',
-        'Advanced Media Player Controls – Full audio/video control panel including play/pause, restart, rewind, fast-forward, progress bar, duration, mute, volume, PiP, Airplay, settings, download, and fullscreen.',
-        'Multiple Audio Players – Choose from four different audio player designs to suit your style.',
-        'Hover Effects – Add engaging hover animations such as Zoom, Rotate, or Shine for gallery items.',
-        'Gallery Styling Options – Customize border radius and choose from five aspect ratios (Landscape, Square, Horizontal, Vertical, Portrait).',
-        'Color & Size Controls – Personalize the modal background, close icon colors, and adjust modal/icon sizes per device.',
-        'Slider Layout – Use a slider format for galleries instead of grid or masonry when needed.',
-    ],
-})
-
-
-
+});

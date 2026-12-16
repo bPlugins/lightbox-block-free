@@ -17,23 +17,23 @@
 if (!defined('ABSPATH')) {exit;}
 
     // Constant
-    define('LBB_LIGHTBOX_PLUGIN_VERSION', '1.4.0');
+    define('BPLLB_VERSION', '1.4.0');
     
-    define('LBB_LIGHTBOX_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
-    define('LBB_LIGHTBOX_DIR_URL', plugin_dir_url(__FILE__));
-    define('LBB_LIGHTBOX_DIR_PATH', plugin_dir_path(__FILE__));
+    define('BPLLB_ASSETS_DIR', plugin_dir_url(__FILE__) . 'assets/');
+    define('BPLLB_DIR_URL', plugin_dir_url(__FILE__));
+    define('BPLLB_DIR_PATH', plugin_dir_path(__FILE__));
     
     // Lightbox Block Pro looks for this function to tell that the free plugin is loaded. It does nothing else.
     if (!function_exists('lbb_fs')) {
-        function lbb_fs()
+        function lbb_fs() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Name kept: Lightbox Block Pro checks for it.
         {
             return null;
         }
     }
 
     // Light Box
-    if (!class_exists('LBB_Lightbox_Plugin')) {
-        class LBB_Lightbox_Plugin
+    if (!class_exists('BPLLB_Plugin')) {
+        class BPLLB_Plugin
         {
             public function __construct(){ 
                 $this->load_classes();
@@ -48,18 +48,19 @@ if (!defined('ABSPATH')) {exit;}
             }
 
             public function enqueueBlockAssets(){
-                wp_register_style( 'fontAwesome', LBB_LIGHTBOX_ASSETS_DIR . 'css/font-awesome.min.css', [], '6.4.2' ); // Icon — enqueued via block.json when block is present
+                wp_register_style( 'bpllb-font-awesome', BPLLB_ASSETS_DIR . 'css/font-awesome.min.css', [], '7.3.1' ); // Icon — enqueued via block.json when block is present
                 
-                wp_register_style('lbb-shortcode', LBB_LIGHTBOX_ASSETS_DIR . 'css/shortcode.css', [], LBB_LIGHTBOX_PLUGIN_VERSION);
+                wp_register_style('bpllb-shortcode', BPLLB_ASSETS_DIR . 'css/shortcode.css', [], BPLLB_VERSION);
 
-                wp_register_style('lbb-plyr-style', LBB_LIGHTBOX_ASSETS_DIR . 'css/plyr.min.css', [], LBB_LIGHTBOX_PLUGIN_VERSION);
+                wp_register_style('bpllb-plyr-style', BPLLB_ASSETS_DIR . 'css/plyr.min.css', [], BPLLB_VERSION);
 
-                wp_register_script('lbb-plyr-script', LBB_LIGHTBOX_ASSETS_DIR . 'js/plyr.min.js', [], LBB_LIGHTBOX_PLUGIN_VERSION, true);
-                wp_register_script('lbb-shortcode', LBB_LIGHTBOX_ASSETS_DIR . 'js/shortcode.js', [], LBB_LIGHTBOX_PLUGIN_VERSION, true);
+                wp_register_script('bpllb-plyr-script', BPLLB_ASSETS_DIR . 'js/plyr.min.js', [], BPLLB_VERSION, true);
+                wp_register_script('bpllb-shortcode', BPLLB_ASSETS_DIR . 'js/shortcode.js', [], BPLLB_VERSION, true);
 
-                wp_localize_script('lbb-plyr-script', 'bpllbMediaUrlId', [
+                wp_localize_script('bpllb-plyr-script', 'bpllbMediaUrlId', [
                     'ajaxUrl' => admin_url('admin-ajax.php'),
                     'nonce' => wp_create_nonce('bpllb_get_image_id'),
+                    'assetsUrl' => BPLLB_ASSETS_DIR,
                 ]);
             }
 
@@ -121,5 +122,5 @@ if (!defined('ABSPATH')) {exit;}
             return $links;
         }
         }
-        new LBB_Lightbox_Plugin;
+        new BPLLB_Plugin;
     }

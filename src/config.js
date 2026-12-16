@@ -5,7 +5,8 @@ import Peekbox from 'peekbox';
 import 'peekbox/style.css';
 import './peekbox.scss';
 import { isCloudflareStream, isVideoSite, manageVideo } from './utils/functions';
-import { assetsUrl } from './utils/assetsUrl';
+import { getAssetsUrl } from './utils/assetsUrl';
+import { cssColor } from './utils/css';
 
 /** Our own class and trigger attribute, so another plugin's Peekbox (or Fancybox) never restyles or captures this lightbox. */
 export const LIGHTBOX_CLASS = 'lbbPeekbox';
@@ -60,8 +61,14 @@ const showFrames = item => item?.media?.querySelectorAll('iframe[data-lbb-src]')
 });
 const stopFrames = item => item?.media?.querySelectorAll('iframe[data-lbb-src]').forEach(frame => frame.removeAttribute('src'));
 
-// Plyr's icon sprite and blank video ship with the plugin (assets/plyr/), so Plyr never loads them from cdn.plyr.io
-const plyrAssets = assetsUrl ? { iconUrl: `${assetsUrl}plyr/plyr.svg`, blankVideo: `${assetsUrl}plyr/blank.mp4` } : {};
+// Plyr's icon sprite and blank video ship with the plugin (assets/plyr/). Never Plyr's defaults on cdn.plyr.io: without
+// the plugin's URL, no sprite and no blank video are loaded at all
+const plyrAssets = () => {
+    const assetsUrl = getAssetsUrl();
+    return assetsUrl
+        ? { iconUrl: `${assetsUrl}plyr/plyr.svg`, blankVideo: `${assetsUrl}plyr/blank.mp4` }
+        : { loadSprite: false, iconUrl: '', blankVideo: '' };
+};
 
 // Video files and the audio player use Plyr, with the block's Controls settings
 const setupPlayers = (item, controls) => {
@@ -76,7 +83,7 @@ const setupPlayers = (item, controls) => {
         const video = item.media.querySelector('video');
         if (video) {
             const player = new Plyr(video, {
-                ...plyrAssets,
+                ...plyrAssets(),
                 controls: plyrControls,
                 fullscreen: { enabled: true, fallback: true, iosNative: true, container: null },
             });
@@ -85,7 +92,7 @@ const setupPlayers = (item, controls) => {
         }
     }
     item.media.querySelectorAll('.lbb-audio-player').forEach(audio => {
-        if (!audio.plyr) players.push(new Plyr(audio, { ...plyrAssets, controls: plyrControls }));
+        if (!audio.plyr) players.push(new Plyr(audio, { ...plyrAssets(), controls: plyrControls }));
     });
 
     // Dragging on a player's own controls must not swipe to the next item or close the viewer
@@ -105,14 +112,14 @@ const paint = (viewer, popupTheme = {}) => {
     const set = (prop, value) => (value || 0 === value) && el.style.setProperty(prop, String(value));
     const { color, closeIconColors = {}, closeIconHColor = {}, closeIconSize = {} } = popupTheme;
 
-    set('--peekbox-backdrop', color);
+    set('--peekbox-backdrop', cssColor(color, '#000'));
     ['desktop', 'tablet', 'mobile'].forEach(device => {
         if (Number(closeIconSize[device]) > 0) set(`--lbb-close-${device}`, `${Number(closeIconSize[device])}px`);
     });
-    set('--lbb-close-color', closeIconColors.color);
-    set('--lbb-close-bg', closeIconColors.bg);
-    set('--lbb-close-hover-color', closeIconHColor.color);
-    set('--lbb-close-hover-bg', closeIconHColor.bg);
+    set('--lbb-close-color', cssColor(closeIconColors.color));
+    set('--lbb-close-bg', cssColor(closeIconColors.bg));
+    set('--lbb-close-hover-color', cssColor(closeIconHColor.color));
+    set('--lbb-close-hover-bg', cssColor(closeIconHColor.bg));
 };
 
 /** Peekbox options from a block's attributes. */
@@ -150,7 +157,7 @@ export const lightboxOptions = (attributes, id) => {
 const TYPES = { html5video: 'video', video: 'video', image: 'image' };
 
 // The block's own hidden popups (audio player, Cloudflare Stream); no other markup becomes a popup
-const POPUP_CLASSES = ['llb-dialog-audio', 'iframeHidden'];
+const POPUP_CLASSES = ['lbb-dialog-audio', 'lbbIframeHidden'];
 
 /** One gallery item from a trigger link. The block's hidden popups are copied in as HTML. */
 const itemFrom = (trigger, container) => {
@@ -191,7 +198,7 @@ export const registerBlock = (id, attributes, doc) => {
     doc.addEventListener('click', e => {
         const trigger = e.target.closest?.(`[${GALLERY_ATTR}]`);
         // Only copies shown in a "content" popup (view.js); nothing else on the page opens a block's lightbox
-        const popup = trigger?.closest('.ghbChildSection');
+        const popup = trigger?.closest('.lbbChildSection');
         const blockId = trigger?.getAttribute(GALLERY_ATTR)?.replace(GROUP_SUFFIX, '');
         if (!popup || !blockId || e.defaultPrevented || !blocks.has(blockId)) return;
         e.preventDefault();

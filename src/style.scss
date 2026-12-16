@@ -28,7 +28,7 @@
 	display: none;
 }
 
-.ghbModalMainSection {
+.lbbModalMainSection {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -41,7 +41,7 @@
 	justify-content: center;
 }
 
-.ghbChildSection {
+.lbbChildSection {
 	background: #fff;
 	border-radius: 10px;
 	padding: 40px 30px;
@@ -164,7 +164,7 @@
 			}
 		}
 
-		.iframeHidden {
+		.lbbIframeHidden {
 			display: none;
 		}
 
@@ -289,7 +289,7 @@
 }
 
 
-.iframeHidden {
+.lbbIframeHidden {
 	display: none;
 	width: 1200px;
 
@@ -311,7 +311,7 @@
 
 @media only screen and (max-width: 1400px) and (min-width: 1210px) {
 
-	.iframeHidden {
+	.lbbIframeHidden {
 		width: 991px;
 
 		.feedPopUpArea {
@@ -326,7 +326,7 @@
 
 @media only screen and (max-width: 1209px) and (min-width: 818px) {
 
-	.iframeHidden {
+	.lbbIframeHidden {
 		width: 770px;
 
 		.feedPopUpArea {
@@ -340,7 +340,7 @@
 }
 
 @media only screen and (max-width: 817px) and (min-width: 592px) {
-	.iframeHidden {
+	.lbbIframeHidden {
 		width: 575px;
 
 
@@ -355,7 +355,7 @@
 }
 
 @media only screen and (max-width: 591px) and (min-width: 390px) {
-	.iframeHidden {
+	.lbbIframeHidden {
 		width: 372px;
 
 		.feedPopUpArea {
@@ -369,7 +369,7 @@
 }
 
 @media only screen and (max-width: 390px) and (min-width: 320px) {
-	.iframeHidden {
+	.lbbIframeHidden {
 		width: 320px;
 
 		.feedPopUpArea {
@@ -382,7 +382,7 @@
 	}
 }
 
-.llb-dialog-audio {
+.lbb-dialog-audio {
 	display: none;
 	width: 40%;
 	bottom: 30px;

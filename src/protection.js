@@ -1,9 +1,10 @@
 // Image Protection front end (inc/ImageProtection.php). Keep in sync with Pro's src/protection.js (Pro also draws the Watermark).
 // Protection is a deterrent: it blocks the easy ways to save an image, not screenshots or developer tools.
-// Each block carries its settings in data-lbb-guard ({ protect }); Auto Lightbox images use the site settings (window.lbbGuard).
+// Each block carries its settings in data-lbb-guard ({ protect }); Auto Lightbox images use the site settings (window.bpllbGuard).
 import './protection.scss';
 
-const site = window.lbbGuard || {};
+// window.lbbGuard: pages cached before 1.4.0 print the old name
+const site = window.bpllbGuard || window.lbbGuard || {};
 const BLOCK = '.wp-block-lbb-lightbox';
 const AUTO = '[data-lbb-auto^="lbb-auto-"]';
 const MODAL_SUFFIX = '-lbb_modal_area'; // src/config.js gives a block's lightbox the class `${blockId}-lbb_modal_area`

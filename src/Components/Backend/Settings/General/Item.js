@@ -127,7 +127,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                     setActiveIndex && setActiveIndex(index);
                 }} placeholder={__('Enter Image URL', 'lightbox-block')} />
 
-                <TextControl label={__("Thumbnail Alt", 'lightbox-block')} labelPosition={__('top', 'lightbox-block')} value={altText} placeholder={__('Enter Image Alt Text', 'lightbox-block')} onChange={val => updateItem('altText', index, val)} />
+                <TextControl label={__("Thumbnail Alt", 'lightbox-block')} labelPosition={__('top', 'lightbox-block')} value={altText || ''} placeholder={__('Enter Image Alt Text', 'lightbox-block')} onChange={val => updateItem('altText', index, val)} />
             </> :
             <>
                 <Label>{__('Image:', 'lightbox-block')}</Label>
@@ -143,7 +143,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                     setActiveIndex && setActiveIndex(index);
                 }} placeholder={__('Enter Image URL', 'lightbox-block')} />
 
-                <TextControl className='mb10 mt10' label={__("Image Alt", 'lightbox-block')} labelPosition={__('top', 'lightbox-block')} value={altText} placeholder={__('Enter Image Alt Text', 'lightbox-block')} onChange={val => updateItem('altText', index, val)} />
+                <TextControl className='mb10 mt10' label={__("Image Alt", 'lightbox-block')} labelPosition={__('top', 'lightbox-block')} value={altText || ''} placeholder={__('Enter Image Alt Text', 'lightbox-block')} onChange={val => updateItem('altText', index, val)} />
             </>}
 
         {/* Audio  */}
@@ -164,7 +164,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
         <ToggleControl className='mt10' __nextHasNoMarginBottom label={__('Import Caption From Media', 'lightbox-block')} checked={importCaption} onChange={(val) => { updateItem('importCaption', index, val) }} />
 
         <Label className='mt10'>{__('Caption', 'lightbox-block')}</Label>
-        <TextControl className="mt10" value={importCaption ? (type == 'image' ? contentCaption : thumbCaption) : caption} onChange={val => updateItem('caption', index, val)} />
+        <TextControl className="mt10" value={(importCaption ? (type == 'image' ? contentCaption : thumbCaption) : caption) || ''} onChange={val => updateItem('caption', index, val)} />
     </>
 }
 export default Item;

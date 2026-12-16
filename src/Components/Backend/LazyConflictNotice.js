@@ -1,9 +1,9 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { Notice } from '../../../../bpl-tools/Components';
 
-// Other lazy-load plugins found by LBBLazyConflicts (PHP) → window.lbbLazyConflicts
+// Other lazy-load plugins found by BPLLB_Lazy_Conflicts (PHP) → window.bpllbLazyConflicts
 const LazyConflictNotice = () => {
-    const plugins = (typeof window !== 'undefined' && window.lbbLazyConflicts) || [];
+    const plugins = (typeof window !== 'undefined' && window.bpllbLazyConflicts) || [];
     if (!plugins.length) {
         return null;
     }

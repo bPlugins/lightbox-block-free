@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 
-import { checkIcon, layersIcon, expandIcon, lockIcon, cartIcon } from '../LazyLoad/icons';
+import { checkIcon, layersIcon, expandIcon, cartIcon } from '../LazyLoad/icons';
 import './settingsBase.scss';
 import './autoLightbox.scss';
 
@@ -86,31 +85,22 @@ const LivePreview = ({ enabled, image, gallery }) => {
 };
 
 // Lightbox → Settings → Auto Lightbox (Free): core Image / Gallery images open in our lightbox site-wide
-// Settings rows, grouped by where the images are. pro: Lightbox Block Pro only
+// Settings rows, grouped by where the images are
 const SECTIONS = wooActive => [
     {
         title: __('Posts & Pages', 'lightbox-block'), text: __('Images inside your posts and pages.', 'lightbox-block'), rows: [
             { key: 'image', label: __('Post Images', 'lightbox-block'), help: __('On: single images in posts and pages open in the lightbox, also images added with the Classic editor.', 'lightbox-block') },
             { key: 'gallery', label: __('Post Galleries', 'lightbox-block'), help: __('On: each gallery in a post or page opens as one set, with Next / Previous and thumbnails.', 'lightbox-block') },
-            { key: 'featured', pro: true, label: __('Post Featured Image', 'lightbox-block'), help: __('On: the featured image at the top of a post or page opens in the lightbox. In blog lists it still links to the post.', 'lightbox-block') },
-        ],
-    },
-    {
-        title: __('Shortcode & Widgets', 'lightbox-block'), text: __('Older Classic editor galleries and your sidebar or footer.', 'lightbox-block'), rows: [
-            { key: 'shortcode', pro: true, label: __('Gallery Shortcode [gallery]', 'lightbox-block'), help: __('On: galleries made with the [gallery] shortcode (Classic editor → Add Media → Create Gallery) open as one set.', 'lightbox-block') },
-            { key: 'widgets', pro: true, label: __('Widget Images', 'lightbox-block'), help: __('On: images in sidebar and footer widgets (Image, Text and Gallery widgets) open in the lightbox.', 'lightbox-block') },
         ],
     },
     {
         title: __('WooCommerce', 'lightbox-block'), icon: cartIcon, text: wooActive ? __('Images on your product pages.', 'lightbox-block') : __('WooCommerce is not active. These options work once it is.', 'lightbox-block'), rows: [
             { key: 'wooDesc', label: __('Product Description Images', 'lightbox-block'), help: __('On: images and galleries in the product description (Description tab) open in the lightbox.', 'lightbox-block') },
-            { key: 'woo', pro: true, label: __('Product Gallery', 'lightbox-block'), help: __("On: the main product images at the top of the product page open in this lightbox instead of WooCommerce's own.", 'lightbox-block') },
         ],
     },
 ];
 
 const AutoLightboxSettings = ({ autoLightbox, wooActive }) => {
-    const navigate = useNavigate();
     const initial = { ...DEFAULTS, ...(autoLightbox || {}) };
     const [settings, setSettings] = useState(initial);
     const [saved, setSaved] = useState(initial);
@@ -175,17 +165,19 @@ const AutoLightboxSettings = ({ autoLightbox, wooActive }) => {
                             <p>{section.text}</p>
                         </div>
                     </div>
-                    {section.rows.map(row => {
-                        const locked = !!row.pro;
-                        return <div key={row.key} className={`lbbField lbbFieldRow${locked ? ' isLocked' : ''}`}>
-                            <div>
-                                <div className='lbbFieldLabel'><label>{row.label}</label>{locked && <span className='lbbProBadge'>{lockIcon} {__('Pro', 'lightbox-block')}</span>}</div>
-                                <p className='lbbHelp'>{row.help}</p>
-                            </div>
-                            <Toggle checked={!locked && !!settings[row.key]} onChange={val => locked ? navigate('/pricing') : update(row.key, val)} label={row.label} />
-                        </div>;
-                    })}
+                    {section.rows.map(row => <div key={row.key} className='lbbField lbbFieldRow'>
+                        <div>
+                            <div className='lbbFieldLabel'><label>{row.label}</label></div>
+                            <p className='lbbHelp'>{row.help}</p>
+                        </div>
+                        <Toggle checked={!!settings[row.key]} onChange={val => update(row.key, val)} label={row.label} />
+                    </div>)}
                 </section>)}
+
+                <p className='lbbHelp lbbAutoProNote'>
+                    {__('Featured images, [gallery] shortcode galleries, widget images and the WooCommerce product gallery are handled by Lightbox Block Pro, a separate plugin.', 'lightbox-block')}{' '}
+                    <a href='https://bplugins.com/products/lightbox-block/' target='_blank' rel='noopener noreferrer'>{__('Learn more', 'lightbox-block')}</a>
+                </p>
 
                 <section className='lbbCard'>
                     <div className='lbbCardHead'>

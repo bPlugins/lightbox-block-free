@@ -158,9 +158,9 @@ Please report security bugs found in the source code of the LightBox Block plugi
 2. Settings-1
 3. Settings-2
 4. Grid
-5. Modern
-6. Album
-7. Simple List
+5. Gallery with image, audio and video items
+6. Album: a gallery inside a content popup
+7. Video lightboxes in a simple list
 8. Slider Layout (Pro)
 9. YouTube (Pro)
 10. Short-Code
@@ -170,13 +170,17 @@ Please report security bugs found in the source code of the LightBox Block plugi
 = 1.4.0 - 15 December, 2026 =
 * New: Image Protection. Turn off right-click, long-press and image dragging, and hide download buttons, for the whole site (Lightbox → Settings → Protection) or for one block (General → Protection).
 * Update: The lightbox popup now uses Peekbox (MIT) in place of Fancybox.
-* Update: Plyr 3.8.5. The player icons and the placeholder image now ship with the plugin, so nothing loads from another site.
+* Update: Plyr 3.8.5 and Font Awesome 7.3.1. The player icons and the placeholder image now ship with the plugin, so nothing loads from another site.
 * Update: Removed the Freemius Lite SDK, with its opt-in screen, redirect after activation and usage data.
 * Update: Removed the temporary deal page.
+* Update: The dashboard loads nothing from other sites: Pricing and Free vs Pro come from data shipped with the plugin, and the logo and images ship with it. Settings opens on Auto Lightbox.
 * Update: Lightbox posts no longer lock the editor, and the shortcode shows the whole post. The shortcode only shows Lightbox posts.
 * Update: The free plugin no longer contains code for the Slider layout or the item types and options of Lightbox Block Pro. Blocks saved with them use the free defaults: a Slider gallery shows as a grid, and PDF, iFrame, YouTube and HTML items are not shown.
+* Update: The plugin's own code names now use the bpllb prefix. The lbb_protection_enabled filter is now bpllb_protection_enabled; the old name still works but is deprecated.
+* Fix: Block style values (sizes, colors, borders, typography) are checked before they are used. A value that is not valid uses the default.
 * Fix: Copying the shortcode from the Lightbox list.
-* Fix: Some texts could not be translated.
+* New: Settings → Uninstall can delete the plugin's data when the plugin is deleted. It is off by default, and nothing is deleted while Lightbox Block Pro is installed.
+* Fix: Some texts could not be translated, including the shared dashboard and editor controls.
 
 = 1.3.1 - 2 December, 2026 =
 * Update: Added a temporary deal page under the Lightbox menu.
@@ -420,17 +424,13 @@ The plugin does not send any data from your site until one of the actions below 
 * Data sent: The font name, plus the visitor's IP address and browser details.
 * Terms: https://policies.google.com/terms – Privacy: https://policies.google.com/privacy
 
-= bPlugins website and API =
-* What: Product information for the plugin's admin dashboard (api.bplugins.com), and images from bplugins.com and WordPress.org (ps.w.org).
-* When: Only when an administrator opens the plugin's dashboard pages in wp-admin.
-* Data sent: The plugin's name in the request, plus the administrator's IP address and browser details. No site or personal data.
-* Terms: https://bplugins.com/terms-of-service/ – Privacy: https://bplugins.com/privacy-policy/
+= bPlugins, YouTube and Freemius links (Lightbox dashboard pages) =
+Used only on the plugin's dashboard pages under the Lightbox admin menu, while an administrator has one open. Nothing is loaded on your site's front end.
 
-= Freemius checkout =
-* What: The Freemius checkout (checkout.freemius.com), where Lightbox Block Pro is sold.
-* When: Only when an administrator clicks a Buy button in the plugin's dashboard.
-* Data sent: Only what you enter in the checkout.
-* Terms: https://freemius.com/terms/ – Privacy: https://freemius.com/privacy/
+* Pricing and Free vs Pro pages: the plans, prices and features they show ship with the plugin, so these pages contact no server. No dashboard page sends a request on its own; the logo, banner and pictures ship with the plugin too.
+* Links: a site is contacted only when you click a link to it. The Demos page links to the demo pages on https://bblockswp.com, which open in a new tab. The tutorial videos on the Welcome page and the Lazy Load tab show a picture or a button that ships with the plugin; clicking it opens the video on youtube.com in a new tab. The Docs and Learn more links open https://bplugins.com. Like any web request, this tells the site you open your IP address and browser. Nothing about your posts, your users or your visitors is sent.
+* Checkout: nothing loads until you click a Buy button. Each Buy button is a plain link that opens the Freemius checkout at https://checkout.freemius.com in a new tab; the link carries only the plan, the number of sites and the billing cycle. What you type there goes to Freemius and the payment provider you choose.
+* Terms: https://bplugins.com/terms-of-service/ and https://freemius.com/terms/ – Privacy: https://bplugins.com/privacy-policy/, https://freemius.com/privacy/ and https://policies.google.com/privacy (YouTube)
 
 == Source Code ==
 
@@ -460,14 +460,14 @@ To rebuild build/ yourself:
 
 = Font Awesome Free =
 * Used for: Icons
-* Version: 6.4.2
+* Version: 7.3.1
 * Source: https://fontawesome.com/
 * License: Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
 
 = React libraries bundled in build/ =
-* immer 10.1.1 (MIT) – https://github.com/immerjs/immer
-* react-responsive-masonry 2.7.2 (MIT) – https://github.com/cedricdelpoux/react-responsive-masonry
-* react-router-dom 7.7.1 (MIT) – https://github.com/remix-run/react-router
+* immer 11.2.14 (MIT) – https://github.com/immerjs/immer
+* react-responsive-masonry 2.9.0 (MIT) – https://github.com/cedricdelpoux/react-responsive-masonry
+* react-router-dom 7.18.7 (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools =
 * Used for: Shared admin dashboard components and block editor controls

@@ -1,6 +1,7 @@
-import { assetsUrl } from './assetsUrl';
+import { getAssetsUrl } from './assetsUrl';
 
 // The placeholder thumbnail ships with the plugin. Older blocks saved the URL of a remote copy instead.
+const assetsUrl = getAssetsUrl();
 export const placeholderImg = assetsUrl ? `${assetsUrl}img/placeholder.svg` : '';
 export const OLD_PLACEHOLDER_IMG = 'https://bblockswp.com/wp-content/demo/img/green-hill.jpg';
 

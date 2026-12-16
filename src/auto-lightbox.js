@@ -5,7 +5,8 @@ import './auto-lightbox.scss';
 
 const ATTR = 'data-lbb-auto';
 const SELECTOR = `[${ATTR}^="lbb-auto-"]`;
-const l10n = window.lbbAutoLightboxL10n || {};
+// window.lbbAutoLightboxL10n: pages cached before 1.4.0 print the old name
+const l10n = window.bpllbAutoLightboxL10n || window.lbbAutoLightboxL10n || {};
 
 const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

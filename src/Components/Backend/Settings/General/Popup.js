@@ -16,14 +16,14 @@ const Popup = ({ attributes, setAttributes, updateAttr }) => {
 
         {
             (lightboxType === 'gallery' && items.some(item => item.type === "image")) && <PanelBody title={__('Top Bar', 'lightbox-block')} className="bPlPanelBody" initialOpen={false}>
-                <div className="notice">{__('Only the image gallery will work.', 'lightbox-block')}</div>
+                <div className="lbbNotice">{__('Only the image gallery will work.', 'lightbox-block')}</div>
 
                 <PanelBody title={__('Middle ', 'lightbox-block')} className="bPlPanelBody" initialOpen={false} >
                     <ToggleControl className='mt10' label={__('Zoom In', 'lightbox-block')} checked={popupIconMiddle?.zoomIn} onChange={val => updateAttr('popupIconMiddle', 'zoomIn', val)} />
 
                     <ToggleControl className='mt10' label={__('Zoom Out', 'lightbox-block')} checked={popupIconMiddle?.zoomOut} onChange={val => updateAttr('popupIconMiddle', 'zoomOut', val)} />
 
-                    <Notice status='premium' isIcon={true}>{__('Actual size, rotate, flip and full screen settings are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
+                    <Notice status='premium' isIcon={true}>{__('Actual size, rotate and flip buttons, and hiding the counter or the full screen button, are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
                 </PanelBody>
 
                 <PanelBody title={__('Right ', 'lightbox-block')} className="bPlPanelBody" initialOpen={false}>
@@ -51,7 +51,7 @@ const Popup = ({ attributes, setAttributes, updateAttr }) => {
 
             return <PanelBody title={__("Player Controls", "lightbox-block")} className="bPlPanelBody" initialOpen={false}>
                 <PlyrControls />
-                <Notice status='premium' isIcon={true}>{__('More player controls (mute, settings, download, current time, duration, volume, large play button, AirPlay and full screen) and audio player designs are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
+                <Notice status='premium' isIcon={true}>{__('More player controls (mute, settings, download, current time, duration, PiP and AirPlay), hiding volume, full screen or the large play button, and more audio player designs are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
             </PanelBody>
         })()}
 
