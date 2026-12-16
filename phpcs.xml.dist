@@ -42,7 +42,5 @@
 				<element value="BPLLB"/>
 			</property>
 		</properties>
-		<!-- WordPress includes render.php inside a function, so its variables are not globals. -->
-		<exclude-pattern>/src/render\.php$</exclude-pattern>
 	</rule>
 </ruleset>

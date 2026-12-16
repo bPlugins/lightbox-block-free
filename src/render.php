@@ -1,5 +1,7 @@
 <?php
     if ( ! defined( 'ABSPATH' ) ) exit;
+// Inside a function, so none of these variables become globals.
+call_user_func( function ( $attributes ) {
     $id = wp_unique_id( 'lbbLightBox-' );
 
     $lightboxType = $attributes['lightboxType'] ?? '';
@@ -158,6 +160,5 @@
                 <?php echo wp_kses_post($block); ?>
             </div>
         <?php }?>
-
-             
-         
+<?php
+}, $attributes );
