@@ -197,7 +197,7 @@ export const welcomeInfo = (adminUrl) => ({
             version: '1.4.0 - 15 December, 2026',
             type: 'new',
             list: [
-                '<strong>New</strong> Image Protection: turn off right-click, long-press and image dragging, and hide download buttons.',
+                '<strong>New</strong> Image Protection: turn off right-click, long-press and image dragging.',
                 '<strong>New</strong> Settings → Uninstall can delete the plugin data when the plugin is deleted (off by default).',
                 '<strong>Update</strong> The lightbox popup now uses Peekbox, and Plyr is updated to 3.8.5.',
                 '<strong>Update</strong> Removed the Freemius Lite SDK and the temporary deal page.',

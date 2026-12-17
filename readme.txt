@@ -32,7 +32,8 @@ The plugin is fully responsive, so your popups look good on desktops, tablets, a
 - **Video & Audio Files** – Play your own video and audio files, and Cloudflare Stream videos, in the popup.
 - **Media Player Controls** – Restart, Play, Rewind, Fast-forward and Progress bar for video and audio.
 - **Mobile Responsive** – Popups automatically adapt to all screen sizes for a seamless experience on phones and tablets.
-- **Slideshow, Zoom & Thumbnails** – Zoom in and out, play the gallery as a slideshow and show a thumbnail strip from the popup toolbar.
+- **Slideshow, Zoom & Thumbnails** – Zoom in and out with the toolbar or the mouse wheel, play the gallery as a slideshow and show a thumbnail strip from the popup toolbar.
+- **Zoom on Hover** – Gallery images zoom in a little when the mouse is over them.
 - **Popup Background Color** – Pick the color behind the popup.
 - **Close Icon Style** – Size and colors of the popup's close button, per device.
 - **Captions Support** – Add titles or descriptions to each popup for context.
@@ -41,7 +42,7 @@ The plugin is fully responsive, so your popups look good on desktops, tablets, a
 - **Custom Layout Controls** – Adjust row/column gaps and layout spacing for better design control.
 - **Shortcode** – Save a lightbox under Lightbox → All Lightboxes and show it anywhere with its [lbb-lightbox-block] shortcode.
 - **Auto Lightbox** – One switch (Lightbox → Settings → Auto Lightbox) opens the images of Image and Gallery blocks, Classic editor images and WooCommerce product description images in the lightbox, across the whole site.
-- **Image Protection** – Turn off right-click, long-press and dragging on gallery and popup images, and hide the Download buttons, for the whole site or for one gallery.
+- **Image Protection** – Turn off right-click, long-press and dragging on gallery and popup images, for the whole site or for one gallery. It also hides the Download buttons that Lightbox Block Pro adds.
 - **Lazy Load** – Gallery images load only when visitors scroll near them, with your own load distance and delay. Works for every media type.
 - **Responsive Images & Retina** – Each screen gets the right image size through srcset, sharp on 2x/3x screens, with the thumbnail size you choose.
 - **WebP Images** – Convert gallery images to WebP on your own server (usually 25–40% smaller). No external service or API key; original files are kept.
@@ -55,14 +56,14 @@ The plugin is fully responsive, so your popups look good on desktops, tablets, a
 - **Extended Media Types** – PDFs, iframes, YouTube videos and custom HTML alongside images, audio and video.
 - **Custom Overlay & Captions** – Change caption style and overlay colors to match your site’s branding.
 - **Autoplay Slideshows** – Automatically start popup slideshows for a smooth presentation.
-- **Mouse-Wheel Navigation** – Let users scroll with their mouse wheel to zoom or move between slides.
-- **Slide Effects** – Slide, CrossFade, Classic or Default transitions.
+- **Mouse-Wheel Slide Navigation** – Scroll with the mouse wheel to move between slides (in the free plugin the wheel zooms).
+- **Slide Effects** – Slide, CrossFade and Classic transitions (the free plugin fades).
 - **More Top Bar Controls** – Actual size, rotate and flip buttons, and the choice to hide the slide counter or the full screen button.
 - **More Toolbar Buttons** – Facebook and Twitter sharing and a Download button.
 - **Thumbnail Styles** – Show or hide thumbnails, in Classic or Modern style.
 - **More Media Player Controls** – Mute, current time, duration, settings, PiP, AirPlay and download, and the choice to hide volume, full screen or the large play button.
 - **Multiple Audio Players** – Choose from four different audio player designs.
-- **Hover Effects** – Zoom, Rotate or Shine hover animations for gallery items.
+- **More Hover Effects** – Zoom out, Rotate and Shine hover animations for gallery items (the free plugin zooms in).
 - **Ratio & Image Fit** – Five aspect ratios (Landscape, Square, Horizontal, Vertical, Portrait) and whole, uncropped images in the grid.
 - **Popup Size** – Popup width per device.
 - **Slider Layout** – Show a gallery as a slider instead of a grid or masonry.
@@ -168,7 +169,7 @@ Please report security bugs found in the source code of the LightBox Block plugi
 == Changelog ==
 
 = 1.4.0 - 15 December, 2026 =
-* New: Image Protection. Turn off right-click, long-press and image dragging, and hide download buttons, for the whole site (Lightbox → Settings → Protection) or for one block (General → Protection).
+* New: Image Protection. Turn off right-click, long-press and image dragging, for the whole site (Lightbox → Settings → Protection) or for one block (General → Protection).
 * Update: The lightbox popup now uses Peekbox (MIT) in place of Fancybox.
 * Update: Plyr 3.8.5 and Font Awesome 7.3.1. The player icons and the placeholder image now ship with the plugin, so nothing loads from another site.
 * Update: Removed the Freemius Lite SDK, with its opt-in screen, redirect after activation and usage data.

@@ -12,11 +12,11 @@ const DEFAULTS = { enabled: false, rightClick: true, download: true };
 
 const ROWS = [
     { key: 'rightClick', label: __('Disable Right-Click & Long-Press', 'lightbox-block'), help: __('No "Save image" menu on gallery images, the lightbox image, videos and audio: not with a right-click on computers, not with a long-press on phones and tablets.', 'lightbox-block') },
-    { key: 'download', label: __('Hide Download Buttons', 'lightbox-block'), help: __('The Download button in the lightbox toolbar and in video / audio players is hidden.', 'lightbox-block') },
+    { key: 'download', label: __('Hide Download Buttons', 'lightbox-block'), help: __('Hides the Download buttons that Lightbox Block Pro adds to the lightbox toolbar and the video / audio players.', 'lightbox-block') },
 ];
 
 const COVERED = [
-    { title: __('Lightbox Block galleries', 'lightbox-block'), text: __('Thumbnails, sliders and every media type.', 'lightbox-block') },
+    { title: __('Lightbox Block galleries', 'lightbox-block'), text: __('Thumbnails and every media type.', 'lightbox-block') },
     { title: __('The lightbox itself', 'lightbox-block'), text: __('The full-size image, the one most worth taking.', 'lightbox-block') },
     { title: __('Auto Lightbox images', 'lightbox-block'), text: __('Image and Gallery block images it opens.', 'lightbox-block') },
 ];

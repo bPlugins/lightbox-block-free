@@ -41,7 +41,7 @@ const ProtectionPanel = ({ attributes, setAttributes }) => {
             />
             <ToggleControl
                 className='mt10'
-                label={helpLabel(__('Hide Download Buttons', 'lightbox-block'), __('Hides the lightbox Download button and the video / audio player download button.', 'lightbox-block'))}
+                label={helpLabel(__('Hide Download Buttons', 'lightbox-block'), __('Hides the Download buttons that Lightbox Block Pro adds to the lightbox toolbar and the video / audio players.', 'lightbox-block'))}
                 checked={!!value.download}
                 onChange={val => set('download', val)}
             />

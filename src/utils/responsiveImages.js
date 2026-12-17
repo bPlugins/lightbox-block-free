@@ -1,11 +1,19 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from '@wordpress/element';
 
+import { cssColor } from './css';
+
 // Per-block data: srcset map + lazy flag from render.php (data-responsive), loaded effect / icon from the lazyLoad attribute.
 // Editor gets no map, so grid images keep their saved URL there.
 const ResponsiveContext = createContext({ lazy: false, aboveFold: false, images: {}, effect: 'none', loadingIcon: false, placeholder: 'none', placeholderColor: '', cropPosition: 'center center', distance: 200, delay: 0 });
 
 // Loading icon: a spinner (_loading-icons.scss)
 const LoadingIcon = () => <span className='lbbSpinner lbbSpinner-spinner' aria-hidden='true' />;
+
+// The 9 positions of the Crop Position grid; any other saved value uses the centre
+const CROP_POSITIONS = ['left top', 'center top', 'right top', 'left center', 'center center', 'right center', 'left bottom', 'center bottom', 'right bottom'];
+
+// Loaded effects that have styles (_lazy-effects.scss); any other saved value uses the default
+const EFFECTS = ['none', 'fadeIn', 'zoomIn', 'slideUp', 'blurIn'];
 
 export const LAZY_DEFAULTS = { enabled: true, distance: 200, delay: 0, thumbSize: 'large', effect: 'fadeIn', loadingIcon: false, placeholder: 'none', placeholderColor: '#f0f0f1', cropPosition: 'center center', webp: false };
 
@@ -63,7 +71,7 @@ export const LazyLoadProvider = ({ lazyLoad, children }) => {
     const { effect, loadingIcon, placeholder, placeholderColor, cropPosition, distance, delay } = getLazyLoad(lazyLoad);
     const value = useMemo(() => ({
         // Placeholder: none or a color box
-        ...parent, effect, loadingIcon: !!loadingIcon, placeholder: 'color' === placeholder ? 'color' : 'none', placeholderColor, cropPosition, distance: Math.max(0, parseInt(distance, 10) || 0), delay: Math.max(0, parseInt(delay, 10) || 0)
+        ...parent, effect: EFFECTS.includes(effect) ? effect : LAZY_DEFAULTS.effect, loadingIcon: !!loadingIcon, placeholder: 'color' === placeholder ? 'color' : 'none', placeholderColor, cropPosition, distance: Math.max(0, parseInt(distance, 10) || 0), delay: Math.max(0, parseInt(delay, 10) || 0)
     }), [parent, effect, loadingIcon, placeholder, placeholderColor, cropPosition, distance, delay]);
 
     return <ResponsiveProvider value={value}>{children}</ResponsiveProvider>
@@ -144,7 +152,7 @@ export const useResponsiveImg = (url, className = '', onLoad) => {
 
     imgProps.className = classes.filter(Boolean).join(' ') || undefined;
     // Crop position: which part stays visible when object-fit crops the image to the box
-    const cropStyle = cropPosition && 'center center' !== cropPosition ? { objectPosition: cropPosition } : undefined;
+    const cropStyle = CROP_POSITIONS.includes(cropPosition) && 'center center' !== cropPosition ? { objectPosition: cropPosition } : undefined;
     imgProps.style = cropStyle;
     // Ignore the placeholder's own load event
     imgProps.onLoad = (e) => {
@@ -161,7 +169,7 @@ export const useResponsiveImg = (url, className = '', onLoad) => {
         return () => clearTimeout(timer);
     }, [isLoaded]);
 
-    const phLayer = isRevealed || 'color' !== placeholder ? null : <span className='lbbPlaceholder' style={{ background: placeholderColor }} />;
+    const phLayer = isRevealed || 'color' !== placeholder ? null : <span className='lbbPlaceholder' style={{ background: cssColor(placeholderColor, LAZY_DEFAULTS.placeholderColor) }} />;
 
     const icon = (loadingIcon && !isLoaded) ? <LoadingIcon /> : null;
     const spinner = (phLayer || icon) ? <>{phLayer}{icon}</> : null;

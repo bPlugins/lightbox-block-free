@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T05:13:35+00:00\n"
+"POT-Creation-Date: 2026-12-17T04:04:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lightbox-block\n"
@@ -1019,7 +1019,8 @@ msgid "Hide Download Buttons"
 msgstr ""
 
 #: build/admin-dashboard.js:2
-msgid "The Download button in the lightbox toolbar and in video / audio players is hidden."
+#: build/index.js:2
+msgid "Hides the Download buttons that Lightbox Block Pro adds to the lightbox toolbar and the video / audio players."
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -1027,7 +1028,7 @@ msgid "Lightbox Block galleries"
 msgstr ""
 
 #: build/admin-dashboard.js:2
-msgid "Thumbnails, sliders and every media type."
+msgid "Thumbnails and every media type."
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -1890,10 +1891,6 @@ msgstr ""
 
 #: build/index.js:2
 msgid "No \"Save image\" menu on computers (right-click) or on phones and tablets (long-press)."
-msgstr ""
-
-#: build/index.js:2
-msgid "Hides the lightbox Download button and the video / audio player download button."
 msgstr ""
 
 #: build/index.js:2
