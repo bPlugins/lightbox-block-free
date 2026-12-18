@@ -6,7 +6,7 @@ import Lightbox from './Lightbox';
 import { GALLERY_ATTR } from './config';
 
 import Style from './Components/Common/Style';
-import { parseResponsive, ResponsiveProvider } from './utils/responsiveImages';
+import { loadCopiedImages, parseResponsive, ResponsiveProvider } from './utils/responsiveImages';
 
 // Lightbox Block
 document.addEventListener('DOMContentLoaded', () => {
@@ -73,6 +73,7 @@ const RenderLayout = ({ attributes, id, contentBlock, index }) => {
                 cloneImages.forEach(img => img.setAttribute(GALLERY_ATTR, id));
             }
             modal.innerHTML = cloneDom.innerHTML;
+            loadCopiedImages(modal);
 
             modal.append(closeBtn);
 

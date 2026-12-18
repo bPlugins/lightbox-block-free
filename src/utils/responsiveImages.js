@@ -89,6 +89,27 @@ export const useThumbLookup = () => {
     return (url) => (url && !Array.isArray(images) && images[url]?.thumb) || url;
 }
 
+// A content popup shows an HTML copy of its hidden inner blocks, where lazy images still hold the blank placeholder: load them now
+export const loadCopiedImages = (root) => {
+    root.querySelectorAll('img[data-lbb-src]').forEach(img => {
+        const reveal = () => {
+            img.classList.add('is-loaded');
+            img.parentElement?.querySelectorAll('.lbbSpinner').forEach(el => el.remove());
+            setTimeout(() => img.parentElement?.querySelectorAll('.lbbPlaceholder').forEach(el => el.remove()), 700);
+        };
+        img.addEventListener('load', reveal, { once: true });
+        img.addEventListener('error', reveal, { once: true });
+        if (img.dataset.lbbSrcset) {
+            img.srcset = img.dataset.lbbSrcset;
+            if (img.dataset.lbbSizes) img.sizes = img.dataset.lbbSizes;
+        }
+        img.src = img.dataset.lbbSrc;
+        img.removeAttribute('data-lbb-src');
+        img.removeAttribute('data-lbb-srcset');
+        img.removeAttribute('data-lbb-sizes');
+    });
+}
+
 /**
  * Responsive (srcset), lazy-load, loaded-effect props for a grid <img>.
  * Spread imgProps after the img's own className / onLoad; render `spinner` inside the img wrapper
@@ -139,7 +160,8 @@ export const useResponsiveImg = (url, className = '', onLoad) => {
         Object.assign(imgProps, { 'data-no-lazy': '1', decoding: 'async', ref: imgRef });
 
         if (!isNear) {
-            Object.assign(imgProps, { src: BLANK_IMG, srcSet: undefined, sizes: undefined });
+            // data-lbb-* keep the real files for a static copy of this image (content popup), see loadCopiedImages
+            Object.assign(imgProps, { src: BLANK_IMG, srcSet: undefined, sizes: undefined, 'data-lbb-src': r?.src || url || undefined, 'data-lbb-srcset': r?.srcset || undefined, 'data-lbb-sizes': r?.srcset ? r.sizes : undefined });
         }
     }
 

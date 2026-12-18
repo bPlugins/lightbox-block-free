@@ -175,14 +175,14 @@ Please report security bugs found in the source code of the LightBox Block plugi
 * Update: Plyr 3.8.5 and Font Awesome 7.3.1. The player icons and the placeholder image now ship with the plugin, so nothing loads from another site.
 * Update: Removed the Freemius Lite SDK, with its opt-in screen, redirect after activation and usage data.
 * Update: Removed the temporary deal page.
-* Update: The dashboard loads nothing from other sites: Pricing and Free vs Pro come from data shipped with the plugin, and the logo and images ship with it. Settings opens on Auto Lightbox.
+* Update: The dashboard loads nothing from other sites: its pages, logo and images ship with the plugin. Settings opens on Auto Lightbox.
 * Update: Lightbox posts no longer lock the editor, and the shortcode shows the whole post. The shortcode only shows Lightbox posts.
-* Update: The free plugin no longer contains code for the Slider layout or the item types and options of Lightbox Block Pro. Blocks saved with them use the free defaults: a Slider gallery shows as a grid, and items of the Pro types PDF, iFrame, YouTube and HTML are not shown. YouTube and Vimeo links in Video items still play.
+* Update: Removed the Slider layout and the PDF, iFrame and HTML item types. A gallery saved with the Slider layout shows as a grid. YouTube and Vimeo links in Video items play in the popup.
 * Update: The plugin's own code names now use the bpllb prefix. The lbb_protection_enabled filter is now bpllb_protection_enabled; the old name still works but is deprecated.
 * Fix: Block style values (sizes, colors, borders, typography) are checked before they are used. A value that is not valid uses the default.
 * Fix: Choosing the Circle button type no longer breaks the block in the editor.
 * Fix: Copying the shortcode from the Lightbox list.
-* New: Settings → Uninstall can delete the plugin's data when the plugin is deleted. It is off by default, and nothing is deleted while Lightbox Block Pro is installed.
+* New: Settings → Uninstall can delete the plugin's data when the plugin is deleted. It is off by default.
 * Fix: Some texts could not be translated, including the shared dashboard and editor controls.
 
 = 1.3.1 - 2 December, 2026 =
@@ -314,7 +314,7 @@ Please report security bugs found in the source code of the LightBox Block plugi
 * Plyr css,js problem fixed.
 
 = 1.1.16 - 1 July 24 =
-* Drag-and-drop feature added to the premium version.
+* Minor improvements.
 
 = 1.1.14 - 23 June 24 =
 * New option added: change modal background color.
@@ -353,7 +353,7 @@ Please report security bugs found in the source code of the LightBox Block plugi
 * The Lightbox block is conflicting with another plugin; we are working to resolve the issues.
 
 = 1.1.2 =
-* We have added Pro Modal, a list of features, and included admin CSS and JS.
+* We have added a list of features, and included admin CSS and JS.
 
 = 1.1.1 =
 * New version release.
@@ -396,7 +396,7 @@ Please report security bugs found in the source code of the LightBox Block plugi
 == Upgrade Notice ==
 
 = 1.4.0 - 15 December, 2026 =
-* The lightbox now uses Peekbox, and Image Protection is added. Galleries saved with Lightbox Block Pro options show with the free defaults unless Pro is active.
+* The lightbox now uses Peekbox, and Image Protection is added. A gallery saved with the Slider layout shows as a grid.
 
 = 1.3.0 - 14 Nov, 2026 =
 * New: Auto Lightbox opens the Image and Gallery block images on your whole site in the lightbox, old posts included. It is off after the update; turn it on in Lightbox → Settings → Auto Lightbox.
