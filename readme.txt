@@ -156,16 +156,21 @@ Please report security bugs found in the source code of the LightBox Block plugi
 
 == Screenshots ==
 
-1. Lightbox Type
-2. Settings-1
-3. Settings-2
-4. Grid
-5. Gallery with image, audio and video items
-6. Album: a gallery inside a content popup
-7. Video lightboxes in a simple list
-8. Slider Layout (Pro)
-9. YouTube
-10. Short-Code
+1. Photo gallery on the front end.
+2. An image open in the Peekbox lightbox, with zoom, slideshow and thumbnails.
+3. One gallery with images, videos and audio.
+4. Masonry layout.
+5. A video playing in the lightbox.
+6. An audio file playing in the lightbox, with its cover image.
+7. Content popup: a gallery inside a popup (album).
+8. A YouTube video playing in the lightbox.
+9. Buttons that open a photo, a video or a song.
+10. Choose a lightbox type: Image Gallery, Button, Audio, Video or Content.
+11. Gallery settings: layout, columns and gaps.
+12. Style settings: close icon size and colours.
+13. Auto Lightbox: open every Image and Gallery block image in a lightbox.
+14. Image Protection settings with a live preview.
+15. Lightbox shortcodes, to use a lightbox anywhere.
 
 == Changelog ==
 
