@@ -32,10 +32,10 @@ const Style = ({ attributes, setAttributes, updateAttr, isBtnType }) => {
                 <div className="lbbWHControl">
                     {/* Widht  */}
                     <UnitControl label={__('Width', 'lightbox-block')} className='' value={btnWidth}
-                        onChange={(val) => { setAttributes({ btnWidth: val }) }} units={[pxUnit(10), perUnit(100)]} onUnitChange="" isUnitSelectTabbable />
+                        onChange={(val) => { setAttributes({ btnWidth: val }) }} units={[pxUnit(10), perUnit(100)]} isUnitSelectTabbable />
                     {/* Height 	 */}
                     <UnitControl label={__('Height', 'lightbox-block')} className='' value={btnHeight}
-                        onChange={(val) => { setAttributes({ btnHeight: val }) }} units={[pxUnit(10), perUnit(100)]} onUnitChange="" isUnitSelectTabbable />
+                        onChange={(val) => { setAttributes({ btnHeight: val }) }} units={[pxUnit(10), perUnit(100)]} isUnitSelectTabbable />
                 </div>
 
                 {/* Button Style  */}

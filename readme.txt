@@ -30,6 +30,7 @@ The plugin is fully responsive, so your popups look good on desktops, tablets, a
 - **Multiple Blocks on a Page** – Add different lightbox types within the same page without conflicts.
 - **Button Lightbox** – Trigger popups with customizable buttons, allowing flexible placement anywhere in your content.
 - **Video & Audio Files** – Play your own video and audio files, and Cloudflare Stream videos, in the popup.
+- **YouTube & Vimeo Links** – Paste a YouTube or Vimeo link in a Video item and it plays in the popup.
 - **Media Player Controls** – Restart, Play, Rewind, Fast-forward and Progress bar for video and audio.
 - **Mobile Responsive** – Popups automatically adapt to all screen sizes for a seamless experience on phones and tablets.
 - **Slideshow, Zoom & Thumbnails** – Zoom in and out with the toolbar or the mouse wheel, play the gallery as a slideshow and show a thumbnail strip from the popup toolbar.
@@ -53,7 +54,7 @@ The plugin is fully responsive, so your popups look good on desktops, tablets, a
 === Lightbox Block Pro ===
 [Lightbox Block Pro](https://bplugins.com/products/lightbox-block/pricing) is a separate plugin. It adds:
 
-- **Extended Media Types** – PDFs, iframes, YouTube videos and custom HTML alongside images, audio and video.
+- **Extended Media Types** – PDFs, iframes and custom HTML alongside images, audio and video.
 - **Custom Overlay & Captions** – Change caption style and overlay colors to match your site’s branding.
 - **Autoplay Slideshows** – Automatically start popup slideshows for a smooth presentation.
 - **Mouse-Wheel Slide Navigation** – Scroll with the mouse wheel to move between slides (in the free plugin the wheel zooms).
@@ -84,7 +85,7 @@ Follow these steps:
 1. Install and activate Lightbox Block.
 2. In the Gutenberg editor, add a Lightbox Block from the Widgets section.
 3. Select your lightbox type (Gallery, Button, Audio, Video, Content).
-4. Upload images, audio or video files, or add your own content.
+4. Upload images, audio or video files, paste a YouTube or Vimeo link, or add your own content.
 5. Adjust layout, spacing, and display options from the block sidebar.
 6. Publish your post or page and enjoy your new interactive lightbox!
 
@@ -163,7 +164,7 @@ Please report security bugs found in the source code of the LightBox Block plugi
 6. Album: a gallery inside a content popup
 7. Video lightboxes in a simple list
 8. Slider Layout (Pro)
-9. YouTube (Pro)
+9. YouTube
 10. Short-Code
 
 == Changelog ==
@@ -176,9 +177,10 @@ Please report security bugs found in the source code of the LightBox Block plugi
 * Update: Removed the temporary deal page.
 * Update: The dashboard loads nothing from other sites: Pricing and Free vs Pro come from data shipped with the plugin, and the logo and images ship with it. Settings opens on Auto Lightbox.
 * Update: Lightbox posts no longer lock the editor, and the shortcode shows the whole post. The shortcode only shows Lightbox posts.
-* Update: The free plugin no longer contains code for the Slider layout or the item types and options of Lightbox Block Pro. Blocks saved with them use the free defaults: a Slider gallery shows as a grid, and PDF, iFrame, YouTube and HTML items are not shown.
+* Update: The free plugin no longer contains code for the Slider layout or the item types and options of Lightbox Block Pro. Blocks saved with them use the free defaults: a Slider gallery shows as a grid, and items of the Pro types PDF, iFrame, YouTube and HTML are not shown. YouTube and Vimeo links in Video items still play.
 * Update: The plugin's own code names now use the bpllb prefix. The lbb_protection_enabled filter is now bpllb_protection_enabled; the old name still works but is deprecated.
 * Fix: Block style values (sizes, colors, borders, typography) are checked before they are used. A value that is not valid uses the default.
+* Fix: Choosing the Circle button type no longer breaks the block in the editor.
 * Fix: Copying the shortcode from the Lightbox list.
 * New: Settings → Uninstall can delete the plugin's data when the plugin is deleted. It is off by default, and nothing is deleted while Lightbox Block Pro is installed.
 * Fix: Some texts could not be translated, including the shared dashboard and editor controls.
@@ -418,6 +420,18 @@ The plugin does not send any data from your site until one of the actions below 
 * When: Only when a visitor opens a video item whose URL is a cloudflarestream.com link.
 * Data sent: The video ID, plus the visitor's IP address and browser details.
 * Terms: https://www.cloudflare.com/website-terms/ – Privacy: https://www.cloudflare.com/privacypolicy/
+
+= YouTube =
+* What: Google's video service. The player loads from youtube-nocookie.com.
+* When: Only when a visitor opens a video item whose URL is a YouTube link.
+* Data sent: The video ID, plus the visitor's IP address and browser details.
+* Terms: https://www.youtube.com/t/terms – Privacy: https://policies.google.com/privacy
+
+= Vimeo =
+* What: Vimeo's video service. The player loads from player.vimeo.com with its "do not track" setting on.
+* When: Only when a visitor opens a video item whose URL is a Vimeo link.
+* Data sent: The video ID, plus the visitor's IP address and browser details.
+* Terms: https://vimeo.com/terms – Privacy: https://vimeo.com/privacy
 
 = Google Fonts =
 * What: Google's font service (fonts.googleapis.com).

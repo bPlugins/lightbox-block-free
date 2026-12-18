@@ -73,8 +73,8 @@ export const demoInfo = {
             title: 'Media Types',
             children: [
                 { title: 'Video Gallery', url: 'https://bblockswp.com/demo/lightbox-block-video-gallery/' },
-                { title: 'YouTube Video Album (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-youtube-video-album/' },
-                { title: 'Vimeo Video Album (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-vimeo-video-album/' },
+                { title: 'YouTube Video Album', url: 'https://bblockswp.com/demo/lightbox-block-youtube-video-album/' },
+                { title: 'Vimeo Video Album', url: 'https://bblockswp.com/demo/lightbox-block-vimeo-video-album/' },
                 { title: 'PDF (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-pdf/' },
                 { title: 'Iframe (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-iframe/' },
                 { title: 'HTML Table (Pro)', url: 'https://bblockswp.com/demo/lightbox-block-html-table' }
@@ -102,7 +102,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 2,
                         title: 'Select Lightbox Type',
-                        body: 'Choose <strong>Gallery</strong>, <strong>Button</strong>, <strong>Audio</strong>, <strong>Video</strong> or <strong>Content</strong>. PDF, iframe, YouTube and HTML items are available in Lightbox Block Pro, a separate plugin.'
+                        body: 'Choose <strong>Gallery</strong>, <strong>Button</strong>, <strong>Audio</strong>, <strong>Video</strong> or <strong>Content</strong>. PDF, iframe and HTML items are available in Lightbox Block Pro, a separate plugin.'
                     },
                     {
                         num: 3,

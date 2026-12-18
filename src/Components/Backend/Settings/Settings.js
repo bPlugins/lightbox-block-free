@@ -23,7 +23,11 @@ const Settings = ({ attributes, setAttributes, id }) => {
 
 	useEffect(() => {
 		if (btnType === 'circle') {
-			const ele = document.querySelector(`#${id} .lbbLightBox a`);
+			// The block sits in the editor's iframe, this panel outside it
+			const canvas = document.querySelector('iframe[name="editor-canvas"]')?.contentDocument;
+			const selector = `#${id} .lbbLightBox a`;
+			const ele = canvas?.querySelector(selector) || document.querySelector(selector);
+			if (!ele) return;
 			setAttributes({ btnWidth: "auto", btnHeight: ele?.offsetWidth + "px" });
 
 			if (ele.offsetWidth > 300) {

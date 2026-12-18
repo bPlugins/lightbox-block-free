@@ -25,7 +25,7 @@
 		{ "title": "Image Protection: no right-click, long-press or dragging (also hides the Download buttons that Pro adds)", "free": true },
 		{ "title": "Lazy Load, responsive srcset and WebP images per gallery", "free": true },
 		{ "title": "Loaded effect, colour placeholder, spinner and crop position", "free": true },
-		{ "title": "PDF, iframe, YouTube and custom HTML items", "free": false },
+		{ "title": "PDF, iframe and custom HTML items", "free": false },
 		{ "title": "Caption style and overlay colours", "free": false },
 		{ "title": "Slideshow that starts on its own", "free": false },
 		{ "title": "Mouse wheel that moves between slides", "free": false },

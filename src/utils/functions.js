@@ -132,7 +132,7 @@ export const isCloudflareStream = (url) => {
   }
 }
 
-// YouTube and Vimeo pages: a Video item plays only video files and Cloudflare Stream, so these are left out
+// YouTube and Vimeo links: a Video item plays them too, next to video files and Cloudflare Stream
 export const isVideoSite = (url) => {
   try {
     const { hostname } = new URL(url, window.location.href);

@@ -4,7 +4,7 @@ import { produce } from 'immer';
 
 import { Label, InlineMediaUpload, InlineDetailMediaUpload, Notice } from '../../../../../../bpl-tools/Components';
 import { contentType } from '../../../../utils/options';
-import { checkType, checkUrlImage, isAudioOrVideo } from '../../../../utils/functions';
+import { checkType, checkUrlImage, isAudioOrVideo, isCloudflareStream, isVideoSite } from '../../../../utils/functions';
 import { isPlaceholderImg } from '../../../../utils/links';
 import { useEffect } from 'react';
 
@@ -65,8 +65,11 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
         const updateItems = () => {
             switch (lightboxType) {
                 case "audio":
-                case "video":
                     return items.map((item) => validateContent(item, isAudioOrVideo));
+
+                // YouTube, Vimeo and Cloudflare Stream links are kept: they play as video items
+                case "video":
+                    return items.map((item) => validateContent(item, url => isAudioOrVideo(url) || isVideoSite(url) || isCloudflareStream(url)));
 
                 case "gallery":
                     return items.map((item) =>
@@ -104,7 +107,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                 });
                 setAttributes({ items: newItems });
             }} __nextHasNoMarginBottom />
-                <Notice status='premium' isIcon={true}>{__('PDF, iFrame, YouTube and HTML items are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
+                <Notice status='premium' isIcon={true}>{__('PDF, iFrame and HTML items are available in Lightbox Block Pro, a separate plugin.', 'lightbox-block')}</Notice>
             </>
         }
 
@@ -157,7 +160,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
         {/* Video  */}
         {checkType(lightboxType, type, 'video') && <>
             <Label>{__('Video:', 'lightbox-block')}</Label>
-            <InlineMediaUpload value={content} types={['video']} onChange={val => updateItem('content', index, val)} placeholder={__('Enter Video URL', 'lightbox-block')} />
+            <InlineMediaUpload value={content} types={['video']} onChange={val => updateItem('content', index, val)} placeholder={__('Enter Video, YouTube or Vimeo URL', 'lightbox-block')} />
         </>}
 
         {/* caption area  */}

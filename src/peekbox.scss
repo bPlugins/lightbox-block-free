@@ -1,8 +1,8 @@
 // The block's lightbox on Peekbox (src/config.js). The popup settings arrive as variables on the viewer.
 
 .lbbPeekbox {
-	// Width of everything but images (audio player, Cloudflare Stream, video)
-	--peekbox-content-width: 50%;
+	// Popup width, the same for images, video, audio and Cloudflare Stream
+	--peekbox-content-width: 50vw;
 	--plyr-color-main: #03a5ed;
 
 	.peekbox-media--html {
@@ -66,14 +66,25 @@
 		}
 	}
 
-	// Plyr's video player fills the item like the plain video did
+	// Images: Peekbox fits them to this box, so it gets the popup width
+	.peekbox-media--image {
+		inset: 0 max(0px, calc((100% - var(--peekbox-content-width)) / 2));
+	}
+
+	// Plyr's video player takes the popup width
 	.peekbox-media--video .plyr {
-		width: 100%;
-		max-height: 100%;
+		width: var(--peekbox-content-width);
+		max-width: 100cqw;
+		max-height: 100cqh;
+	}
+
+	// YouTube and Vimeo links play larger than the other items
+	.peekbox-media--embed {
+		width: min(960px, 100cqw, 177.78cqh);
 	}
 
 	@media (max-width: 1024px) {
-		--peekbox-content-width: 70%;
+		--peekbox-content-width: 70vw;
 
 		.peekbox-button--close {
 			width: var(--lbb-close-tablet, var(--peekbox-button-size));
@@ -87,7 +98,7 @@
 	}
 
 	@media (max-width: 640px) {
-		--peekbox-content-width: 90%;
+		--peekbox-content-width: 90vw;
 
 		.peekbox-button--close {
 			width: var(--lbb-close-mobile, var(--peekbox-button-size));

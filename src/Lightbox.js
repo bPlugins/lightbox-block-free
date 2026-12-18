@@ -8,7 +8,7 @@ import Default from './Components/layout/Default';
 import MasonryLayout from './Components/layout/Masonry';
 import { LazyLoadProvider } from './utils/responsiveImages';
 import { localImg } from './utils/links';
-import { checkType, isVideoSite, ITEM_TYPES, LIGHTBOX_TYPES } from './utils/functions';
+import { ITEM_TYPES, LIGHTBOX_TYPES } from './utils/functions';
 
 const Lightbox = ({ ContentArea, attributes, isBackend = false, custom, id, Modal, index = 0 }) => {
 	const { lightboxType, items, columns, button, galleryIcon, popupOptions, lazyLoad } = attributes;
@@ -21,7 +21,7 @@ const Lightbox = ({ ContentArea, attributes, isBackend = false, custom, id, Moda
 
 	// Only this plugin's item types; blocks saved with the old remote placeholder thumbnail show the bundled one
 	const filteredItems = ('button' === lightboxType ? [items[0]] : items)
-		?.filter(item => item && (!['gallery', 'button'].includes(lightboxType) || ITEM_TYPES.includes(item.type)) && !(checkType(lightboxType, item.type, 'video') && isVideoSite(item.content)))
+		?.filter(item => item && (!['gallery', 'button'].includes(lightboxType) || ITEM_TYPES.includes(item.type)))
 		.map(item => (item?.thumbnail && localImg(item.thumbnail) !== item.thumbnail ? { ...item, thumbnail: localImg(item.thumbnail) } : item));
 
 	const ButtonContent = () => <>

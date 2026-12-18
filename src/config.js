@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 import Peekbox from 'peekbox';
 import 'peekbox/style.css';
 import './peekbox.scss';
-import { isCloudflareStream, isVideoSite, manageVideo } from './utils/functions';
+import { isCloudflareStream, manageVideo } from './utils/functions';
 import { getAssetsUrl } from './utils/assetsUrl';
 import { cssColor } from './utils/css';
 
@@ -13,11 +13,11 @@ export const LIGHTBOX_CLASS = 'lbbPeekbox';
 export const GALLERY_ATTR = 'data-lbb-gallery';
 
 // Toolbar: item counter; Zoom In / Zoom Out (Popup → Top Bar → Middle) and full screen; Slideshow / Thumbnails (Right) and close
-const toolbarOf = (middle = {}, right = {}) => ({
+// hasImage: the Right switches are for image galleries; video and audio popups have no slideshow (it would cut the video off) and always a close button
+const toolbarOf = (middle = {}, right = {}, hasImage = true) => ({
     start: ['counter'],
     center: [middle.zoomIn && 'zoomIn', middle.zoomOut && 'zoomOut', 'fullscreen'].filter(Boolean),
-    // Always a close button: a lightbox without one traps touch users
-    end: [right.slideshow && 'slideshow', right.thumbs && 'thumbnails', 'close'].filter(Boolean),
+    end: [hasImage && right.slideshow && 'slideshow', right.thumbs && 'thumbnails', (!hasImage || false !== right.close) && 'close'].filter(Boolean),
 });
 
 // Player controls: the ones set in Popup → Player Controls, between Plyr's large play button and volume / full screen
@@ -123,7 +123,7 @@ const paint = (viewer, popupTheme = {}) => {
 };
 
 /** Peekbox options from a block's attributes. */
-export const lightboxOptions = (attributes, id) => {
+export const lightboxOptions = (attributes, id, hasImage = true) => {
     const { popupIconMiddle, popupIconRight, controls, popupTheme } = attributes;
 
     return {
@@ -131,7 +131,7 @@ export const lightboxOptions = (attributes, id) => {
         groupAttr: GALLERY_ATTR,
         transition: 'fade',
         wheel: 'zoom',
-        toolbar: toolbarOf(popupIconMiddle, popupIconRight),
+        toolbar: toolbarOf(popupIconMiddle, popupIconRight, hasImage),
         thumbnails: { style: 'strip', open: true, minItems: 2 },
         slideshow: { interval: 3000, autostart: false },
         captions: true,
@@ -216,13 +216,12 @@ export const openLightbox = (trigger, container, attributes, id) => {
     const triggers = [...container.querySelectorAll(`[${GALLERY_ATTR}]`)].filter(el => el.getAttribute(GALLERY_ATTR) === group);
     const list = triggers.includes(trigger) ? triggers : [trigger];
 
-    // Peekbox would embed a YouTube / Vimeo page: those stay out
-    const items = list.map(el => itemFrom(el, container)).filter(item => !(item.src && isVideoSite(item.src)));
-    if (!items.length) return null;
+    // A Video item with a YouTube / Vimeo link plays in Peekbox's own embed
+    const items = list.map(el => itemFrom(el, container));
     const start = Math.max(0, items.findIndex(item => item.trigger === trigger));
 
     return Peekbox.open(items, {
-        ...lightboxOptions(attributes, id),
+        ...lightboxOptions(attributes, id, items.some(item => 'html' !== item.type && 'video' !== item.type)),
         start,
         trigger,
     });
